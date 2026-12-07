@@ -86,6 +86,27 @@ class Class2GroundedContext(GroundedContext):
         return self
 
 
+class SharedGroundedContext(GroundedContext):
+    """Reviewed support-only activity projection; not a publication decision."""
+    lessonKey: str = Field(pattern=r"^g(?:0[0-9]|10)-l(?:0[1-9]|10)$")
+    activityKey: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,96}$")
+    revision: Short
+    reviewStatus: Literal["approved"]
+    supportOnly: Literal[True]
+    sourceStatus: Literal["verified", "original"]
+    sourceIdentity: SourceIdentity | None = None
+
+    @model_validator(mode="after")
+    def authorized_scope(self):
+        if not self.lessonKey.startswith(f"g{self.grade:02d}-"):
+            raise ValueError("Grade/level mismatch")
+        if (self.sourceStatus == "verified") != (self.sourceIdentity is not None):
+            raise ValueError("Source identity mismatch")
+        if self.learningRecall is not None and self.learningRecall.scope != "ACTIVITY":
+            raise ValueError("Only current activity recall")
+        return self
+
+
 class CoachingRejected(ValueError):
     pass
 
