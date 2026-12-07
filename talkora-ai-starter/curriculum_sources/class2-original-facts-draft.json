@@ -1,0 +1,23 @@
+{
+  "status": "draft",
+  "lessonKey": "g02-l01",
+  "note": "Original proposed explanations, not textbook quotations or reviewed source cards. Verify against actual authorized activity, source edition and page; educator must review translations and approve separately.",
+  "proposals": [
+    {
+      "activityKey": "class2-l01-v1-vocab-glad",
+      "facts": {
+        "en": "Glad describes feeling happy about something.",
+        "hi": "Glad का मतलब किसी बात से खुश होना है।",
+        "mr": "Glad म्हणजे एखाद्या गोष्टीमुळे आनंदी असणे."
+      }
+    },
+    {
+      "activityKey": "class2-l01-v1-vocab-holiday",
+      "facts": {
+        "en": "A holiday is a day when regular school or work may be closed.",
+        "hi": "Holiday यानी छुट्टी का दिन।",
+        "mr": "Holiday म्हणजे सुट्टीचा दिवस."
+      }
+    }
+  ]
+}
