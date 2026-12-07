@@ -188,6 +188,8 @@ def test_novel_questions_use_the_compact_db_context_and_a_bounded_local_model(mo
     req = BrainRequest(**payload)
     answer = asyncio.run(respond_class1(req))
     assert observed['timeout'] == 1.8
+    from server.grade_profiles import teaching_policy
+    assert observed['body']['messages'][0]['content'].startswith(teaching_policy(1))
     prompt = json.loads(observed['body']['messages'][1]['content'])
     assert prompt['current_lesson']['approved_lines'] == FIXTURE['teachingContext']['modelLines']
     assert prompt['current_lesson']['source']['chapter'] == '1.1'

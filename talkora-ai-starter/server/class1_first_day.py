@@ -8,6 +8,7 @@ import os
 import json
 import httpx
 from typing import Any
+from .grade_profiles import teaching_policy
 
 SCENES = {
     'School gate': ('school', 'I am happy at school.'),
@@ -271,7 +272,7 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
         'For poem-recitation scenes, listen for the TWO actual lines together. '
         'A single word such as skip is not successful two-line recitation. '
     )
-    policy = (
+    policy = teaching_policy(1) + (
         'You are Miss Julie, a kind, funny, adaptive English-speaking teacher '
         'helping a six-year-old Hindi/Marathi-medium learner. '
         'This lesson is ONLY English Balbharati Grade One Unit 1.1 My First Day. '
@@ -374,7 +375,7 @@ async def first_day_qwen_qa(language: str, title: str, question: str, transcript
     address = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
     if address not in ('http://127.0.0.1:11434', 'http://localhost:11434'):
         return None
-    rule = (
+    rule = teaching_policy(1) + (
         'You are Miss Julie, a cheerful Grade One English teacher. '
         'Answer only the current scene in English Balbharati Unit 1.1 My First Day. '
         'Themes: school, walk, skip, run, grin/smile, jump, bell, play, Grade One. '

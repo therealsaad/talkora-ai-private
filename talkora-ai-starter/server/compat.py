@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 from .bridge_security import require_bridge_key
 from .lesson_teaching import LessonTeachingContext, current_teaching_context
+from .grade_profiles import teaching_policy
 
 router = APIRouter()
 PILOT = json.loads((Path(__file__).resolve().parents[1] / 'phase3/kg1.json').read_text(encoding='utf-8'))
@@ -94,7 +95,7 @@ async def brain_respond(req: BrainRequest) -> dict[str, Any]:
     language = {'hindi':'hi','marathi':'mr','english':'en','hi':'hi','mr':'mr','en':'en'}.get(req.preferredExplanationLanguage.lower())
     if language is None:
         raise HTTPException(422, 'Unsupported explanation language')
-    system = (
+    system = teaching_policy(req.grade) + (
         'You are Miss Julie, a kind spoken-English teacher for KG children. '
         'The child may respond with a single word. Do not claim a correct answer unless it is supported by the student utterance. '
         'Stay strictly within the supplied lesson, activity and teacher question. '
