@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 from .runtime_config import ollama_url, ollama_model
 from .grade_profiles import teaching_policy
 from .learning_recall import LearningRecall, RECALL_POLICY
+from .ollama_stream import collect_json_content
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
 from .teaching import UNSAFE, requests_private_data
 
@@ -160,10 +161,13 @@ class GroundedCoach:
         if address not in ("http://127.0.0.1:11434", "http://localhost:11434"):
             raise CoachingRejected("Local Ollama required")
         payload = build_prompt(context, language, transcript)
+        payload["stream"] = os.getenv("TALKORA_QWEN_NDJSON_ENABLED", "").lower() == "true"
 
         async def generate(client):
             async with client.stream("POST", address + "/api/chat", json=payload) as response:
                 response.raise_for_status()
+                if payload["stream"]:
+                    return validate_message(await collect_json_content(response), language)
                 raw = bytearray()
                 async for chunk in response.aiter_bytes(chunk_size=1024):
                     raw.extend(chunk)
