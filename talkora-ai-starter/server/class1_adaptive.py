@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from .grade_profiles import teaching_policy
 
 
 CURRICULUM_FILE = Path(__file__).resolve().parents[1] / "phase3" / "class1_adaptive.json"
@@ -21,7 +22,7 @@ FOUNDATION_WORDS = frozenset(CURRICULUM["foundationWords"])
 CONTEXT_WORDS = frozenset(CURRICULUM["contextWords"])
 APPROVED_WORDS = FOUNDATION_WORDS | CONTEXT_WORDS
 
-SYSTEM_INSTRUCTIONS = (
+SYSTEM_INSTRUCTIONS = teaching_policy(1) + (
     "You are Miss Julie, a supportive spoken-English tutor for Class 1. "
     "This is an ORIGINAL companion activity aligned with Balbharati Unit 1.1 My First Day, "
     "not permission to recite the book or invent textbook passages. "
