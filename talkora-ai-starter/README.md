@@ -25,3 +25,7 @@ Preserve existing pilot flags for already authorized lessons. New optional flags
 Live Qwen speech always uses Azure via Node; Priya 8001 is the prerecorded generation pipeline. Never send real learner history to diagnostic tools.
 
 Related implementation notes: [grade profiles](README_GRADE_PROFILES.md), [grounded teaching](README_GROUNDED_COACH.md), [PDF ingestion](README_CURRICULUM_KNOWLEDGE.md), [reviewed knowledge](README_REVIEWED_KNOWLEDGE.md), [learning recall](README_LEARNING_RECALL.md).
+
+## Local runtime acceptance
+
+With both existing services and Ollama running, use `python -m server.runtime_check` for non-generation readiness. Run `python -m server.runtime_check --generate` explicitly to check actual local inference and Priya WAV output (may warm the existing cache). It reports elapsed times, model and voice identity, not generated text or secrets. This is not a student endpoint, educator review, microphone-to-speaker measurement, or proof that the lesson integration is ready.
