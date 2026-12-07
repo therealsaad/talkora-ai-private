@@ -2,6 +2,7 @@ import json
 import os
 from pathlib import Path
 from server.compat import router as compat_router
+from server.runtime_config import ollama_url, ollama_model
 import httpx
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -16,8 +17,8 @@ seed_path = ROOT / 'datasets/curriculum/seed.json'
 LESSONS = ({x['level_id']: x for x in json.loads(seed_path.read_text(encoding='utf-8'))}
            if seed_path.is_file() else {})
 SYSTEM = (ROOT / 'prompts/miss_julie.txt').read_text(encoding='utf-8')
-OLLAMA_URL = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
-MODEL = os.getenv('OLLAMA_MODEL', 'qwen3:4b-instruct')
+OLLAMA_URL = ollama_url()
+MODEL = ollama_model()
 app = FastAPI(title='Talkora Miss Julie AI Prototype')
 app.include_router(compat_router)
 

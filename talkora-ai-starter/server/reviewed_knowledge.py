@@ -138,8 +138,7 @@ def retrieve_cards(pack: ReviewedPack, *, grade: int, lesson_key: str,
 def knowledge_for_context(context, language: str, transcript: str) -> list[dict]:
     # Only the authorized Class 2 support path uses retrieval in this slice.
     if (os.getenv("TALKORA_REVIEWED_KNOWLEDGE_ENABLED", "").lower() != "true"
-            or getattr(context, "grade", None) != 2
-            or getattr(context, "lessonKey", None) != "g02-l01"
+            or getattr(context, "grade", None) not in range(1, 11)
             or getattr(context, "reviewStatus", None) != "approved"
             or getattr(context, "sourceStatus", None) != "verified"
             or getattr(context, "sourceIdentity", None) is None):

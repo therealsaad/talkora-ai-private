@@ -13,8 +13,10 @@ from typing import Annotated, Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from .runtime_config import ollama_url, ollama_model
 from .grade_profiles import teaching_policy
 from .learning_recall import LearningRecall, RECALL_POLICY
+from .ollama_stream import collect_json_content
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
 from .teaching import UNSAFE, requests_private_data
 
@@ -84,6 +86,27 @@ class Class2GroundedContext(GroundedContext):
         return self
 
 
+class SharedGroundedContext(GroundedContext):
+    """Reviewed support-only activity projection; not a publication decision."""
+    lessonKey: str = Field(pattern=r"^g(?:0[0-9]|10)-l(?:0[1-9]|10)$")
+    activityKey: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,96}$")
+    revision: Short
+    reviewStatus: Literal["approved"]
+    supportOnly: Literal[True]
+    sourceStatus: Literal["verified", "original"]
+    sourceIdentity: SourceIdentity | None = None
+
+    @model_validator(mode="after")
+    def authorized_scope(self):
+        if not self.lessonKey.startswith(f"g{self.grade:02d}-"):
+            raise ValueError("Grade/level mismatch")
+        if (self.sourceStatus == "verified") != (self.sourceIdentity is not None):
+            raise ValueError("Source identity mismatch")
+        if self.learningRecall is not None and self.learningRecall.scope != "ACTIVITY":
+            raise ValueError("Only current activity recall")
+        return self
+
+
 class CoachingRejected(ValueError):
     pass
 
@@ -101,7 +124,7 @@ def build_prompt(context: GroundedContext, language: str, transcript: str):
     if cards:
         data["reviewedKnowledge"] = cards
     return {
-        "model": os.getenv("OLLAMA_MODEL", "talkora-qwen:16k"),
+        "model": ollama_model(grounded=True),
         "stream": False, "format": "json", "think": False, "keep_alive": "10m",
         "options": {"temperature": 0.25, "num_ctx": 4096, "num_predict": 120},
         "messages": [
@@ -155,14 +178,17 @@ class GroundedCoach:
         self.deadline, self.client = deadline, client
 
     async def respond(self, context: GroundedContext, language: str, transcript: str) -> str:
-        address = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+        address = ollama_url()
         if address not in ("http://127.0.0.1:11434", "http://localhost:11434"):
             raise CoachingRejected("Local Ollama required")
         payload = build_prompt(context, language, transcript)
+        payload["stream"] = os.getenv("TALKORA_QWEN_NDJSON_ENABLED", "").lower() == "true"
 
         async def generate(client):
             async with client.stream("POST", address + "/api/chat", json=payload) as response:
                 response.raise_for_status()
+                if payload["stream"]:
+                    return validate_message(await collect_json_content(response), language)
                 raw = bytearray()
                 async for chunk in response.aiter_bytes(chunk_size=1024):
                     raw.extend(chunk)

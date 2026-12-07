@@ -11,6 +11,7 @@ from typing import Any
 
 import httpx
 from fastapi import HTTPException
+from .runtime_config import ollama_url, ollama_model
 from .class1_adaptive import (CONTEXT_WORDS, FOUNDATION_WORDS, SYSTEM_INSTRUCTIONS,
                               curriculum_context, has_supported_school_sentence,
                               is_simple_repeat, select_teaching_plan)
@@ -264,10 +265,10 @@ async def query_qwen(target: str | None, transcript: str, observed: bool | None,
         return ''
     if target not in (FOUNDATION_WORDS | CONTEXT_WORDS) or language != 'en':
         return ''
-    url = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
+    url = ollama_url()
     if url not in ('http://127.0.0.1:11434', 'http://localhost:11434'):
         raise HTTPException(503, 'Class 1 pilot permits local Ollama only')
-    model = os.getenv('OLLAMA_MODEL', 'qwen3:4b-instruct')
+    model = ollama_model()
     context = curriculum_context(question, activity)
     payload = {'target':target, 'transcript':transcript[:240],
                'word_visible_in_transcript':observed,

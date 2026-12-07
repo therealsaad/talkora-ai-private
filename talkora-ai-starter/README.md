@@ -1,32 +1,31 @@
-# Talkora Miss Julie AI — local prototype
+# Canonical Miss Julie teaching service (8002)
 
-This is a **standalone prototype**, not a replacement for the existing Talkora backend. Curriculum entries are placeholders and MUST be reconciled with the canonical 110-level registry before integration. No student data is stored.
+Use this directory, not the historical qwen-service snapshot. Keep your existing Python environment (CI uses Python 3.11), Ollama installation and model storage. Node/MongoDB is authoritative.
 
-## Setup (PowerShell, from this folder)
+From this directory in PowerShell, with the existing venv active:
 
 ```powershell
+git status
+python -m pip install -r requirements.txt
+python -m pip install pytest
+python -m pytest -q tests
 ollama list
-ollama run qwen3:4b-instruct
-# Exit Ollama chat with /bye
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python tests/test_seed.py
-uvicorn server.main:app --host 127.0.0.1 --port 8002 --reload
 ```
 
-Keep Ollama running (normally as the desktop background service). In another PowerShell window:
+Set OLLAMA_MODEL to the exact already-installed, reviewed model name in the same terminal that starts Uvicorn. The previously used talkora-qwen:16k is an example, not a download requirement. Explicit OLLAMA_MODEL applies to the canonical KG/Class 1 and grounded Class 2 paths alike; if omitted, the legacy and grounded defaults remain qwen3:4b-instruct and talkora-qwen:16k for backward compatibility. Set the existing matching TALKORA_SERVICE_KEY securely in Node and Python (at least 32 characters); do not print or commit it. Bind loopback only.
 
 ```powershell
-$body = @{ level_id = 'g00-l01'; message = 'Miss, hello kaise bolte hain?' } | ConvertTo-Json
-Invoke-RestMethod -Uri http://127.0.0.1:8002/chat -Method Post -ContentType 'application/json' -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+$env:OLLAMA_URL = 'http://127.0.0.1:11434'
+$env:OLLAMA_MODEL = 'talkora-qwen:16k'
+python -m uvicorn server.main:app --host 127.0.0.1 --port 8002
 ```
 
-Open http://127.0.0.1:8002/docs for Swagger UI.
+Preserve existing pilot flags for already authorized lessons. New optional flags must remain off until their matching Node configuration, curriculum review and live acceptance are verified. /health is a process-liveness check, not proof of model generation. Do not use /chat as the classroom API; it is an experimental, gated legacy route. The actual Node bridge is /v1/brain/respond.
 
-## Limitations / next steps
+Live Qwen speech always uses Azure via Node; Priya 8001 is the prerecorded generation pipeline. Never send real learner history to diagnostic tools.
 
-- JSON output is syntactically checked but educational quality and safety require independent validation before use with children.
-- Add per-session authenticated conversation history, guardrails, rate limiting, timeout/fallback, and privacy protections before connecting the live frontend.
-- Do not expose this prototype endpoint publicly.
-- Dataset for fine-tuning should be reviewed, licensed, de-identified and split by scenario into train/validation/test.
+Related implementation notes: [grade profiles](README_GRADE_PROFILES.md), [grounded teaching](README_GROUNDED_COACH.md), [PDF ingestion](README_CURRICULUM_KNOWLEDGE.md), [reviewed knowledge](README_REVIEWED_KNOWLEDGE.md), [learning recall](README_LEARNING_RECALL.md).
+
+## Local runtime acceptance
+
+With both existing services and Ollama running, use `python -m server.runtime_check` for non-generation readiness. Run `python -m server.runtime_check --generate` explicitly to check actual local inference and Priya WAV output (may warm the existing cache). It reports elapsed times, model and voice identity, not generated text or secrets. This is not a student endpoint, educator review, microphone-to-speaker measurement, or proof that the lesson integration is ready.

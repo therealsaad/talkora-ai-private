@@ -8,6 +8,7 @@ import os
 import json
 import httpx
 from typing import Any
+from .runtime_config import ollama_url, ollama_model
 from .grade_profiles import teaching_policy
 
 SCENES = {
@@ -257,7 +258,7 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
     if scene is None:
         raise HTTPException(422, 'Unknown First Day scene')
     target, model = scene
-    address = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
+    address = ollama_url()
     if address not in ('http://127.0.0.1:11434', 'http://localhost:11434'):
         raise HTTPException(503, 'CLASS1_LOCAL_QWEN_UNAVAILABLE')
     source_rule = (
@@ -329,7 +330,7 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
         # A cold GPU must never hold the child's microphone turn for ten seconds.
         async with httpx.AsyncClient(timeout=1.8) as client:
             reply = await client.post(address + '/api/chat', json={
-                'model': os.getenv('OLLAMA_MODEL', 'qwen3:4b-instruct'),
+                'model': ollama_model(),
                 'stream': False, 'format': 'json',
                 'options': {'temperature': 0.35, 'num_predict': 140},
                 'messages': [{'role': 'system', 'content': policy},
@@ -372,7 +373,7 @@ async def first_day_qwen_qa(language: str, title: str, question: str, transcript
     if scene is None or os.getenv('TALKORA_CLASS1_FIRST_DAY_QWEN_QA', '').lower() != 'true':
         return None
     target, model = scene
-    address = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
+    address = ollama_url()
     if address not in ('http://127.0.0.1:11434', 'http://localhost:11434'):
         return None
     rule = teaching_policy(1) + (
@@ -390,7 +391,7 @@ async def first_day_qwen_qa(language: str, title: str, question: str, transcript
     try:
         async with httpx.AsyncClient(timeout=6.0) as client:
             reply = await client.post(address + '/api/chat', json={
-                'model': os.getenv('OLLAMA_MODEL', 'qwen3:4b-instruct'),
+                'model': ollama_model(),
                 'stream': False, 'format': 'json',
                 'options': {'temperature': 0, 'num_predict': 90},
                 'messages': [{'role': 'system', 'content': rule}, {'role': 'user', 'content': user}],

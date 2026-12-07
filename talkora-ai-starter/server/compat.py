@@ -10,10 +10,11 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 
+from .runtime_config import ollama_url, ollama_model
 from .bridge_security import require_bridge_key
 from .lesson_teaching import LessonTeachingContext, current_teaching_context
 from .grade_profiles import teaching_policy
-from .grounded_coach import Class2GroundedContext, GroundedCoach
+from .grounded_coach import Class2GroundedContext, SharedGroundedContext, GroundedCoach
 from .class1_language import resolve_support_language
 
 router = APIRouter()
@@ -74,10 +75,36 @@ class BrainRequest(BaseModel):
     hintLevel: int = 0
     teachingContext: LessonTeachingContext | None = None
     class2Context: Class2GroundedContext | None = None
+    sharedContext: SharedGroundedContext | None = None
 
 @router.post('/v1/brain/respond', dependencies=[Depends(require_bridge_key)])
 async def brain_respond(req: BrainRequest) -> dict[str, Any]:
     current_teaching_context(req)
+    if req.sharedContext is not None:
+        packet = req.sharedContext
+        if (req.grade != packet.grade or req.levelId != packet.lessonKey
+                or req.studentName != 'Learner' or req.class2Context is not None
+                or req.teachingContext is not None or req.model_extra or req.conversationHistory
+                or req.recentMistakes or req.allowedVocabulary or req.learningObjectives
+                or req.sceneKey or req.activityTitle or req.currentQuestion
+                or req.waitingForRetry or req.hintLevel):
+            raise HTTPException(422, 'SHARED_CONTEXT_MISMATCH')
+        if os.getenv('TALKORA_SHARED_BRAIN_ENABLED', '').lower() != 'true':
+            raise HTTPException(403, 'SHARED_BRAIN_DISABLED')
+        allowed = {value.strip() for value in os.getenv('TALKORA_SHARED_BRAIN_LEVELS', '').split(',')}
+        if packet.lessonKey not in allowed:
+            raise HTTPException(403, 'SHARED_LEVEL_NOT_AUTHORIZED')
+        if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+            raise HTTPException(503, 'SHARED_BRAIN_AUTH_REQUIRED')
+        language = resolve_support_language(req.preferredExplanationLanguage, req.studentMessage)
+        if language is None:
+            raise HTTPException(422, 'Unsupported explanation language')
+        try:
+            message = await GroundedCoach().respond(packet, language, req.studentMessage)
+        except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+            raise HTTPException(502, 'SHARED_COACH_UNAVAILABLE_OR_REJECTED') from None
+        return {'message': message, 'activityComplete': False, 'memoryUpdates': [],
+                'detectedSkills': [], 'remainingSkills': [], 'shouldRetry': True}
     if req.class2Context is not None:
         if (req.grade != 2 or req.levelId != 'g02-l01' or req.studentName != 'Learner'
                 or req.teachingContext is not None or req.model_extra or req.conversationHistory
@@ -145,7 +172,7 @@ async def brain_respond(req: BrainRequest) -> dict[str, Any]:
                       'history':req.conversationHistory[-6:],'waitingForRetry':req.waitingForRetry,
                       'hintLevel':req.hintLevel},ensure_ascii=False)
     )
-    url = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
+    url = ollama_url()
     if url not in ('http://127.0.0.1:11434','http://localhost:11434'):
         raise HTTPException(503, 'Pilot accepts local Ollama only')
     try:
