@@ -10,6 +10,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 
+from .runtime_config import ollama_url, ollama_model
 from .bridge_security import require_bridge_key
 from .lesson_teaching import LessonTeachingContext, current_teaching_context
 from .grade_profiles import teaching_policy
@@ -145,7 +146,7 @@ async def brain_respond(req: BrainRequest) -> dict[str, Any]:
                       'history':req.conversationHistory[-6:],'waitingForRetry':req.waitingForRetry,
                       'hintLevel':req.hintLevel},ensure_ascii=False)
     )
-    url = os.getenv('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
+    url = ollama_url()
     if url not in ('http://127.0.0.1:11434','http://localhost:11434'):
         raise HTTPException(503, 'Pilot accepts local Ollama only')
     try:

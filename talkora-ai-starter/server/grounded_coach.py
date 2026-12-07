@@ -13,6 +13,7 @@ from typing import Annotated, Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from .runtime_config import ollama_url, ollama_model
 from .grade_profiles import teaching_policy
 from .learning_recall import LearningRecall, RECALL_POLICY
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
@@ -101,7 +102,7 @@ def build_prompt(context: GroundedContext, language: str, transcript: str):
     if cards:
         data["reviewedKnowledge"] = cards
     return {
-        "model": os.getenv("OLLAMA_MODEL", "talkora-qwen:16k"),
+        "model": ollama_model(grounded=True),
         "stream": False, "format": "json", "think": False, "keep_alive": "10m",
         "options": {"temperature": 0.25, "num_ctx": 4096, "num_predict": 120},
         "messages": [
@@ -155,7 +156,7 @@ class GroundedCoach:
         self.deadline, self.client = deadline, client
 
     async def respond(self, context: GroundedContext, language: str, transcript: str) -> str:
-        address = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+        address = ollama_url()
         if address not in ("http://127.0.0.1:11434", "http://localhost:11434"):
             raise CoachingRejected("Local Ollama required")
         payload = build_prompt(context, language, transcript)
