@@ -14,3 +14,5 @@ Do not create additional databases, services, workspaces or model downloads. Kee
 | Quality | educator review of multilingual explanations, factuality, age fit and support; p50/p95 end-to-end latency on actual hardware |
 
 Code tests and health responses do not equal live classroom acceptance. Record actual evidence before enabling new features.
+
+For actual classroom evidence, see [classroom acceptance reporting](talkora-ai-starter/README_CLASSROOM_ACCEPTANCE.md). No measured results or approvals are bundled.
