@@ -22,3 +22,8 @@ ollama/
 *.bin
 *.safetensors
 *.zip
+# Textbook files and derived local indexes must not be committed.
+*.pdf
+*.index.json
+*.source.json
+*.part

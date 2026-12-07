@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "scope": "English-language textbook, English-medium track, Maharashtra State Board, grades 1–10; KG uses original curriculum; other tracks not included.",
+  "catalogUrl": "https://ebooks.ebalbharati.in/ebook.aspx",
+  "licensingUrl": "https://services.ebalbharati.in/copyright/",
+  "books": [
+    {
+      "grade": 1,
+      "url": "https://ebooks.ebalbharati.in/pdfs/103050001.pdf",
+      "status": "previous-repo-verification",
+      "edition": "2025",
+      "note": "Verified in talkor/curriculum-research/curriculum-research.md on 2026-10-31; confirm school selection."
+    },
+    {
+      "grade": 2,
+      "url": "https://ebooks.ebalbharati.in/pdfs/203060001.pdf",
+      "status": "user-supplied-unverified",
+      "edition": "2026 (claimed in draft contract)",
+      "note": "Direct PDF unavailable during this review; verify title page before indexing."
+    },
+    {
+      "grade": 3,
+      "url": "https://ebooks.ebalbharati.in/pdfs/303020001.pdf",
+      "status": "older-candidate",
+      "edition": null,
+      "note": "Official indexed Standard Three title; revised 2026 book reported; do not automatically use older edition."
+    },
+    {
+      "grade": 4,
+      "url": null,
+      "status": "pending",
+      "edition": null,
+      "note": "Revised 2026 English-medium book; exact official link not verified."
+    },
+    {
+      "grade": 5,
+      "url": "https://ebooks.ebalbharati.in/pdfs/503020001.pdf",
+      "status": "official-title-indexed",
+      "edition": null,
+      "note": "Official indexed Standard Five title; current school edition not verified."
+    },
+    {
+      "grade": 6,
+      "url": null,
+      "status": "pending",
+      "edition": null,
+      "note": "Revised 2026 English-medium book; exact official link not verified."
+    },
+    {
+      "grade": 7,
+      "url": "https://ebooks.ebalbharati.in/pdfs/703020001.pdf",
+      "status": "official-title-indexed",
+      "edition": null,
+      "note": "Official indexed Standard Seven title; current school edition not verified."
+    },
+    {
+      "grade": 8,
+      "url": "https://ebooks.ebalbharati.in/pdfs/803020001.pdf",
+      "status": "official-title-indexed",
+      "edition": null,
+      "note": "Official indexed Standard VIII title; current school edition not verified."
+    },
+    {
+      "grade": 9,
+      "url": "https://ebooks.ebalbharati.in/pdfs/903030024.pdf",
+      "status": "official-title-indexed",
+      "edition": null,
+      "note": "Official indexed English Kumarbharati Standard Nine title; confirm school track."
+    },
+    {
+      "grade": 10,
+      "url": "https://ebooks.ebalbharati.in/pdfs/1003030024.pdf",
+      "status": "official-title-indexed",
+      "edition": null,
+      "note": "Official indexed English Kumarbharati Standard Ten title; confirm school track."
+    }
+  ]
+}
