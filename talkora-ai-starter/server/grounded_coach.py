@@ -14,6 +14,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from .grade_profiles import teaching_policy
+from .learning_recall import LearningRecall, RECALL_POLICY
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
 from .teaching import UNSAFE, requests_private_data
 
@@ -45,6 +46,7 @@ class GroundedContext(StrictData):
     question: str = Field(min_length=1, max_length=600)
     hints: LanguageHints
     learner: LearnerState
+    learningRecall: LearningRecall | None = None
     # Only support turns. Independent assessment stays outside generation.
     strategy: Literal["EXPLAIN", "GUIDE", "RETEACH"]
 
@@ -89,7 +91,9 @@ class CoachingRejected(ValueError):
 def build_prompt(context: GroundedContext, language: str, transcript: str):
     if language not in ("en", "hi", "mr"):
         raise CoachingRejected("Unsupported teaching language")
-    data = context.model_dump()
+    data = context.model_dump(exclude={"learningRecall"})
+    if context.learningRecall is not None:
+        data["learningRecall"] = context.learningRecall.model_dump()
     # Supply only the requested support language plus English. Do not send
     # other language hints, identity, credentials, raw memory or rubric answers.
     data["hints"] = {"en": context.hints.en, language: getattr(context.hints, language)}
@@ -109,6 +113,7 @@ def build_prompt(context: GroundedContext, language: str, transcript: str):
                 "invent textbook passages, claim to see anything, or certify learning. "
                 "Use the requested support language; retain relevant English learning words. "
                 "Use learner counts only to adjust support, never as proof of current mastery. "
+                + (RECALL_POLICY if context.learningRecall is not None else "") +
                 "EXPLAIN meaning; GUIDE with a small hint; RETEACH with a different grounded example. "
                 "Return exactly one JSON object with one string key message. "
                 "At most two short speakable sentences, 240 characters, one question. "
