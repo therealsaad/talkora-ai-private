@@ -1,12 +1,29 @@
 """Bounded Ollama NDJSON collection. Never publish partial model output."""
 import json
+from dataclasses import dataclass
+from time import perf_counter
 
 MAX_WIRE_BYTES = 65536
 MAX_CONTENT = 2000
 MAX_EVENTS = 1024
 
 
-async def collect_json_content(response) -> str:
+@dataclass
+class StreamTiming:
+    started: float
+    first_content_ms: int | None = None
+    done_ms: int | None = None
+    event_count: int = 0
+    load_ms: int | None = None
+    prompt_ms: int | None = None
+    generation_ms: int | None = None
+
+
+def _duration_ms(value):
+    return round(value / 1_000_000) if type(value) is int and 0 <= value <= 120_000_000_000 else None
+
+
+async def collect_json_content(response, timing: StreamTiming | None = None) -> str:
     pending = bytearray()
     content = []
     chars = events = wire = 0
@@ -32,12 +49,21 @@ async def collect_json_content(response) -> str:
         if chars > MAX_CONTENT:
             raise ValueError("Oversized model content")
         content.append(part)
+        if timing is not None:
+            timing.event_count = events
+            if part and timing.first_content_ms is None:
+                timing.first_content_ms = round((perf_counter() - timing.started) * 1000)
         if event["done"]:
             if event.get("done_reason", "stop") != "stop":
                 raise ValueError("Incomplete model response")
             finished = True
+            if timing is not None:
+                timing.done_ms = round((perf_counter() - timing.started) * 1000)
+                timing.load_ms = _duration_ms(event.get('load_duration'))
+                timing.prompt_ms = _duration_ms(event.get('prompt_eval_duration'))
+                timing.generation_ms = _duration_ms(event.get('eval_duration'))
 
-    async for chunk in response.aiter_bytes(chunk_size=1024):
+    async for chunk in response.aiter_bytes():
         wire += len(chunk)
         if wire > MAX_WIRE_BYTES:
             raise ValueError("Oversized model stream")
