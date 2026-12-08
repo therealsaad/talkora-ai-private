@@ -4,10 +4,11 @@ No other grade or lesson is enabled. No student data is persisted here.
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Annotated
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Header
+from .voice_timing import timing_id, accepted_id
 from pydantic import BaseModel, Field, ConfigDict
 
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
@@ -78,7 +79,7 @@ class BrainRequest(BaseModel):
     sharedContext: SharedGroundedContext | None = None
 
 @router.post('/v1/brain/respond', dependencies=[Depends(require_bridge_key)])
-async def brain_respond(req: BrainRequest) -> dict[str, Any]:
+async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Header(alias='X-Talkora-Latency-Id')] = None) -> dict[str, Any]:
     current_teaching_context(req)
     if req.sharedContext is not None:
         packet = req.sharedContext
@@ -122,10 +123,13 @@ async def brain_respond(req: BrainRequest) -> dict[str, Any]:
         language = resolve_support_language(req.preferredExplanationLanguage, req.studentMessage)
         if language is None:
             raise HTTPException(422, 'Unsupported explanation language')
+        token = timing_id.set(accepted_id(latency_id))
         try:
             message = await GroundedCoach().respond(req.class2Context, language, req.studentMessage)
         except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
             raise HTTPException(502, 'CLASS2_COACH_UNAVAILABLE_OR_REJECTED') from None
+        finally:
+            timing_id.reset(token)
         return {'message': message, 'activityComplete': False, 'memoryUpdates': [],
                 'detectedSkills': [], 'remainingSkills': [], 'shouldRetry': True}
     # Class 1 is opt-in and anchored to the authorized canonical level ID.
