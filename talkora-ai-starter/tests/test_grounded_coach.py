@@ -63,7 +63,10 @@ def test_requested_language_requires_support_wording():
 def test_mocked_local_inference_and_context():
     def handler(request):
         assert request.url == httpx.URL("http://127.0.0.1:11434/api/chat")
-        assert json.loads(request.content)["options"]["num_ctx"] == 4096
+        payload = json.loads(request.content)
+        assert payload["options"]["num_ctx"] == 16384
+        assert payload["keep_alive"] == -1
+        assert payload["think"] is False
         return httpx.Response(200, json={"message": {"content": '{"message":"Glad means happy."}'}})
     async def run():
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
