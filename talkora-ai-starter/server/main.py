@@ -1,8 +1,11 @@
+import asyncio
 import json
+import logging
 import os
 from pathlib import Path
 from server.compat import router as compat_router
-from server.runtime_config import ollama_url, ollama_model
+from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
+from server.qwen_warmup import warm_model
 import httpx
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -21,6 +24,35 @@ OLLAMA_URL = ollama_url()
 MODEL = ollama_model()
 app = FastAPI(title='Talkora Miss Julie AI Prototype')
 app.include_router(compat_router)
+
+
+async def _startup_warmup():
+    try:
+        await warm_model()
+    except Exception:
+        logging.getLogger(__name__).warning('Qwen warmup unavailable; login can retry')
+
+
+@app.on_event('startup')
+async def start_qwen_warmup():
+    if os.getenv('TALKORA_QWEN_STARTUP_WARMUP', 'true').lower() == 'true':
+        app.state.qwen_warmup_task = asyncio.create_task(_startup_warmup())
+
+
+@app.on_event('shutdown')
+async def stop_qwen_warmup():
+    task = getattr(app.state, 'qwen_warmup_task', None)
+    if task is not None:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
+
+@app.post('/v1/brain/warmup', dependencies=[Depends(require_bridge_key)])
+async def brain_warmup():
+    try:
+        return await warm_model()
+    except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+        raise HTTPException(status_code=503, detail='Local Qwen not ready') from exc
 
 class ChatRequest(BaseModel):
     level_id: str
@@ -52,7 +84,8 @@ async def chat(req: ChatRequest):
         async with httpx.AsyncClient(timeout=90.0) as client:
             result = await client.post(f'{OLLAMA_URL}/api/chat', json={
                 'model': MODEL, 'messages': messages, 'stream': False,
-                'format': 'json', 'options': {'temperature': 0.3, 'num_predict': 220}
+                'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
+                'options': {'temperature': 0.3, 'num_predict': 220, 'num_ctx': OLLAMA_NUM_CTX}
             })
             result.raise_for_status()
             raw = result.json()['message']['content']
