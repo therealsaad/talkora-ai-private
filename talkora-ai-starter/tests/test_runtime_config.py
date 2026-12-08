@@ -8,9 +8,9 @@ def test_explicit_installed_model_is_shared(monkeypatch):
     assert ollama_model() == ollama_model(grounded=True) == "talkora-qwen:16k"
 
 
-def test_legacy_defaults_are_not_silently_changed(monkeypatch):
+def test_canonical_default_uses_one_installed_model(monkeypatch):
     monkeypatch.delenv("OLLAMA_MODEL", raising=False)
-    assert ollama_model() == "qwen3:4b-instruct"
+    assert ollama_model() == "talkora-qwen:16k"
     assert ollama_model(grounded=True) == "talkora-qwen:16k"
 
 

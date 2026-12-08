@@ -161,7 +161,10 @@ def test_local_qwen_turn_reads_actual_child_answer_and_rejects_fake_mastery(monk
             return None
         async def post(self, url, json):
             assert url == 'http://127.0.0.1:11434/api/chat'
-            assert json['model'] == 'qwen3:4b-instruct'
+            assert json['model'] == 'talkora-qwen:16k'
+            assert json['keep_alive'] == -1
+            assert json['options']['num_ctx'] == 16384
+            assert json['think'] is False
             assert 'jump' in json['messages'][1]['content']
             assert 'I can skip.' in json['messages'][1]['content']
             return Reply(self.message)

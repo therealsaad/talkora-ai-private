@@ -12,7 +12,7 @@ python -m pytest -q tests
 ollama list
 ```
 
-Set OLLAMA_MODEL to the exact already-installed, reviewed model name in the same terminal that starts Uvicorn. The previously used talkora-qwen:16k is an example, not a download requirement. Explicit OLLAMA_MODEL applies to the canonical KG/Class 1 and grounded Class 2 paths alike; if omitted, the legacy and grounded defaults remain qwen3:4b-instruct and talkora-qwen:16k for backward compatibility. Set the existing matching TALKORA_SERVICE_KEY securely in Node and Python (at least 32 characters); do not print or commit it. Bind loopback only.
+Set OLLAMA_MODEL to the exact already-installed, reviewed model name in the same terminal that starts Uvicorn. The previously used talkora-qwen:16k is an example, not a download requirement. Explicit OLLAMA_MODEL applies to the canonical KG/Class 1 and grounded Class 2 paths alike; if omitted, every canonical route uses talkora-qwen:16k. All inference calls use 16,384 context tokens and keep_alive=-1 to avoid changing runners. Set the existing matching TALKORA_SERVICE_KEY securely in Node and Python (at least 32 characters); do not print or commit it. Bind loopback only.
 
 ```powershell
 $env:OLLAMA_URL = 'http://127.0.0.1:11434'
@@ -25,6 +25,10 @@ Preserve existing pilot flags for already authorized lessons. New optional flags
 Live Qwen speech always uses Azure via Node; Priya 8001 is the prerecorded generation pipeline. Never send real learner history to diagnostic tools.
 
 Related implementation notes: [grade profiles](README_GRADE_PROFILES.md), [grounded teaching](README_GROUNDED_COACH.md), [PDF ingestion](README_CURRICULUM_KNOWLEDGE.md), [reviewed knowledge](README_REVIEWED_KNOWLEDGE.md), [learning recall](README_LEARNING_RECALL.md).
+
+## Qwen warm-up
+
+Startup schedules a local empty Ollama generate request with keep_alive=-1 and 16K context. Disable only for isolated tests with TALKORA_QWEN_STARTUP_WARMUP=false. Authenticated Node callers can POST /v1/brain/warmup with the existing bridge key to retry or confirm loading; it returns 503 if unavailable. No student data or microphone is used. /health remains liveness. Warm-up does not prove teaching quality or voice latency. Model memory may still be reclaimed on restart or resource pressure.
 
 ## Local runtime acceptance
 
