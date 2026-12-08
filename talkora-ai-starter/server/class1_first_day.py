@@ -8,7 +8,7 @@ import os
 import json
 import httpx
 from typing import Any
-from .runtime_config import ollama_url, ollama_model
+from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from .grade_profiles import teaching_policy
 
 SCENES = {
@@ -331,8 +331,8 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
         async with httpx.AsyncClient(timeout=1.8) as client:
             reply = await client.post(address + '/api/chat', json={
                 'model': ollama_model(),
-                'stream': False, 'format': 'json',
-                'options': {'temperature': 0.35, 'num_predict': 140},
+                'stream': False, 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
+                'options': {'temperature': 0.35, 'num_predict': 140, 'num_ctx': OLLAMA_NUM_CTX},
                 'messages': [{'role': 'system', 'content': policy},
                              {'role': 'user', 'content': context}],
             })
@@ -392,8 +392,8 @@ async def first_day_qwen_qa(language: str, title: str, question: str, transcript
         async with httpx.AsyncClient(timeout=6.0) as client:
             reply = await client.post(address + '/api/chat', json={
                 'model': ollama_model(),
-                'stream': False, 'format': 'json',
-                'options': {'temperature': 0, 'num_predict': 90},
+                'stream': False, 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
+                'options': {'temperature': 0, 'num_predict': 90, 'num_ctx': OLLAMA_NUM_CTX},
                 'messages': [{'role': 'system', 'content': rule}, {'role': 'user', 'content': user}],
             })
             reply.raise_for_status()
