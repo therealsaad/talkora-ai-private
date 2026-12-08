@@ -10,7 +10,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 
-from .runtime_config import ollama_url, ollama_model
+from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from .bridge_security import require_bridge_key
 from .lesson_teaching import LessonTeachingContext, current_teaching_context
 from .grade_profiles import teaching_policy
@@ -177,8 +177,9 @@ async def brain_respond(req: BrainRequest) -> dict[str, Any]:
         raise HTTPException(503, 'Pilot accepts local Ollama only')
     try:
         async with httpx.AsyncClient(timeout=75) as client:
-            result = await client.post(url+'/api/chat',json={'model':os.getenv('OLLAMA_MODEL','qwen3:4b-instruct'),
-                'stream':False,'format':'json','options':{'temperature':0.2,'num_predict':350},
+            result = await client.post(url+'/api/chat',json={'model':ollama_model(),
+                'stream':False,'format':'json','think':False,'keep_alive':OLLAMA_KEEP_ALIVE,
+                'options':{'temperature':0.2,'num_predict':350,'num_ctx':OLLAMA_NUM_CTX},
                 'messages':[{'role':'system','content':system},{'role':'user','content':req.studentMessage}]})
             result.raise_for_status()
             data = json.loads(result.json()['message']['content'])
