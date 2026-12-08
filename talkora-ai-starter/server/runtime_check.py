@@ -14,7 +14,7 @@ import wave
 
 import httpx
 
-from .runtime_config import local_ollama_url, ollama_model
+from .runtime_config import local_ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 PRIYA = "http://127.0.0.1:8001"
 BRAIN = "http://127.0.0.1:8002"
@@ -70,10 +70,10 @@ def check_runtime(client: httpx.Client, *, generate: bool = False) -> dict:
     if generate:
         def model_inference(model):
             response = client.post(local_ollama_url() + "/api/chat", json={
-                "model": model, "stream": False, "think": False, "format": "json",
+                "model": model, "stream": False, "think": False, "format": "json", "keep_alive": OLLAMA_KEEP_ALIVE,
                 "messages": [{"role": "system", "content": "Return JSON with exactly one string key message."},
                              {"role": "user", "content": "Explain the meaning of glad in one short English sentence."}],
-                "options": {"num_predict": 80, "temperature": 0, "num_ctx": 4096},
+                "options": {"num_predict": 80, "temperature": 0, "num_ctx": OLLAMA_NUM_CTX},
             }, timeout=60, follow_redirects=False)
             response.raise_for_status()
             data = response.json()
