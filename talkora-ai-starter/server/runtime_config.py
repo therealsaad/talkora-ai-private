@@ -2,8 +2,9 @@
 import os
 
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
-LEGACY_MODEL = "qwen3:4b-instruct"
 GROUNDED_MODEL = "talkora-qwen:16k"
+OLLAMA_NUM_CTX = 16384
+OLLAMA_KEEP_ALIVE = -1
 
 
 def ollama_url() -> str:
@@ -11,9 +12,8 @@ def ollama_url() -> str:
 
 
 def ollama_model(*, grounded: bool = False) -> str:
-    # Preserve the existing defaults until an operator selects the installed
-    # model. Explicit OLLAMA_MODEL pins every canonical teaching route alike.
-    return os.getenv("OLLAMA_MODEL", GROUNDED_MODEL if grounded else LEGACY_MODEL).strip()
+    # All canonical routes must use the same installed runner and context.
+    return os.getenv("OLLAMA_MODEL", GROUNDED_MODEL).strip()
 
 
 def local_ollama_url() -> str:
