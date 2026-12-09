@@ -19,6 +19,7 @@ from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEE
 from .grade_profiles import teaching_policy
 from .learning_recall import LearningRecall, RECALL_POLICY
 from .ollama_stream import collect_json_content, StreamTiming
+from .voice_timing import log_qwen_timing
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
 from .teaching import UNSAFE, requests_private_data
 
@@ -198,6 +199,7 @@ class GroundedCoach:
                         timing.first_content_ms, timing.done_ms,
                         round((perf_counter() - timing.started) * 1000), timing.event_count,
                         timing.load_ms, timing.prompt_ms, timing.generation_ms)
+                    log_qwen_timing(timing, round((perf_counter() - timing.started) * 1000))
                     return message
                 raw = bytearray()
                 async for chunk in response.aiter_bytes(chunk_size=1024):
