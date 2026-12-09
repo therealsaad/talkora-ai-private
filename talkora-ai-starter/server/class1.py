@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from server.qwen_admission import qwen_slot
 from fastapi import HTTPException
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from .class1_adaptive import (CONTEXT_WORDS, FOUNDATION_WORDS, SYSTEM_INSTRUCTIONS,
@@ -279,7 +280,7 @@ async def query_qwen(target: str | None, transcript: str, observed: bool | None,
                'scaffold_instruction':plan.instruction if plan else 'Offer a small hint.'}
     try:
         # Keep voice-first lessons responsive if local Ollama is busy or cold.
-        async with httpx.AsyncClient(timeout=3.0) as client:
+        async with qwen_slot(), httpx.AsyncClient(timeout=3.0) as client:
             result = await client.post(url + '/api/chat', json={
                 'model':model, 'stream':False, 'format':'json', 'think':False, 'keep_alive':OLLAMA_KEEP_ALIVE,
                 'options':{'temperature':0.0,'num_predict':64,'num_ctx':OLLAMA_NUM_CTX},

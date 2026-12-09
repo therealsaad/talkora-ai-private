@@ -7,6 +7,7 @@ import re
 import os
 import json
 import httpx
+from server.qwen_admission import qwen_slot
 from typing import Any
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from .grade_profiles import teaching_policy
@@ -328,7 +329,7 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
     context = json.dumps(context_data, ensure_ascii=False)
     try:
         # A cold GPU must never hold the child's microphone turn for ten seconds.
-        async with httpx.AsyncClient(timeout=1.8) as client:
+        async with qwen_slot(), httpx.AsyncClient(timeout=1.8) as client:
             reply = await client.post(address + '/api/chat', json={
                 'model': ollama_model(),
                 'stream': False, 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
@@ -389,7 +390,7 @@ async def first_day_qwen_qa(language: str, title: str, question: str, transcript
     user = json.dumps({'language': language, 'scene': title, 'teacher_question': question[:180],
                        'student_words': transcript[:230], 'approved_model': model}, ensure_ascii=False)
     try:
-        async with httpx.AsyncClient(timeout=6.0) as client:
+        async with qwen_slot(), httpx.AsyncClient(timeout=6.0) as client:
             reply = await client.post(address + '/api/chat', json={
                 'model': ollama_model(),
                 'stream': False, 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,

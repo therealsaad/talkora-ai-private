@@ -7,6 +7,7 @@ from server.compat import router as compat_router
 from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from server.qwen_warmup import warm_model
 import httpx
+from server.qwen_admission import qwen_slot
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -81,7 +82,7 @@ async def chat(req: ChatRequest):
         {'role': 'user', 'content': req.message},
     ]
     try:
-        async with httpx.AsyncClient(timeout=90.0) as client:
+        async with qwen_slot(), httpx.AsyncClient(timeout=90.0) as client:
             result = await client.post(f'{OLLAMA_URL}/api/chat', json={
                 'model': MODEL, 'messages': messages, 'stream': False,
                 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
