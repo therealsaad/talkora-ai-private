@@ -13,3 +13,7 @@ python -m pytest -q tests
 ```
 
 Companion Node producer required before classroom use. Deploy reviewed Python consumer first; existing clients remain compatible. No PDF ingestion, full persistent-memory retrieval, streaming TTS, educator approval or live voice acceptance is claimed here.
+
+## Validated streaming pilot
+
+Set TALKORA_QWEN_NDJSON_ENABLED=true on the canonical Python brain. The model emits NDJSON fragments, but the bounded collector rejects incomplete, malformed or excessive streams and returns only a whole, validated response. Uvicorn logs numeric first-content, stream completion, validation and Ollama load/prompt/generation times for successful streams, with no learner data or model text. First content is a transport observation, not audio start. Node may then start Azure synthesis before the browser requests playback. Never send raw tokens or incomplete model JSON to students. The existing authored fallback, approval gates and server-owned progress stay unchanged.
