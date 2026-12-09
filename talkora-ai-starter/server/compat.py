@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Annotated
 
 import httpx
+from server.qwen_admission import qwen_slot
 from fastapi import APIRouter, Depends, HTTPException, Header
 from .voice_timing import timing_id, accepted_id
 from pydantic import BaseModel, Field, ConfigDict
@@ -180,7 +181,7 @@ async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Hea
     if url not in ('http://127.0.0.1:11434','http://localhost:11434'):
         raise HTTPException(503, 'Pilot accepts local Ollama only')
     try:
-        async with httpx.AsyncClient(timeout=75) as client:
+        async with qwen_slot(), httpx.AsyncClient(timeout=75) as client:
             result = await client.post(url+'/api/chat',json={'model':ollama_model(),
                 'stream':False,'format':'json','think':False,'keep_alive':OLLAMA_KEEP_ALIVE,
                 'options':{'temperature':0.2,'num_predict':350,'num_ctx':OLLAMA_NUM_CTX},
