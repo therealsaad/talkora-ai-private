@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from .grade_profiles import teaching_policy
 from .learning_recall import LearningRecall, RECALL_POLICY
+from .qwen_admission import qwen_slot
 from .ollama_stream import collect_json_content, StreamTiming
 from .voice_timing import log_qwen_timing
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
@@ -211,7 +212,7 @@ class GroundedCoach:
 
         # Reuse the bounded envelope and wall-clock pattern proven in the old
         # development coach, without its synthetic curriculum or session cache.
-        async with asyncio.timeout(self.deadline):
+        async with asyncio.timeout(self.deadline), qwen_slot():
             if self.client is not None:
                 return await generate(self.client)
             async with httpx.AsyncClient(timeout=self.deadline, trust_env=False) as client:
