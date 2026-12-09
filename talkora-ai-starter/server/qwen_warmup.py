@@ -4,6 +4,7 @@ from time import monotonic
 
 import httpx
 
+from .qwen_admission import qwen_slot
 from .runtime_config import local_ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 _lock = asyncio.Lock()
@@ -26,5 +27,5 @@ async def warm_request(client):
 
 async def warm_model():
     async with _lock:
-        async with httpx.AsyncClient(timeout=30.0, follow_redirects=False) as client:
+        async with qwen_slot(warmup=True), httpx.AsyncClient(timeout=30.0, follow_redirects=False) as client:
             return await warm_request(client)
