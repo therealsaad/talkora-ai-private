@@ -5,6 +5,8 @@ The caller retains its authored fallback when this advisory coach rejects a turn
 """
 import asyncio
 import json
+import logging
+from time import perf_counter
 import os
 import re
 import unicodedata
@@ -16,7 +18,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from .grade_profiles import teaching_policy
 from .learning_recall import LearningRecall, RECALL_POLICY
-from .ollama_stream import collect_json_content
+from .ollama_stream import collect_json_content, StreamTiming
+from .voice_timing import log_qwen_timing
 from .reviewed_knowledge import SourceIdentity, knowledge_for_context
 from .teaching import UNSAFE, requests_private_data
 
@@ -185,10 +188,19 @@ class GroundedCoach:
         payload["stream"] = os.getenv("TALKORA_QWEN_NDJSON_ENABLED", "").lower() == "true"
 
         async def generate(client):
+            timing = StreamTiming(perf_counter())
             async with client.stream("POST", address + "/api/chat", json=payload) as response:
                 response.raise_for_status()
                 if payload["stream"]:
-                    return validate_message(await collect_json_content(response), language)
+                    message = validate_message(await collect_json_content(response, timing), language)
+                    # Log only numeric provider/validation timing, never the input or output.
+                    logging.getLogger('uvicorn.error').info(
+                        'Qwen validated stream firstContentMs=%s doneMs=%s validatedMs=%s events=%s loadMs=%s promptMs=%s generationMs=%s',
+                        timing.first_content_ms, timing.done_ms,
+                        round((perf_counter() - timing.started) * 1000), timing.event_count,
+                        timing.load_ms, timing.prompt_ms, timing.generation_ms)
+                    log_qwen_timing(timing, round((perf_counter() - timing.started) * 1000))
+                    return message
                 raw = bytearray()
                 async for chunk in response.aiter_bytes(chunk_size=1024):
                     raw.extend(chunk)
