@@ -8,7 +8,9 @@ from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLA
 from server.qwen_warmup import warm_model
 import httpx
 from server.qwen_admission import qwen_slot
+from server.brain_readiness import BrainReadiness, guard_enabled, validate_guard
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from server.bridge_security import require_bridge_key, require_experimental_chat_approval
@@ -23,7 +25,8 @@ LESSONS = ({x['level_id']: x for x in json.loads(seed_path.read_text(encoding='u
 SYSTEM = (ROOT / 'prompts/miss_julie.txt').read_text(encoding='utf-8')
 OLLAMA_URL = ollama_url()
 MODEL = ollama_model()
-app = FastAPI(title='Talkora Miss Julie AI Prototype')
+app = FastAPI(title='Talkora Miss Julie AI Prototype',
+              **({'docs_url': None, 'redoc_url': None, 'openapi_url': None} if guard_enabled() else {}))
 app.include_router(compat_router)
 
 
@@ -36,17 +39,31 @@ async def _startup_warmup():
 
 @app.on_event('startup')
 async def start_qwen_warmup():
+    validate_guard()
+    app.state.brain_readiness = BrainReadiness()
+    if guard_enabled():
+        app.state.qwen_warmup_task = asyncio.create_task(app.state.brain_readiness.recover())
+        return
     if os.getenv('TALKORA_QWEN_STARTUP_WARMUP', 'true').lower() == 'true':
         app.state.qwen_warmup_task = asyncio.create_task(_startup_warmup())
 
 
 @app.on_event('shutdown')
 async def stop_qwen_warmup():
+    readiness = getattr(app.state, 'brain_readiness', None)
+    if readiness is not None:
+        readiness.draining = True
     task = getattr(app.state, 'qwen_warmup_task', None)
     if task is not None:
         task.cancel()
         await asyncio.gather(task, return_exceptions=True)
 
+
+@app.get('/v1/brain/ready', dependencies=[Depends(require_bridge_key)])
+async def brain_ready():
+    readiness = getattr(app.state, 'brain_readiness', None)
+    ready = readiness is not None and await readiness.check()
+    return JSONResponse({'ready': ready}, status_code=200 if ready else 503, headers={'Cache-Control': 'no-store'})
 
 @app.post('/v1/brain/warmup', dependencies=[Depends(require_bridge_key)])
 async def brain_warmup():
