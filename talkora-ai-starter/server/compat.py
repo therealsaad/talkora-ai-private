@@ -84,7 +84,7 @@ class BrainRequest(BaseModel):
 @router.post('/v1/brain/respond', dependencies=[Depends(require_bridge_key)])
 async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Header(alias='X-Talkora-Latency-Id')] = None) -> dict[str, Any]:
     if req.spokenPreviewContext is not None:
-        if (req.grade != 1 or req.levelId != 'spoken-v2-g01-l01' or req.studentMessage != 'Staff rehearsal'
+        if (req.grade != 1 or req.levelId != 'spoken-v2-g01-l01' or req.studentMessage != ('Published speaking practice' if req.spokenPreviewContext.audience == 'published' else 'Staff rehearsal')
                 or req.studentName != 'Learner' or req.teachingContext is not None or req.class2Context is not None
                 or req.sharedContext is not None or req.model_extra or req.conversationHistory or req.recentMistakes
                 or req.allowedVocabulary or req.learningObjectives or req.sceneKey or req.activityTitle or req.currentQuestion
