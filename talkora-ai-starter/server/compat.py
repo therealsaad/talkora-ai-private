@@ -18,7 +18,7 @@ from .lesson_teaching import LessonTeachingContext, current_teaching_context
 from .grade_profiles import teaching_policy
 from .grounded_coach import Class2GroundedContext, SharedGroundedContext, GroundedCoach
 from .class1_language import resolve_support_language
-from .spoken_preview import SpokenPreviewRequest, respond_preview
+from .spoken_preview import SpokenPreviewRequest, respond_preview, validate_preview_identity
 
 router = APIRouter()
 PILOT = json.loads((Path(__file__).resolve().parents[1] / 'phase3/kg1.json').read_text(encoding='utf-8'))
@@ -84,12 +84,13 @@ class BrainRequest(BaseModel):
 @router.post('/v1/brain/respond', dependencies=[Depends(require_bridge_key)])
 async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Header(alias='X-Talkora-Latency-Id')] = None) -> dict[str, Any]:
     if req.spokenPreviewContext is not None:
-        if (req.grade != 1 or req.levelId != 'spoken-v2-g01-l01' or req.studentMessage != ('Published speaking practice' if req.spokenPreviewContext.audience == 'published' else 'Staff rehearsal')
+        if (req.studentMessage != ('Published speaking practice' if req.spokenPreviewContext.audience == 'published' else 'Staff rehearsal')
                 or req.studentName != 'Learner' or req.teachingContext is not None or req.class2Context is not None
                 or req.sharedContext is not None or req.model_extra or req.conversationHistory or req.recentMistakes
                 or req.allowedVocabulary or req.learningObjectives or req.sceneKey or req.activityTitle or req.currentQuestion
                 or req.waitingForRetry or req.hintLevel or req.preferredExplanationLanguage != 'English'):
             raise HTTPException(422, 'SPOKEN_PREVIEW_CONTEXT_MISMATCH')
+        validate_preview_identity(req.spokenPreviewContext, req.grade, req.levelId)
         return await respond_preview(req.spokenPreviewContext)
     current_teaching_context(req)
     if req.sharedContext is not None:
