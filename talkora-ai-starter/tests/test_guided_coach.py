@@ -45,3 +45,10 @@ def test_conversation_contract():
         conversation(studentId='secret')
     with pytest.raises(ValidationError):
         conversation(utterance='x'*241)
+
+def test_conversation_modes():
+    assert conversation().mode == 'conversation'
+    assert conversation(mode='accepted').mode == 'accepted'
+    assert conversation(mode='encouragement', utterance='The learner made a speaking attempt.', prompt='Give only brief encouragement without answers.').mode == 'encouragement'
+    with pytest.raises(ValidationError):
+        conversation(mode='advance')
