@@ -19,7 +19,10 @@ from .grade_profiles import teaching_policy
 from .grounded_coach import Class2GroundedContext, SharedGroundedContext, GroundedCoach
 from .class1_language import resolve_support_language
 
+from .guided_coach import router as guided_coach_router
+
 router = APIRouter()
+router.include_router(guided_coach_router)
 PILOT = json.loads((Path(__file__).resolve().parents[1] / 'phase3/kg1.json').read_text(encoding='utf-8'))
 EMOTIONS = {'welcome', 'encouraging', 'delighted', 'thinking', 'celebrating', 'gentle_correction', 'modeling', 'retry'}
 
