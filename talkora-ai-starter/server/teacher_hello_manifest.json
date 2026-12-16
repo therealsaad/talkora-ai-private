@@ -1,0 +1,433 @@
+{
+  "lessonId": "spoken-v2-g01-l01",
+  "revision": "v4-guided-draft",
+  "title": "Hello and Me, Class 1",
+  "ageBand": "five to seven",
+  "steps": {
+    "spoken-v2-g01-l01-s01-t04": {
+      "text": "Now you say hello to me.",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s01-t06": {
+      "text": "What can you say when I leave?",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s02-t04": {
+      "text": "Now introduce yourself using a pretend name.",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s02-t05": {
+      "text": "Try the sentence My name is, with a pretend name.",
+      "targets": [
+        "my name is sentence"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s03-t03": {
+      "text": "Say boy.",
+      "targets": [
+        "boy"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s03-t05": {
+      "text": "Say girl.",
+      "targets": [
+        "girl"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s03-t07": {
+      "text": "Who helps you learn?",
+      "targets": [
+        "teacher"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s03-t09": {
+      "text": "Say friend.",
+      "targets": [
+        "friend"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s04-t02": {
+      "text": "What is this place?",
+      "targets": [
+        "school"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s04-t04": {
+      "text": "What is this?",
+      "targets": [
+        "book"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s04-t06": {
+      "text": "What do we carry our books in?",
+      "targets": [
+        "bag"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s05-t02": {
+      "text": "Hello! What can you say back?",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s05-t03": {
+      "text": "I'm going home now. What can you say?",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s06-t03": {
+      "text": "Greet me first.",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s06-t04": {
+      "text": "Now introduce yourself using a pretend name.",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s07-t02": {
+      "text": "What is this?",
+      "targets": [
+        "book"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s07-t03": {
+      "text": "What is this?",
+      "targets": [
+        "bag"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s07-t04": {
+      "text": "What place is this?",
+      "targets": [
+        "school"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s07-t05": {
+      "text": "What do we carry to keep our books together?",
+      "targets": [
+        "bag"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s08-t03": {
+      "text": "Now say a complete greeting with I am and a pretend name.",
+      "targets": [
+        "greeting with i am"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s08-t05": {
+      "text": "Try the other way to introduce yourself.",
+      "targets": [
+        "greeting with my name is"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s09-t02": {
+      "text": "Hello! It's nice to meet you.",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s09-t03": {
+      "text": "What is your pretend name?",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s09-t04": {
+      "text": "It was nice talking to you. I'm going now.",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s10-t03": {
+      "text": "Here is a new friend. What could you say?",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s10-t04": {
+      "text": "Introduce yourself to your new friend with a pretend name.",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s11-t03": {
+      "text": "Greet your teacher.",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s11-t04": {
+      "text": "Look at these school things. Tell me one thing you can see.",
+      "targets": [
+        "book",
+        "bag"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s12-t02": {
+      "text": "We have just met. What would you say?",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s12-t03": {
+      "text": "Introduce yourself.",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s12-t04": {
+      "text": "It is time to leave. What would you say?",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t02": {
+      "text": "Who is this?",
+      "targets": [
+        "boy"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t03": {
+      "text": "Who is this?",
+      "targets": [
+        "girl"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t04": {
+      "text": "Who is this?",
+      "targets": [
+        "teacher"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t05": {
+      "text": "Who is this?",
+      "targets": [
+        "friend"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t06": {
+      "text": "What place is this?",
+      "targets": [
+        "school"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t07": {
+      "text": "What is this?",
+      "targets": [
+        "book"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s13-t08": {
+      "text": "What is this?",
+      "targets": [
+        "bag"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s14-t03": {
+      "text": "Say book.",
+      "targets": [
+        "book"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t04": {
+      "text": "Say bag.",
+      "targets": [
+        "bag"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t06": {
+      "text": "Say girl.",
+      "targets": [
+        "girl"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t07": {
+      "text": "Say goodbye.",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t10": {
+      "text": "Say bag and tag.",
+      "targets": [
+        "bag and tag"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t11": {
+      "text": "Say book and look.",
+      "targets": [
+        "book and look"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t13": {
+      "text": "Say hello.",
+      "targets": [
+        "hello"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t14": {
+      "text": "Say goodbye.",
+      "targets": [
+        "goodbye"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s14-t15": {
+      "text": "Say school.",
+      "targets": [
+        "school"
+      ],
+      "independent": false
+    },
+    "spoken-v2-g01-l01-s15-t02": {
+      "text": "What would you say when you meet?",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s15-t03": {
+      "text": "Introduce yourself using a pretend name.",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s15-t04": {
+      "text": "Now it is time to go home. What would you say?",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t02": {
+      "text": "What do you say when you meet someone?",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t03": {
+      "text": "What do you say when you leave?",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t04": {
+      "text": "What do we call the word people use to call us?",
+      "targets": [
+        "name"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t05": {
+      "text": "What is this?",
+      "targets": [
+        "book"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t06": {
+      "text": "What is this?",
+      "targets": [
+        "bag"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t07": {
+      "text": "Imagine you meet a new friend. Greet them.",
+      "targets": [
+        "hello",
+        "hi"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t08": {
+      "text": "Introduce yourself with a pretend name.",
+      "targets": [
+        "name sentence"
+      ],
+      "independent": true
+    },
+    "spoken-v2-g01-l01-s16-t09": {
+      "text": "Now end the conversation politely.",
+      "targets": [
+        "goodbye",
+        "bye"
+      ],
+      "independent": true
+    }
+  }
+}
