@@ -1,0 +1,85 @@
+"""Versioned teacher-turn contract; only reviewed manifests may be registered."""
+import asyncio
+import json
+import os
+import re
+from pathlib import Path
+from typing import Literal
+
+import httpx
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+
+from .bridge_security import require_bridge_key
+from .guided_coach import generate_teacher_reply
+
+router = APIRouter()
+
+VERSION = 'teacher-turn-v2'
+SOCIAL_PROMPT = 'Respond directly and warmly to the greeting or courtesy. Do not teach or grade this social turn.'
+RESTRICTED_PROMPT = 'Give only brief encouragement without answers.'
+SOCIAL_WORDS = frozenset(('Assalamualaikum', 'Hello', 'Good morning', 'Good afternoon',
+    'Good evening', 'Namaste', 'Namaskar', 'How are you', 'Thank you', 'Goodbye'))
+OBSERVATIONS = frozenset(('The learner completed the speaking task.', 'The learner made a speaking attempt.'))
+HELLO = json.loads(Path(__file__).with_name('teacher_hello_manifest.json').read_text(encoding='utf-8'))
+# Explicitly registered server-owned metadata, never an arbitrary lesson from a client.
+LESSONS = {HELLO['lessonId']: HELLO}
+
+class TeacherTurnRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    version: Literal['teacher-turn-v2']
+    lessonId: str = Field(pattern=r'^spoken-v2-g(?:0[1-9]|10)-l(?:0[1-9]|[1-9][0-9])$')
+    revision: str = Field(pattern=r'^[a-z0-9][a-z0-9-]{0,63}$')
+    stepId: str = Field(min_length=1, max_length=100)
+    utterance: str = Field(min_length=1, max_length=240)
+    locale: Literal['en', 'hi', 'mr']
+    intent: Literal['conversation', 'accepted', 'encouragement', 'social']
+
+class TeacherReply(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    prompt: str
+    utterance: str
+    locale: Literal['en', 'hi', 'mr']
+    mode: Literal['conversation', 'accepted', 'encouragement']
+
+def resolve_teacher_turn(req: TeacherTurnRequest) -> tuple[TeacherReply, str, str]:
+    lesson = LESSONS.get(req.lessonId)
+    if not lesson or req.revision != lesson['revision']:
+        raise ValueError('Unregistered lesson revision')
+    step = lesson['steps'].get(req.stepId)
+    if not step:
+        raise ValueError('Unregistered speaking step')
+    if req.intent == 'social':
+        if req.utterance not in SOCIAL_WORDS:
+            raise ValueError('Social turn must be canonical')
+        prompt, mode = SOCIAL_PROMPT, 'conversation'
+    elif req.intent == 'encouragement':
+        if req.utterance not in OBSERVATIONS:
+            raise ValueError('Restricted observation required')
+        prompt, mode = RESTRICTED_PROMPT, 'encouragement'
+    else:
+        if step['independent']:
+            raise ValueError('Independent recall requires restricted observation')
+        teacher_question = re.fullmatch(r"(?:what is your name|what's your name|your name please|आपका नाम क्या है|तुमचं नाव काय आहे)[?.! ]*", req.utterance.strip(), re.I)
+        name_step = any('name' in t or 'i am' in t for t in step['targets'])
+        if (name_step and not teacher_question) or re.search(r"\b(?:i am|i'm|my name is)\s+", req.utterance, re.I):
+            raise ValueError('Name exercise requires restricted observation')
+        prompt = (step['text'] + ' Learning focus: ' + ', '.join(step['targets']) + '.')[:240]
+        mode = req.intent
+    return TeacherReply(prompt=prompt, utterance=req.utterance, locale=req.locale, mode=mode), lesson['title'], lesson['ageBand']
+
+@router.post('/v2/brain/teacher-turn', dependencies=[Depends(require_bridge_key)])
+async def teacher_turn(req: TeacherTurnRequest):
+    if os.getenv('TALKORA_GUIDED_CONVERSATION_ENABLED', '').lower() != 'true' or os.getenv('TALKORA_GUIDED_QWEN_ENABLED', '').lower() != 'true':
+        raise HTTPException(403, 'Teacher conversation disabled')
+    if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+        raise HTTPException(503, 'Teacher authentication required')
+    try:
+        resolved, title, age = resolve_teacher_turn(req)
+    except ValueError:
+        raise HTTPException(422, 'Teacher turn not registered or permitted') from None
+    try:
+        reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age), timeout=7)
+    except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(502, 'Teacher reply unavailable') from None
+    return {'version': VERSION, 'reply': reply}

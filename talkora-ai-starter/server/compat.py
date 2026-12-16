@@ -21,9 +21,11 @@ from .class1_language import resolve_support_language
 from .spoken_preview import SpokenPreviewRequest, respond_preview, validate_preview_identity
 
 from .guided_coach import router as guided_coach_router
+from .teacher_turn_contract import router as teacher_turn_router
 
 router = APIRouter()
 router.include_router(guided_coach_router)
+router.include_router(teacher_turn_router)
 PILOT = json.loads((Path(__file__).resolve().parents[1] / 'phase3/kg1.json').read_text(encoding='utf-8'))
 EMOTIONS = {'welcome', 'encouraging', 'delighted', 'thinking', 'celebrating', 'gentle_correction', 'modeling', 'retry'}
 
