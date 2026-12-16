@@ -7,11 +7,13 @@ from pathlib import Path
 from typing import Literal
 
 import httpx
-from fastapi import Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from .bridge_security import require_bridge_key
-from .guided_coach import router, generate_teacher_reply
+from .guided_coach import generate_teacher_reply
+
+router = APIRouter()
 
 VERSION = 'teacher-turn-v2'
 SOCIAL_PROMPT = 'Respond directly and warmly to the greeting or courtesy. Do not teach or grade this social turn.'
