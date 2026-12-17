@@ -53,9 +53,9 @@ def harness(monkeypatch):
         async def post(self, url, *, json):
             calls.append((url, json))
             context = jsonlib.loads(json['messages'][1]['content'])
-            answer = override.get('reply', context['allowedReplies'][0])
+            answer = override.get('value', {'choice': 0} if 'allowedChoices' in context else {'reply': context['allowedReplies'][0]})
             return httpx.Response(200, request=httpx.Request('POST', url),
-                                  json={'message': {'content': jsonlib.dumps({'reply': answer}, ensure_ascii=False)}})
+                                  json={'message': {'content': jsonlib.dumps(answer, ensure_ascii=False)}})
 
     monkeypatch.setattr(guided_coach.httpx, 'AsyncClient', FakeOllama)
     app = FastAPI()
@@ -87,13 +87,15 @@ def test_colours_live_contract_with_offline_ollama(harness, step, locale, result
     url, payload = calls[0]
     assert url == 'http://127.0.0.1:11434/api/chat'
     context = jsonlib.loads(payload['messages'][1]['content'])
-    assert set(context) == {'lesson', 'currentQuestion', 'learnerSpeech', 'replyLanguage', 'mode', 'allowedReplies'}
+    assert set(context) == {'lesson', 'currentQuestion', 'learnerSpeech', 'replyLanguage', 'mode', 'allowedChoices'}
     assert context['lesson'] == 'Colours, Class 1'
     assert context['currentQuestion'] == RESTRICTED_PROMPT
     assert context['learnerSpeech'] == OBSERVATIONS[result]
     assert context['replyLanguage'] == locale
     assert context['mode'] == 'encouragement'
-    assert context['allowedReplies'][0] == CHOICES[locale][result]
+    assert context['allowedChoices'][0] == {'choice': 0, 'reply': CHOICES[locale][result]}
+    assert payload['format'] == {'type': 'object', 'properties': {'choice': {'type': 'integer', 'enum': list(range(len(context['allowedChoices'])))}}, 'required': ['choice'], 'additionalProperties': False}
+    assert 'Return only JSON with choice' in payload['messages'][0]['content']
 
 
 def test_colours_rejects_unregistered_or_unrestricted_packets_before_inference(harness, monkeypatch):
@@ -114,9 +116,30 @@ def test_colours_rejects_unregistered_or_unrestricted_packets_before_inference(h
     assert calls == []
 
 
-def test_wrong_model_reply_is_not_passed_to_student(harness):
+@pytest.mark.parametrize('invalid', [{'reply': 'Well done!'}, {'choice': -1}, {'choice': 2}, {'choice': True}, {'choice': '0'}, {'choice': 0, 'reply': 'Well done!'}, [], None])
+def test_invalid_model_choice_is_not_passed_to_student(harness, invalid):
     client, calls, override = harness
-    override['reply'] = 'Well done!'  # a retry is not an accepted attempt
-    response = client.post('/v2/brain/teacher-turn', headers={'X-Talkora-Service-Key': KEY}, json=packet())
+    override['value'] = invalid
+    response = client.post('/v2/brain/teacher-turn', headers={'X-Talkora-Service-Key': KEY}, json=packet(locale='mr'))
     assert response.status_code == 502
     assert len(calls) == 1
+
+
+def test_valid_second_marathi_choice_is_rendered_exactly(harness):
+    client, calls, override = harness
+    override['value'] = {'choice': 1}
+    response = client.post('/v2/brain/teacher-turn', headers={'X-Talkora-Service-Key': KEY}, json=packet(locale='mr'))
+    assert response.status_code == 200
+    assert response.json() == {'version': 'teacher-turn-v2', 'reply': 'निवांतपणे प्रयत्न करा.'}
+    assert len(calls) == 1
+
+
+def test_hello_keeps_existing_text_schema(harness):
+    client, calls, _ = harness
+    from server.teacher_turn_contract import HELLO
+    step = next(k for k, v in HELLO['steps'].items() if v['independent'])
+    response = client.post('/v2/brain/teacher-turn', headers={'X-Talkora-Service-Key': KEY},
+                           json=packet(lessonId=HELLO['lessonId'], revision=HELLO['revision'], stepId=step, locale='en'))
+    assert response.status_code == 200
+    assert response.json() == {'version': 'teacher-turn-v2', 'reply': 'Keep trying!'}
+    assert calls[0][1]['format']['properties'] == {'reply': {'type': 'string'}}

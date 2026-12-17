@@ -84,7 +84,12 @@ async def teacher_turn(req: TeacherTurnRequest):
     except ValueError:
         raise HTTPException(422, 'Teacher turn not registered or permitted') from None
     try:
-        reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age), timeout=7)
+        # Select a reviewed phrase for Colours only; legacy Hello keeps its
+        # existing inference schema, validation and response contract.
+        if req.lessonId == COLOURS['lessonId']:
+            reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age, select_restricted=True), timeout=7)
+        else:
+            reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age), timeout=7)
     except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         raise HTTPException(502, 'Teacher reply unavailable') from None
     return {'version': VERSION, 'reply': reply}
