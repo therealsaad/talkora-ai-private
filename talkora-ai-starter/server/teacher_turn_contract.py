@@ -93,3 +93,28 @@ async def teacher_turn(req: TeacherTurnRequest):
     except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         raise HTTPException(502, 'Teacher reply unavailable') from None
     return {'version': VERSION, 'reply': reply}
+
+
+# Semantic evaluation is separate from spoken feedback. Initially only
+# supported, non-personal Hello vocabulary questions are registered.
+# The transport receives a short, bounded English vocabulary phrase, never
+# audio, identity, free-form child speech or independent assessment answers.
+from .semantic_answer import SemanticRequest, evaluate_semantic_answer
+
+@router.post('/v2/brain/semantic-answer', dependencies=[Depends(require_bridge_key)])
+async def semantic_answer(req: SemanticRequest):
+    if os.getenv('TALKORA_SEMANTIC_EVALUATION_ENABLED') != 'true' or os.getenv('TALKORA_GUIDED_QWEN_ENABLED') != 'true':
+        raise HTTPException(403, 'Semantic evaluation disabled')
+    if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+        raise HTTPException(503, 'Teacher authentication required')
+    lesson = LESSONS.get(req.lessonId)
+    step = lesson['steps'].get(req.stepId) if lesson and req.revision == lesson['revision'] else None
+    # Current Colours manifest intentionally contains no grading data. Never
+    # infer permission to evaluate from its encouragement registration.
+    if not step or req.lessonId != HELLO['lessonId'] or step.get('independent') or len(step.get('targets', [])) != 1 or not step.get('text', '').startswith(('What ', 'Who ')):
+        raise HTTPException(422, 'Semantic step not registered')
+    try:
+        verdict = await asyncio.wait_for(evaluate_semantic_answer(step['targets'][0], step['text'], req.phrase), timeout=4)
+    except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(502, 'Semantic evaluation unavailable') from None
+    return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision, 'stepId': req.stepId, 'verdict': verdict}
