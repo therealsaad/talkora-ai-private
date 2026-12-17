@@ -1,0 +1,238 @@
+{
+  "lessonId": "spoken-v2-g01-l02",
+  "revision": "v1-colours-guided-draft",
+  "title": "Colours, Class 1",
+  "ageBand": "five to seven",
+  "source": "therealsaad/talkor backend/src/curriculum/spoken-v2/colours-guided-microturns-draft.json",
+  "sourceBlob": "b55f7e5775e29fb13cdf9591f57fb153021729a5",
+  "steps": {
+    "spoken-v2-g01-l02-s01-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s01-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s01-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s02-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s02-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s02-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s03-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s03-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s03-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s03-t09": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s04-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s04-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s04-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s05-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s05-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s05-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s05-t09": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s06-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s06-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s06-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s07-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s07-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s07-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s07-t09": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s08-t04": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s08-t06": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s09-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s09-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s09-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s09-t09": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s10-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s10-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s10-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s11-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s11-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s11-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s12-t02": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s12-t03": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s12-t04": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s12-t05": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t02": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t03": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t04": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t05": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t06": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t07": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t08": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t09": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t10": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s13-t11": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s14-t03": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s14-t05": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s14-t07": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s14-t09": {
+      "independent": false
+    },
+    "spoken-v2-g01-l02-s15-t02": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t03": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t04": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t05": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t06": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t07": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t08": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t09": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t10": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s15-t11": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t02": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t03": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t04": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t05": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t06": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t07": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t08": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t09": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t10": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t11": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t12": {
+      "independent": true
+    },
+    "spoken-v2-g01-l02-s16-t13": {
+      "independent": true
+    }
+  }
+}
