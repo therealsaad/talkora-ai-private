@@ -22,8 +22,9 @@ SOCIAL_WORDS = frozenset(('Assalamualaikum', 'Hello', 'Good morning', 'Good afte
     'Good evening', 'Namaste', 'Namaskar', 'How are you', 'Thank you', 'Goodbye'))
 OBSERVATIONS = frozenset(('The learner completed the speaking task.', 'The learner made a speaking attempt.'))
 HELLO = json.loads(Path(__file__).with_name('teacher_hello_manifest.json').read_text(encoding='utf-8'))
+COLOURS = json.loads(Path(__file__).with_name('teacher_colours_manifest.json').read_text(encoding='utf-8'))
 # Explicitly registered server-owned metadata, never an arbitrary lesson from a client.
-LESSONS = {HELLO['lessonId']: HELLO}
+LESSONS = {lesson['lessonId']: lesson for lesson in (HELLO, COLOURS)}
 
 class TeacherTurnRequest(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
@@ -49,6 +50,10 @@ def resolve_teacher_turn(req: TeacherTurnRequest) -> tuple[TeacherReply, str, st
     step = lesson['steps'].get(req.stepId)
     if not step:
         raise ValueError('Unregistered speaking step')
+    # Colours sends only a neutral result category. Do not allow arbitrary
+    # child speech, free conversation, or assessment targets into its brain.
+    if req.lessonId == COLOURS['lessonId'] and req.intent != 'encouragement':
+        raise ValueError('Colours requires restricted encouragement')
     if req.intent == 'social':
         if req.utterance not in SOCIAL_WORDS:
             raise ValueError('Social turn must be canonical')

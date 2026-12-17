@@ -33,3 +33,7 @@ Startup schedules a local empty Ollama generate request with keep_alive=-1 and 1
 ## Local runtime acceptance
 
 With both existing services and Ollama running, use `python -m server.runtime_check` for non-generation readiness. Run `python -m server.runtime_check --generate` explicitly to check actual local inference and Priya WAV output (may warm the existing cache). It reports elapsed times, model and voice identity, not generated text or secrets. This is not a student endpoint, educator review, microphone-to-speaker measurement, or proof that the lesson integration is ready.
+
+## Class 1 Level 2 — Colours
+
+The versioned `/v2/brain/teacher-turn` registry includes the reviewed Colours draft's 76 speaking step IDs (from the Talkor authored manifest). The shared Qwen runner accepts only the two neutral encouragement observations for Colours; raw student speech, colour answers, unregistered steps/revisions, and free-form intents are rejected before inference. Level 1 retains its existing policy. For a local synthetic acceptance, run the canonical service with `TALKORA_GUIDED_QWEN_ENABLED=true`, `TALKORA_GUIDED_CONVERSATION_ENABLED=true` and the existing matching bridge credential; run the Talkor backend's `check-colours-qwen.ts` runner separately. A registered draft is not student publication.

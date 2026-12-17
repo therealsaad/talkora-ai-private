@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from server.teacher_turn_contract import TeacherTurnRequest, resolve_teacher_turn, HELLO, LESSONS
+from server.teacher_turn_contract import TeacherTurnRequest, resolve_teacher_turn, HELLO, COLOURS, LESSONS
 
 def packet(**kwargs):
     return TeacherTurnRequest(**dict({
@@ -17,13 +17,13 @@ def test_registered_adapter_uses_canonical_prompt():
     assert title == 'Hello and Me, Class 1'
     assert age == 'five to seven'
     assert len(HELLO['steps']) == 58
-    assert list(LESSONS) == [HELLO['lessonId']]
+    assert list(LESSONS) == [HELLO['lessonId'], COLOURS['lessonId']]
 
 def test_version_and_unregistered_curriculum_are_rejected():
     for bad in ({'version': 'unknown'}, {'prompt': 'Untrusted prompt'}, {'studentId': 'fake'}, {'history': []}, {'advance': True}):
         with pytest.raises(ValidationError):
             packet(**bad)
-    for bad in ({'lessonId': 'spoken-v2-g01-l02'}, {'revision': 'other'}, {'stepId': 'spoken-v2-g01-l01-s01-t01'}):
+    for bad in ({'lessonId': 'spoken-v2-g01-l03'}, {'revision': 'other'}, {'stepId': 'spoken-v2-g01-l01-s01-t01'}):
         with pytest.raises(ValueError):
             resolve_teacher_turn(packet(**bad))
 
