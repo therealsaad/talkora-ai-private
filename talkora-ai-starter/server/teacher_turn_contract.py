@@ -118,3 +118,26 @@ async def semantic_answer(req: SemanticRequest):
     except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         raise HTTPException(502, 'Semantic evaluation unavailable') from None
     return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision, 'stepId': req.stepId, 'verdict': verdict}
+
+
+# V1 remains available for existing pilot clients. V2 requires an independently
+# registered rubric and a second opt-in; encouragement grants no assessment access.
+from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric, evaluate_universal_answer
+
+@router.post('/v2/brain/semantic-answer-v2', dependencies=[Depends(require_bridge_key)])
+async def universal_semantic_answer(req: UniversalSemanticRequest):
+    if (os.getenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED') != 'true'
+            or os.getenv('TALKORA_SEMANTIC_EVALUATION_ENABLED') != 'true'
+            or os.getenv('TALKORA_GUIDED_QWEN_ENABLED') != 'true'):
+        raise HTTPException(403, 'Universal semantic evaluation disabled')
+    if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+        raise HTTPException(503, 'Teacher authentication required')
+    try:
+        resolve_rubric(req)
+    except ValueError:
+        raise HTTPException(422, 'Semantic expression not registered') from None
+    try:
+        verdict = await asyncio.wait_for(evaluate_universal_answer(req), timeout=4)
+    except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(502, 'Semantic evaluation unavailable') from None
+    return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision, 'stepId': req.stepId, 'verdict': verdict}
