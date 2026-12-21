@@ -45,3 +45,25 @@ def test_each_brain_flag_is_required_and_diagnosed(harness, monkeypatch, caplog)
         assert 'this is red' not in caplog.text
         monkeypatch.setenv(flag, 'true')
     assert not calls
+
+
+def test_class2_scope_requires_staff_flag_and_negative_probe_is_separate(harness, monkeypatch):
+    client, calls, output = harness
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    common = {'X-Talkora-Service-Key': KEY}
+    good = packet('spoken-v2-g02-l02-s04', 'this is my bed')
+    wrong = packet('spoken-v2-g02-l02-s04', 'this is my kitchen')
+    endpoint = '/v2/brain/semantic-answer-v2'
+    probe = '/v2/brain/semantic-negative-probe'
+    assert client.post(endpoint, json=good, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
+    assert client.post(endpoint, json=good, headers=common).json()['verdict'] == 'match'
+    assert client.post(endpoint, json=wrong, headers=common).status_code == 422
+    assert client.post(probe, json=wrong, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
+    assert client.post(probe, json=wrong).status_code == 401
+    assert client.post(probe, json=good, headers=common).status_code == 422
+    assert client.post(probe, json=dict(wrong, phrase='my name is red'), headers=common).status_code == 422
+    output['value'] = {'verdict':'retry'}
+    assert client.post(probe, json=wrong, headers=common).json()['verdict'] == 'retry'
+    assert len(calls) == 2

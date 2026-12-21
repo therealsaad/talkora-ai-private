@@ -129,6 +129,8 @@ from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric,
 async def universal_semantic_answer(req: UniversalSemanticRequest):
     flags = ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
              'TALKORA_GUIDED_QWEN_ENABLED')
+    if req.lessonId.startswith('spoken-v2-g02-'):
+        flags += ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
     disabled = [name for name in flags if os.getenv(name) != 'true']
     log = logging.getLogger('uvicorn.error')
     if disabled:
@@ -152,3 +154,25 @@ async def universal_semantic_answer(req: UniversalSemanticRequest):
         raise HTTPException(502, 'Semantic evaluation unavailable') from None
     return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision, 'stepId': req.stepId, 'verdict': verdict}
 
+
+# Synthetic operator-only negative fixtures: no student route calls this endpoint.
+@router.post('/v2/brain/semantic-negative-probe', dependencies=[Depends(require_bridge_key)])
+async def semantic_negative_probe(req: UniversalSemanticRequest):
+    flags = ('TALKORA_GUIDED_QWEN_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
+             'TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED')
+    if req.lessonId.startswith('spoken-v2-g02-'):
+        flags += ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
+    if any(os.getenv(flag) != 'true' for flag in flags):
+        raise HTTPException(403, 'Synthetic negative probe disabled')
+    if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+        raise HTTPException(503, 'Teacher authentication required')
+    try:
+        resolve_rubric(req, negative_probe=True)
+    except ValueError:
+        raise HTTPException(422, 'Synthetic negative probe not registered') from None
+    try:
+        verdict = await asyncio.wait_for(evaluate_universal_answer(req, negative_probe=True), timeout=4)
+    except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(502, 'Synthetic negative probe unavailable') from None
+    return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision,
+            'stepId': req.stepId, 'verdict': verdict}
