@@ -70,6 +70,9 @@ async def brain_warmup():
     try:
         return await warm_model()
     except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+        logging.getLogger('uvicorn.error').warning(
+            'Qwen warmup failed reason=%s upstreamStatus=%s', type(exc).__name__, status)
         raise HTTPException(status_code=503, detail='Local Qwen not ready') from exc
 
 class ChatRequest(BaseModel):
@@ -112,3 +115,4 @@ async def chat(req: ChatRequest):
                                 **{k: str(payload.get(k, '')) for k in ('reply', 'hint', 'next_question', 'feedback')})
     except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
         raise HTTPException(status_code=502, detail='Local model failed to return a valid response') from exc
+
