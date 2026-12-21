@@ -50,7 +50,7 @@ async def evaluate_universal_answer(req: UniversalSemanticRequest) -> str:
     context['candidatePhrase'] = req.phrase
     schema = {'type': 'object', 'properties': {'verdict': {'type': 'string', 'enum': list(VERDICTS)}},
               'required': ['verdict'], 'additionalProperties': False}
-    async with qwen_slot(), httpx.AsyncClient(timeout=3.5) as client:
+    async with qwen_slot(), httpx.AsyncClient(timeout=3.5, trust_env=False, follow_redirects=False) as client:
         response = await client.post(url + '/api/chat', json={
             'model': ollama_model(), 'stream': False, 'think': False, 'format': schema,
             'keep_alive': OLLAMA_KEEP_ALIVE,
@@ -63,3 +63,4 @@ async def evaluate_universal_answer(req: UniversalSemanticRequest) -> str:
                 {'role': 'user', 'content': json.dumps(context)}]})
         response.raise_for_status()
         return validate_universal_verdict(json.loads(response.json()['message']['content']))
+

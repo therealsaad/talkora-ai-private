@@ -1,6 +1,7 @@
 """Versioned teacher-turn contract; only reviewed manifests may be registered."""
 import asyncio
 import json
+import logging
 import os
 import re
 from pathlib import Path
@@ -126,18 +127,28 @@ from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric,
 
 @router.post('/v2/brain/semantic-answer-v2', dependencies=[Depends(require_bridge_key)])
 async def universal_semantic_answer(req: UniversalSemanticRequest):
-    if (os.getenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED') != 'true'
-            or os.getenv('TALKORA_SEMANTIC_EVALUATION_ENABLED') != 'true'
-            or os.getenv('TALKORA_GUIDED_QWEN_ENABLED') != 'true'):
+    flags = ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
+             'TALKORA_GUIDED_QWEN_ENABLED')
+    disabled = [name for name in flags if os.getenv(name) != 'true']
+    log = logging.getLogger('uvicorn.error')
+    if disabled:
+        log.warning('Universal semantic disabled flags=%s', ','.join(disabled))
         raise HTTPException(403, 'Universal semantic evaluation disabled')
     if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+        log.warning('Universal semantic service credential not configured')
         raise HTTPException(503, 'Teacher authentication required')
     try:
         resolve_rubric(req)
     except ValueError:
+        log.warning('Universal semantic registration rejected')
         raise HTTPException(422, 'Semantic expression not registered') from None
     try:
         verdict = await asyncio.wait_for(evaluate_universal_answer(req), timeout=4)
-    except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+    except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        # Only the exception class/status, never its body, URL or learner phrase.
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+        log.warning('Universal semantic inference unavailable reason=%s upstreamStatus=%s',
+                    type(exc).__name__, status)
         raise HTTPException(502, 'Semantic evaluation unavailable') from None
     return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision, 'stepId': req.stepId, 'verdict': verdict}
+

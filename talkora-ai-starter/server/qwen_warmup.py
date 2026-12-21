@@ -27,5 +27,6 @@ async def warm_request(client):
 
 async def warm_model():
     async with _lock:
-        async with qwen_slot(warmup=True), httpx.AsyncClient(timeout=30.0, follow_redirects=False) as client:
+        async with qwen_slot(warmup=True), httpx.AsyncClient(timeout=30.0, trust_env=False, follow_redirects=False) as client:
             return await warm_request(client)
+

@@ -36,3 +36,22 @@ def test_unconfirmed_warmup_is_not_ready(monkeypatch):
                 await warm_request(client)
 
     asyncio.run(run())
+
+
+
+def test_warmup_local_client_ignores_environment_proxy(monkeypatch):
+    from server import qwen_warmup
+    monkeypatch.setenv('TALKORA_QWEN_ADMISSION_ENABLED', 'false')
+    monkeypatch.setenv('OLLAMA_URL', 'http://127.0.0.1:11434')
+    real_client = httpx.AsyncClient
+    options = {}
+
+    def client(**kwargs):
+        options.update(kwargs)
+        return real_client(transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json={'done': True})), **kwargs)
+
+    monkeypatch.setattr(qwen_warmup.httpx, 'AsyncClient', client)
+    assert asyncio.run(qwen_warmup.warm_model())['ready']
+    assert options['trust_env'] is False
+    assert options['follow_redirects'] is False

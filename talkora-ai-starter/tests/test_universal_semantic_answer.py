@@ -26,3 +26,22 @@ def test_universal_scope_and_privacy(harness, monkeypatch):
     for verdict in ('partial', 'retry', 'uncertain'):
         output['value'] = {'verdict': verdict}
         assert post(packet()).json()['verdict'] == verdict
+
+
+def test_each_brain_flag_is_required_and_diagnosed(harness, monkeypatch, caplog):
+    client, calls, _ = harness
+    flags = ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
+             'TALKORA_GUIDED_QWEN_ENABLED')
+    for flag in flags:
+        monkeypatch.setenv(flag, 'true')
+    for flag in flags:
+        monkeypatch.delenv(flag)
+        with caplog.at_level('WARNING'):
+            response = client.post('/v2/brain/semantic-answer-v2', json=packet(),
+                                   headers={'X-Talkora-Service-Key': KEY})
+        assert response.status_code == 403
+        assert flag in caplog.text
+        assert KEY not in caplog.text
+        assert 'this is red' not in caplog.text
+        monkeypatch.setenv(flag, 'true')
+    assert not calls
