@@ -6,7 +6,7 @@ from time import monotonic
 
 import httpx
 
-from .runtime_config import local_ollama_url, ollama_model
+from .runtime_config import local_ollama_url, ollama_model, CANONICAL_QWEN_MODEL, loaded_qwen_matches
 from .qwen_warmup import warm_model
 from .qwen_admission import admission
 from .bridge_security import is_production
@@ -17,12 +17,12 @@ def guard_enabled():
 
 
 def validate_guard():
+    if ollama_model() != CANONICAL_QWEN_MODEL:
+        raise RuntimeError("Voice runtime requires the approved Qwen model qwen3:4b-instruct")
     if not guard_enabled():
         return
     if len(os.getenv("TALKORA_SERVICE_KEY", "").strip()) < 32:
         raise RuntimeError("Voice guard requires a strong bridge secret")
-    if ollama_model() != "talkora-qwen:16k":
-        raise RuntimeError("Voice guard requires the approved Qwen model alias")
     local_ollama_url()
     if os.getenv("TALKORA_QWEN_ADMISSION_ENABLED") != "true":
         raise RuntimeError("Voice guard requires bounded Qwen admission")
@@ -34,12 +34,7 @@ def validate_guard():
 async def model_loaded(client):
     response = await client.get(local_ollama_url() + "/api/ps")
     response.raise_for_status()
-    data = response.json()
-    models = data.get("models") if isinstance(data, dict) else None
-    return isinstance(models, list) and any(
-        isinstance(item, dict) and (item.get("name") == ollama_model() or item.get("model") == ollama_model())
-        for item in models
-    )
+    return ollama_model() == CANONICAL_QWEN_MODEL and loaded_qwen_matches(response.json())
 
 
 class BrainReadiness:

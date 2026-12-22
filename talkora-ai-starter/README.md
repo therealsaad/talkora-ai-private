@@ -12,11 +12,11 @@ python -m pytest -q tests
 ollama list
 ```
 
-Set OLLAMA_MODEL to the exact already-installed, reviewed model name in the same terminal that starts Uvicorn. The previously used talkora-qwen:16k is an example, not a download requirement. Explicit OLLAMA_MODEL applies to the canonical KG/Class 1 and grounded Class 2 paths alike; if omitted, every canonical route uses talkora-qwen:16k. All inference calls use 16,384 context tokens and keep_alive=-1 to avoid changing runners. Set the existing matching TALKORA_SERVICE_KEY securely in Node and Python (at least 32 characters); do not print or commit it. Bind loopback only.
+The canonical local runner is qwen3:4b-instruct. Set OLLAMA_MODEL to this exact installed name in the terminal starting Uvicorn (or leave it unset to use that default). A stale alias is rejected at startup; no additional model download is required. All inference calls use 16,384 context tokens and keep_alive=-1 to avoid changing runners. Set the existing matching TALKORA_SERVICE_KEY securely in Node and Python (at least 32 characters); do not print or commit it. Bind loopback only.
 
 ```powershell
 $env:OLLAMA_URL = 'http://127.0.0.1:11434'
-$env:OLLAMA_MODEL = 'talkora-qwen:16k'
+$env:OLLAMA_MODEL = 'qwen3:4b-instruct'
 python -m uvicorn server.main:app --host 127.0.0.1 --port 8002
 ```
 
@@ -28,7 +28,7 @@ Related implementation notes: [grade profiles](README_GRADE_PROFILES.md), [groun
 
 ## Qwen warm-up
 
-Startup schedules a local empty Ollama generate request with keep_alive=-1 and 16K context. Disable only for isolated tests with TALKORA_QWEN_STARTUP_WARMUP=false. Authenticated Node callers can POST /v1/brain/warmup with the existing bridge key to retry or confirm loading; it returns 503 if unavailable. No student data or microphone is used. /health remains liveness. Warm-up does not prove teaching quality or voice latency. Model memory may still be reclaimed on restart or resource pressure.
+Startup schedules a local empty Ollama generate request with keep_alive=-1 and 16K context. Disable only for isolated tests with TALKORA_QWEN_STARTUP_WARMUP=false. Authenticated Node callers can POST /v1/brain/warmup with the existing bridge key to retry or confirm loading; it returns 503 if unavailable or if Ollama /api/ps does not confirm the canonical model and 16384 context_length. No student data or microphone is used. /health remains liveness. Warm-up does not prove teaching quality or voice latency. Model memory may still be reclaimed on restart or resource pressure.
 
 ## Local runtime acceptance
 
