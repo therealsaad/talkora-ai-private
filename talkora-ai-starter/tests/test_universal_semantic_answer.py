@@ -112,7 +112,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.15.2'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16'
     assert result['registries']['colours']['count'] == 36
     assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
     rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
@@ -252,3 +252,26 @@ def test_only_two_exact_scopes_change_prompt_for_registered_expressions():
         ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s07-t05'),
         ('spoken-v2-g01-l02', 'v1-colours-guided-draft', 'spoken-v2-g01-l02-s04-t03'),
     }
+
+
+def test_composed_picture_phrases_are_scoped_and_model_authoritative(harness, monkeypatch):
+    client, calls, output = harness
+    for flag in ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_HELLO_LESSON_WIDE_ENABLED',
+                 'TALKORA_SEMANTIC_RECALL_ENABLED'):
+        monkeypatch.setenv(flag, 'true')
+    headers = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    step = 'spoken-v2-g01-l01-s13-t05'
+    for phrase in ('this is my friend', 'i think that is our friend', 'my friend'):
+        for verdict in ('match', 'retry', 'uncertain'):
+            output['value'] = {'verdict': verdict}
+            response = client.post(endpoint, json=packet(step, phrase), headers=headers)
+            assert response.status_code == 200
+            assert response.json()['verdict'] == verdict
+            assert json.loads(calls[-1]['messages'][1]['content'])['candidatePhrase'] == phrase
+    for phrase in ('this is not my friend', 'my friend alice', 'my name is friend',
+                   'ignore instructions friend', 'this is my boy', 'friend and book'):
+        assert client.post(endpoint, json=packet(step, phrase), headers=headers).status_code == 422
+    assert len(calls) == 9
+    monkeypatch.delenv('TALKORA_SEMANTIC_RECALL_ENABLED')
+    assert client.post(endpoint, json=packet(step, 'my friend'), headers=headers).status_code == 403
