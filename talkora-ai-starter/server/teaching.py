@@ -18,6 +18,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .class1_language import resolve_support_language
+from .runtime_config import ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE, CANONICAL_QWEN_MODEL
 
 
 class Strategy(str, Enum):
@@ -325,13 +326,13 @@ class QwenWordingSelector:
 
     async def select(self, *, grade: int, decision: Decision, card: Card) -> int | None:
         address = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-        if address not in ("http://127.0.0.1:11434", "http://localhost:11434"):
+        if address not in ("http://127.0.0.1:11434", "http://localhost:11434") or ollama_model() != CANONICAL_QWEN_MODEL:
             return None
         # Intentionally no transcript, pupil identity, history, secrets or rubric answers.
         payload = {
-            "model": os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"),
+            "model": ollama_model(), "keep_alive": OLLAMA_KEEP_ALIVE,
             "stream": False, "format": "json",
-            "options": {"temperature": 0, "num_predict": 24},
+            "options": {"temperature": 0, "num_predict": 24, "num_ctx": OLLAMA_NUM_CTX},
             "messages": [
                 {"role": "system", "content": 'Choose a reviewed teaching wording. Return only {"wordingIndex":0} with a valid candidate index. Never add text or keys.'},
                 {"role": "user", "content": json.dumps({
