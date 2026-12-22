@@ -1,3 +1,4 @@
+import json
 from test_semantic_answer import harness, KEY
 from server.universal_semantic_answer import RUBRICS
 
@@ -111,6 +112,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.15'
     assert result['registries']['colours']['count'] == 36
     assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
     rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
@@ -131,3 +133,58 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     wrong = dict(first, phrase=rows[0]['negativeProbe'])
     assert client.post(probe, json=wrong, headers=common).json()['verdict'] == 'retry'
     assert len(calls) == 37
+
+
+def test_accuracy_policy_disambiguates_three_live_failures_without_overriding_qwen(harness, monkeypatch):
+    client, calls, output = harness
+    common = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
+    cases = [
+        ('spoken-v2-g01-l01-s07-t05', 'we keep our books in a backpack',
+         'What do we carry to keep our books together?', 'a backpack',
+         'same verb or wording'),
+        ('spoken-v2-g01-l02-s04-t03', 'this looks red',
+         'What colour do you see? Say a little English sentence.', 'i can see red',
+         'grammatical subject and predicate expressing perception or appearance'),
+        ('spoken-v2-g02-l02-s10', 'this is my garden',
+         'Repeat the reviewed model sentence.', 'this is my garden',
+         'not scene narration'),
+    ]
+    for step, phrase, question, example, guidance in cases:
+        data = packet(step, phrase)
+        for verdict in ('match', 'partial', 'retry', 'uncertain'):
+            output['value'] = {'verdict': verdict}
+            assert client.post(endpoint, json=data, headers=common).json()['verdict'] == verdict
+            messages = calls[-1]['messages']
+            context = json.loads(messages[1]['content'])
+            assert context['candidatePhrase'] == phrase
+            assert context['question'] == question
+            assert context['reviewedExample'] == example
+            assert guidance in messages[0]['content']
+            assert 'expectedVerdict' not in context
+            assert 'Flowers grow in the garden.' not in messages[1]['content']
+    assert len(calls) == 12
+    # No widening of the allowlist, no inference for exact known partials.
+    for step, phrase in (
+        (cases[0][0], 'not a backpack'), (cases[1][0], 'this is blue'),
+        (cases[2][0], 'this is my kitchen'),
+    ):
+        assert client.post(endpoint, json=packet(step, phrase), headers=common).status_code == 422
+    assert client.post(endpoint, json=packet(cases[1][0], 'red'), headers=common).json()['verdict'] == 'partial'
+    assert client.post(endpoint, json=packet(cases[2][0], 'garden'), headers=common).json()['verdict'] == 'partial'
+    assert len(calls) == 12
+
+    # Existing real-model negative probes still reach Qwen, without any positive-verdict hint.
+    monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
+    output['value'] = {'verdict': 'retry'}
+    for step, phrase in ((cases[0][0], 'a book'), (cases[1][0], 'this is not red'),
+                         ('spoken-v2-g02-l02-s04', 'this is my kitchen')):
+        response = client.post('/v2/brain/semantic-negative-probe',
+                               json=packet(step, phrase), headers=common)
+        assert response.json()['verdict'] == 'retry'
+        context = json.loads(calls[-1]['messages'][1]['content'])
+        assert context['candidatePhrase'] == phrase
+        assert 'expectedVerdict' not in context
+    assert len(calls) == 15
