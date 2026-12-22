@@ -67,3 +67,32 @@ def test_class2_scope_requires_staff_flag_and_negative_probe_is_separate(harness
     output['value'] = {'verdict':'retry'}
     assert client.post(probe, json=wrong, headers=common).json()['verdict'] == 'retry'
     assert len(calls) == 2
+
+
+def test_lesson_wide_recall_scope_and_privacy(harness, monkeypatch):
+    from server.universal_semantic_answer import LESSON_WIDE
+    client, calls, output = harness
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    common = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    probe = '/v2/brain/semantic-negative-probe'
+    row = packet('spoken-v2-g01-l01-s13-t03', 'girl')
+    assert len(LESSON_WIDE) == 40
+    assert sum(r['independent'] for r in LESSON_WIDE.values()) == 18
+    assert client.post(endpoint, json=row, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_HELLO_LESSON_WIDE_ENABLED', 'true')
+    assert client.post(endpoint, json=row, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_SEMANTIC_RECALL_ENABLED', 'true')
+    assert client.post(endpoint, json=row).status_code == 401
+    for r in LESSON_WIDE.values():
+        positive = packet(r['stepId'], r['matches'][0])
+        assert client.post(endpoint, json=positive, headers=common).json()['verdict'] == 'match'
+        assert client.post(endpoint, json=dict(positive, phrase=r['negativeProbe']), headers=common).status_code == 422
+    assert client.post(endpoint, json=dict(row, phrase='my name is alice'), headers=common).status_code == 422
+    assert client.post(endpoint, json=dict(row, stepId='spoken-v2-g01-l01-s12-t03'), headers=common).status_code == 422
+    wrong = dict(row, phrase='boy')
+    assert client.post(probe, json=wrong, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
+    output['value'] = {'verdict': 'retry'}
+    assert client.post(probe, json=wrong, headers=common).json()['verdict'] == 'retry'
+    assert len(calls) == 41
