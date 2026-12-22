@@ -77,14 +77,15 @@ def test_lesson_wide_recall_scope_and_privacy(harness, monkeypatch):
     endpoint = '/v2/brain/semantic-answer-v2'
     probe = '/v2/brain/semantic-negative-probe'
     row = packet('spoken-v2-g01-l01-s13-t03', 'girl')
-    assert len(LESSON_WIDE) == 40
-    assert sum(r['independent'] for r in LESSON_WIDE.values()) == 18
+    hello = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l01']
+    assert len(hello) == 40
+    assert sum(r['independent'] for r in hello) == 18
     assert client.post(endpoint, json=row, headers=common).status_code == 403
     monkeypatch.setenv('TALKORA_HELLO_LESSON_WIDE_ENABLED', 'true')
     assert client.post(endpoint, json=row, headers=common).status_code == 403
     monkeypatch.setenv('TALKORA_SEMANTIC_RECALL_ENABLED', 'true')
     assert client.post(endpoint, json=row).status_code == 401
-    for r in LESSON_WIDE.values():
+    for r in hello:
         positive = packet(r['stepId'], r['matches'][0])
         assert client.post(endpoint, json=positive, headers=common).json()['verdict'] == 'match'
         assert client.post(endpoint, json=dict(positive, phrase=r['negativeProbe']), headers=common).status_code == 422
@@ -96,3 +97,37 @@ def test_lesson_wide_recall_scope_and_privacy(harness, monkeypatch):
     output['value'] = {'verdict': 'retry'}
     assert client.post(probe, json=wrong, headers=common).json()['verdict'] == 'retry'
     assert len(calls) == 41
+
+
+
+def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
+    from server.universal_semantic_answer import LESSON_WIDE, semantic_capabilities
+    client, calls, output = harness
+    common = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    cap = '/v2/brain/semantic-capabilities'
+    probe = '/v2/brain/semantic-negative-probe'
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    assert client.get(cap).status_code == 401
+    result = client.get(cap, headers=common).json()
+    assert result == semantic_capabilities()
+    assert result['registries']['colours']['count'] == 36
+    assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
+    rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
+    assert len(rows) == 36 and all(r['independent'] for r in rows)
+    first = packet(rows[0]['stepId'], rows[0]['matches'][0])
+    assert client.post(endpoint, json=first, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_HELLO_LESSON_WIDE_ENABLED', 'true')
+    assert client.post(endpoint, json=first, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_COLOURS_LESSON_WIDE_ENABLED', 'true')
+    assert client.post(endpoint, json=first, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_SEMANTIC_RECALL_ENABLED', 'true')
+    for r in rows:
+        data = packet(r['stepId'], r['matches'][0])
+        assert client.post(endpoint, json=data, headers=common).json()['verdict'] == 'match'
+        assert client.post(endpoint, json=dict(data, phrase=r['negativeProbe']), headers=common).status_code == 422
+    monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
+    output['value'] = {'verdict': 'retry'}
+    wrong = dict(first, phrase=rows[0]['negativeProbe'])
+    assert client.post(probe, json=wrong, headers=common).json()['verdict'] == 'retry'
+    assert len(calls) == 37

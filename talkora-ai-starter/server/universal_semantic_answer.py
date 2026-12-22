@@ -1,5 +1,6 @@
 """Versioned curriculum rubric evaluation; never a progress or feedback writer."""
 import json
+import hashlib
 from pathlib import Path
 from typing import Literal
 
@@ -11,16 +12,14 @@ from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEE
 
 VERSION = 'semantic-answer-v2'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
-RUBRICS = {
-    (row['lessonId'], row['revision'], row['stepId']): row
-    for row in json.loads(Path(__file__).with_name('semantic_rubrics.json').read_text(encoding='utf-8'))
-}
-
-
-LESSON_WIDE = {
-    (row['lessonId'], row['revision'], row['stepId']): row
-    for row in json.loads(Path(__file__).with_name('semantic_hello_lesson_wide.json').read_text(encoding='utf-8'))
-}
+REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
+                  'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json'}
+REGISTRY_ROWS = {name: json.loads(Path(__file__).with_name(filename).read_text(encoding='utf-8'))
+                 for name, filename in REGISTRY_FILES.items()}
+RUBRICS = {(row['lessonId'], row['revision'], row['stepId']): row
+           for row in REGISTRY_ROWS['baseline']}
+LESSON_WIDE = {(row['lessonId'], row['revision'], row['stepId']): row
+               for name in ('hello', 'colours') for row in REGISTRY_ROWS[name]}
 RUBRICS.update(LESSON_WIDE)
 
 
@@ -28,13 +27,13 @@ def lesson_wide_flags(req) -> tuple[str, ...]:
     row = LESSON_WIDE.get((req.lessonId, req.revision, req.stepId))
     if row is None:
         return ()
-    return ('TALKORA_HELLO_LESSON_WIDE_ENABLED',) + (
+    flag = 'TALKORA_COLOURS_LESSON_WIDE_ENABLED' if req.lessonId == 'spoken-v2-g01-l02' else 'TALKORA_HELLO_LESSON_WIDE_ENABLED'
+    return (flag,) + (
         ('TALKORA_SEMANTIC_RECALL_ENABLED',) if row['independent'] else ())
 
 
 NEGATIVE_PROBES = frozenset(
-    (row['stepId'], row['phrase']) for row in json.loads(
-        Path(__file__).with_name('semantic_negative_probes.json').read_text(encoding='utf-8'))
+    (row['stepId'], row['phrase']) for row in REGISTRY_ROWS['negatives']
 ) | frozenset((row['stepId'], row['negativeProbe']) for row in LESSON_WIDE.values())
 
 
@@ -97,3 +96,14 @@ async def evaluate_universal_answer(req: UniversalSemanticRequest, *, negative_p
         response.raise_for_status()
         return validate_universal_verdict(json.loads(response.json()['message']['content']))
 
+
+
+def semantic_capabilities() -> dict:
+    # Fingerprint the loaded rows, not files that might have changed under an
+    # older running process. Restarting both services is still required.
+    registries = {}
+    for name, rows in REGISTRY_ROWS.items():
+        canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+        registries[name] = {'count': len(rows), 'sha256': hashlib.sha256(canonical.encode('utf-8')).hexdigest()}
+    return {'version': VERSION, 'model': ollama_model(), 'registries': registries,
+            'inferenceVerified': False, 'studentReleaseCertified': False}

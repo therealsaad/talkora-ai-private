@@ -123,7 +123,14 @@ async def semantic_answer(req: SemanticRequest):
 
 # V1 remains available for existing pilot clients. V2 requires an independently
 # registered rubric and a second opt-in; encouragement grants no assessment access.
-from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric, evaluate_universal_answer, lesson_wide_flags
+from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric, evaluate_universal_answer, lesson_wide_flags, semantic_capabilities
+
+@router.get('/v2/brain/semantic-capabilities', dependencies=[Depends(require_bridge_key)])
+async def get_semantic_capabilities():
+    if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
+        raise HTTPException(503, 'Teacher authentication required')
+    return semantic_capabilities()
+
 
 @router.post('/v2/brain/semantic-answer-v2', dependencies=[Depends(require_bridge_key)])
 async def universal_semantic_answer(req: UniversalSemanticRequest):
@@ -178,3 +185,4 @@ async def semantic_negative_probe(req: UniversalSemanticRequest):
         raise HTTPException(502, 'Synthetic negative probe unavailable') from None
     return {'version': req.version, 'lessonId': req.lessonId, 'revision': req.revision,
             'stepId': req.stepId, 'verdict': verdict}
+
