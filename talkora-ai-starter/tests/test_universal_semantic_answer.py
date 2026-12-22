@@ -112,7 +112,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.2'
     assert result['registries']['colours']['count'] == 36
     assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
     rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
@@ -275,3 +275,41 @@ def test_composed_picture_phrases_are_scoped_and_model_authoritative(harness, mo
     assert len(calls) == 9
     monkeypatch.delenv('TALKORA_SEMANTIC_RECALL_ENABLED')
     assert client.post(endpoint, json=packet(step, 'my friend'), headers=headers).status_code == 403
+
+
+def test_8162_composed_context_colour_and_picture_are_model_only(harness, monkeypatch):
+    client, calls, output = harness
+    for flag in ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_HELLO_LESSON_WIDE_ENABLED',
+                 'TALKORA_COLOURS_LESSON_WIDE_ENABLED', 'TALKORA_SEMANTIC_RECALL_ENABLED'):
+        monkeypatch.setenv(flag, 'true')
+    headers = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    positives = [
+        ('spoken-v2-g01-l01-s07-t02', 'here is my textbook'),
+        ('spoken-v2-g01-l01-s07-t05', 'we put our books in our school bag'),
+        ('spoken-v2-g01-l01-s03-t07', 'our teacher teaches us english'),
+        ('spoken-v2-g01-l02-s04-t03', 'this card is red'),
+        ('spoken-v2-g01-l02-s12-t03', 'i guess that looks pink'),
+        ('spoken-v2-g01-l02-s13-t03', 'that card is blue'),
+    ]
+    for step, phrase in positives:
+        for verdict in ('match', 'retry', 'uncertain'):
+            output['value'] = {'verdict': verdict}
+            resp = client.post(endpoint, json=packet(step, phrase), headers=headers)
+            assert resp.status_code == 200
+            assert resp.json()['verdict'] == verdict
+            assert json.loads(calls[-1]['messages'][1]['content'])['candidatePhrase'] == phrase
+    count = len(calls)
+    for step, phrase in [
+        ('spoken-v2-g01-l01-s07-t02', 'here is my bag'),
+        ('spoken-v2-g01-l01-s07-t05', 'we put our books in our school bag alice'),
+        ('spoken-v2-g01-l01-s03-t07', 'our teacher does not teach us'),
+        ('spoken-v2-g01-l02-s04-t03', 'this card is not red'),
+        ('spoken-v2-g01-l02-s12-t03', 'i guess that looks blue'),
+        ('spoken-v2-g01-l02-s13-t03', 'that card is blue and red'),
+        ('spoken-v2-g01-l02-s01-t03', 'this card is red'),
+    ]:
+        assert client.post(endpoint, json=packet(step, phrase), headers=headers).status_code == 422
+    assert len(calls) == count
+    monkeypatch.delenv('TALKORA_SEMANTIC_RECALL_ENABLED')
+    assert client.post(endpoint, json=packet('spoken-v2-g01-l02-s13-t03', 'that card is blue'), headers=headers).status_code == 403

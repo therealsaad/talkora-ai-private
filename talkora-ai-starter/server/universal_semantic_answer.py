@@ -12,7 +12,7 @@ from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 VERSION = 'semantic-answer-v2'
-EVALUATION_POLICY = 'semantic-answer-policy-8.16'
+EVALUATION_POLICY = 'semantic-answer-policy-8.16.2'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json'}
@@ -51,17 +51,48 @@ class UniversalSemanticRequest(BaseModel):
 def composed_picture_candidate(rubric: dict, phrase: str) -> bool:
     """Closed grammar mirrored by the Node boundary, never arbitrary learner text."""
     if (rubric['lessonId'] != 'spoken-v2-g01-l01' or rubric['kind'] != 'vocabulary'
-            or rubric['grammar'] != 'not-required' or len(rubric.get('targets', [])) != 1):
+            or rubric['grammar'] != 'not-required' or ('targets' in rubric and len(rubric['targets']) != 1)):
         return False
     nouns = {'boy': 'boy', 'girl': 'girl', 'teacher': 'teacher', 'friend': 'friend',
              'school': 'school', 'book': 'book',
              'bag': '(?:bag|backpack|school bag|schoolbag|book bag|bookbag|rucksack|satchel)'}
-    noun = nouns.get(rubric['targets'][0])
+    if 'targets' not in rubric:
+        nouns.update(school='(?:school|schoolhouse)', book='(?:book|notebook|storybook|textbook)')
+    noun = nouns.get(rubric['targets'][0] if 'targets' in rubric else rubric['target'])
     if noun is None:
         return False
     prefix = r'(?:(?:i think |i guess )?(?:(?:this|that|it|he|she) (?:is|s) |i (?:can see|see|am looking at) )|here is |there is )?'
     determiner = r'(?:(?:a|the|my|our|your|his|her|their) )?'
     return re.fullmatch(prefix + determiner + noun, phrase) is not None
+
+
+COLOURS = frozenset(('red', 'blue', 'green', 'yellow', 'black', 'white', 'pink', 'orange', 'brown', 'purple'))
+
+
+def composed_colour_candidate(rubric: dict, phrase: str) -> bool:
+    if rubric['lessonId'] != 'spoken-v2-g01-l02' or ('targets' in rubric and len(rubric['targets']) != 1):
+        return False
+    target = rubric['targets'][0] if 'targets' in rubric else rubric['target']
+    if target not in COLOURS:
+        return False
+    if not (rubric['kind'] == 'sentence' and rubric['grammar'] == 'complete-colour-sentence') and not (
+        rubric['kind'] == 'vocabulary' and rubric['grammar'] == 'not-required'
+        and 'targets' in rubric and rubric['question'] == 'Look at this card. What colour is it?'
+    ):
+        return False
+    prefix = r'(?:i (?:think|guess) )?(?:(?:this|that|it) (?:is|s|looks) |(?:this card|that card|the card|the colour|the color) is |i (?:can see|see) )'
+    return re.fullmatch(prefix + target + r'(?: in (?:colour|color))?', phrase) is not None
+
+
+def composed_context_candidate(rubric: dict, phrase: str) -> bool:
+    if (rubric['lessonId'] != 'spoken-v2-g01-l01' or rubric['kind'] != 'contextual'
+            or rubric['grammar'] != 'not-required' or 'targets' in rubric):
+        return False
+    if rubric['target'] == 'bag' and rubric['stepId'] in ('spoken-v2-g01-l01-s04-t06', 'spoken-v2-g01-l01-s07-t05'):
+        return re.fullmatch(r'(?:i|we) (?:carry|keep|put) (?:(?:my|our|the) )?books in (?:(?:a|the|my|our) )?(?:bag|backpack|school bag|schoolbag|book bag|bookbag|rucksack|satchel)', phrase) is not None
+    if rubric['target'] == 'teacher' and rubric['stepId'] == 'spoken-v2-g01-l01-s03-t07':
+        return re.fullmatch(r'(?:(?:a|an|the|my|our) )?(?:teacher|educator|instructor) (?:helps (?:me|us) learn|teaches (?:me|us)(?: english)?)', phrase) is not None
+    return False
 
 
 def resolve_rubric(req: UniversalSemanticRequest, *, negative_probe: bool = False) -> dict:
@@ -72,7 +103,9 @@ def resolve_rubric(req: UniversalSemanticRequest, *, negative_probe: bool = Fals
             raise ValueError('Unregistered synthetic negative probe')
         return rubric
     if not rubric or not (any(req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials'))
-                          or composed_picture_candidate(rubric, req.phrase)):
+                          or composed_picture_candidate(rubric, req.phrase)
+                          or composed_colour_candidate(rubric, req.phrase)
+                          or composed_context_candidate(rubric, req.phrase)):
         raise ValueError('Unregistered semantic expression')
     return rubric
 
