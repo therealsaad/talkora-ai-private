@@ -11,7 +11,7 @@ from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 VERSION = 'semantic-answer-v2'
-EVALUATION_POLICY = 'semantic-answer-policy-8.15'
+EVALUATION_POLICY = 'semantic-answer-policy-8.15.1'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json'}
@@ -74,29 +74,16 @@ def evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> list[dic
         context['allowedTargets'] = rubric['targets']
         context['independentRecall'] = rubric['independent']
     guidance = ''
-    if rubric['grammar'] == 'repeat-model-sentence':
-        # The authored question field is a scene narration, not the imitation task.
-        # The reviewed spoken model is the actual meaning/grammar requirement.
+    if rubric['stepId'] == 'spoken-v2-g02-l02-s10' and rubric['grammar'] == 'repeat-model-sentence':
+        # Retain only the garden correction that passed the 8.15 live suite.
+        # Other scopes use the pre-8.15 prompt exactly, including the windows
+        # negative probe that regressed under the broader repeat guidance.
         context['question'] = 'Repeat the reviewed model sentence.'
         context['reviewedExample'] = rubric['matches'][0]
         guidance = (
             ' In a repeat-model-sentence task, evaluate against reviewedExample, not scene narration. '
             'A grammatical utterance preserving that model meaning is a match; a lone object word '
             'or incomplete clause is partial. Do not accept a sentence with a different meaning.')
-    elif 'targets' not in rubric and rubric['kind'] == 'contextual' and rubric['grammar'] == 'not-required':
-        context['reviewedExample'] = rubric['matches'][0]
-        guidance = (
-            ' For this contextual question grammar is not required. Accept a correct short answer '
-            'or a paraphrase that directly conveys the requested concept in context. A complete '
-            'answer does not need to echo the question or use the same verb or wording as reviewedExample. '
-            'Use partial only when required meaning is actually missing, not when the wording differs.')
-    elif 'targets' not in rubric and rubric['grammar'] == 'complete-colour-sentence':
-        context['reviewedExample'] = rubric['matches'][0]
-        guidance = (
-            ' For this colour task a grammatical subject and predicate expressing perception or appearance '
-            'of the target colour is a complete answer, just as a clause stating its colour is. '
-            'The exact verb or wording of reviewedExample is not required. A bare colour word or '
-            'fragment is partial; a different or negated colour is retry.')
     context['candidatePhrase'] = req.phrase
     return [
         {'role': 'system', 'content':
@@ -115,6 +102,11 @@ async def evaluate_universal_answer(req: UniversalSemanticRequest, *, negative_p
     rubric = resolve_rubric(req, negative_probe=negative_probe)
     if req.phrase in rubric['partials']:
         return 'partial'
+    return await _request_model_verdict(evaluation_messages(rubric, req))
+
+
+async def _request_model_verdict(messages: list[dict]) -> str:
+    """Shared local inference transport; calibration uses only fixed synthetic inputs."""
     url = ollama_url()
     if url not in ('http://127.0.0.1:11434', 'http://localhost:11434'):
         raise ValueError('Local Ollama required')
@@ -125,7 +117,7 @@ async def evaluate_universal_answer(req: UniversalSemanticRequest, *, negative_p
             'model': ollama_model(), 'stream': False, 'think': False, 'format': schema,
             'keep_alive': OLLAMA_KEEP_ALIVE,
             'options': {'temperature': 0, 'num_predict': 24, 'num_ctx': OLLAMA_NUM_CTX},
-            'messages': evaluation_messages(rubric, req)})
+            'messages': messages})
         response.raise_for_status()
         return validate_universal_verdict(json.loads(response.json()['message']['content']))
 
