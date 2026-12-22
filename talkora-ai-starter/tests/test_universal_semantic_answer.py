@@ -112,7 +112,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.15'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.15.1'
     assert result['registries']['colours']['count'] == 36
     assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
     rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
@@ -135,7 +135,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert len(calls) == 37
 
 
-def test_accuracy_policy_disambiguates_three_live_failures_without_overriding_qwen(harness, monkeypatch):
+def test_accuracy_policy_isolates_garden_fix_without_overriding_qwen(harness, monkeypatch):
     client, calls, output = harness
     common = {'X-Talkora-Service-Key': KEY}
     endpoint = '/v2/brain/semantic-answer-v2'
@@ -143,11 +143,9 @@ def test_accuracy_policy_disambiguates_three_live_failures_without_overriding_qw
     monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
     cases = [
         ('spoken-v2-g01-l01-s07-t05', 'we keep our books in a backpack',
-         'What do we carry to keep our books together?', 'a backpack',
-         'same verb or wording'),
+         'What do we carry to keep our books together?', None, None),
         ('spoken-v2-g01-l02-s04-t03', 'this looks red',
-         'What colour do you see? Say a little English sentence.', 'i can see red',
-         'grammatical subject and predicate expressing perception or appearance'),
+         'What colour do you see? Say a little English sentence.', None, None),
         ('spoken-v2-g02-l02-s10', 'this is my garden',
          'Repeat the reviewed model sentence.', 'this is my garden',
          'not scene narration'),
@@ -161,8 +159,12 @@ def test_accuracy_policy_disambiguates_three_live_failures_without_overriding_qw
             context = json.loads(messages[1]['content'])
             assert context['candidatePhrase'] == phrase
             assert context['question'] == question
-            assert context['reviewedExample'] == example
-            assert guidance in messages[0]['content']
+            if example:
+                assert context['reviewedExample'] == example
+                assert guidance in messages[0]['content']
+            else:
+                assert 'reviewedExample' not in context
+                assert 'not scene narration' not in messages[0]['content']
             assert 'expectedVerdict' not in context
             assert 'Flowers grow in the garden.' not in messages[1]['content']
     assert len(calls) == 12
@@ -180,11 +182,44 @@ def test_accuracy_policy_disambiguates_three_live_failures_without_overriding_qw
     monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
     output['value'] = {'verdict': 'retry'}
     for step, phrase in ((cases[0][0], 'a book'), (cases[1][0], 'this is not red'),
-                         ('spoken-v2-g02-l02-s04', 'this is my kitchen')):
+                         ('spoken-v2-g02-l02-s04', 'this is my kitchen'),
+                         ('spoken-v2-g02-l02-s11', 'there is one window')):
         response = client.post('/v2/brain/semantic-negative-probe',
                                json=packet(step, phrase), headers=common)
         assert response.json()['verdict'] == 'retry'
         context = json.loads(calls[-1]['messages'][1]['content'])
         assert context['candidatePhrase'] == phrase
         assert 'expectedVerdict' not in context
-    assert len(calls) == 15
+        if step == 'spoken-v2-g02-l02-s11':
+            assert context['question'] == 'For more than one, say “There are”.'
+            assert 'not scene narration' not in calls[-1]['messages'][0]['content']
+    assert len(calls) == 16
+
+
+def test_calibration_is_fixed_synthetic_and_does_not_activate_trial(monkeypatch, capsys):
+    import asyncio
+    from server import semantic_calibration as calibration
+    from server.universal_semantic_answer import evaluation_messages
+    calls = []
+    before = {}
+    for case in calibration.CASES:
+        row, req = calibration.calibration_request(case)
+        before[case[0]] = evaluation_messages(row, req)
+        if case[0].startswith(('bag-', 'colour-')):
+            assert calibration.trial_messages(row, req) != before[case[0]]
+
+    async def fake(messages):
+        calls.append(messages)
+        assert 'expectedVerdict' not in json.loads(messages[1]['content'])
+        # Intentionally wrong on positive cases; never hide a failed model verdict.
+        return 'retry'
+
+    monkeypatch.setattr(calibration, '_request_model_verdict', fake)
+    asyncio.run(calibration.main())
+    report = json.loads(capsys.readouterr().out)
+    assert report['summary'] == {
+        'restored': {'passed': 8, 'total': 18}, 'concise-trial': {'passed': 6, 'total': 14}}
+    assert len(calls) == 32 and not report['studentReleaseCertified']
+    for case in calibration.CASES:
+        row, req = calibration.calibration_request(case)
+        assert evaluation_messages(row, req) == before[case[0]]
