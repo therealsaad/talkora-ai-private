@@ -1,6 +1,7 @@
 """Versioned curriculum rubric evaluation; never a progress or feedback writer."""
 import json
 import hashlib
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -11,7 +12,7 @@ from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 VERSION = 'semantic-answer-v2'
-EVALUATION_POLICY = 'semantic-answer-policy-8.15.2'
+EVALUATION_POLICY = 'semantic-answer-policy-8.16'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json'}
@@ -47,6 +48,22 @@ class UniversalSemanticRequest(BaseModel):
     phrase: str = Field(min_length=1, max_length=120, pattern=r'^[a-z]+(?: [a-z]+){0,11}$')
 
 
+def composed_picture_candidate(rubric: dict, phrase: str) -> bool:
+    """Closed grammar mirrored by the Node boundary, never arbitrary learner text."""
+    if (rubric['lessonId'] != 'spoken-v2-g01-l01' or rubric['kind'] != 'vocabulary'
+            or rubric['grammar'] != 'not-required' or len(rubric.get('targets', [])) != 1):
+        return False
+    nouns = {'boy': 'boy', 'girl': 'girl', 'teacher': 'teacher', 'friend': 'friend',
+             'school': 'school', 'book': 'book',
+             'bag': '(?:bag|backpack|school bag|schoolbag|book bag|bookbag|rucksack|satchel)'}
+    noun = nouns.get(rubric['targets'][0])
+    if noun is None:
+        return False
+    prefix = r'(?:(?:i think |i guess )?(?:(?:this|that|it|he|she) (?:is|s) |i (?:can see|see|am looking at) )|here is |there is )?'
+    determiner = r'(?:(?:a|the|my|our|your|his|her|their) )?'
+    return re.fullmatch(prefix + determiner + noun, phrase) is not None
+
+
 def resolve_rubric(req: UniversalSemanticRequest, *, negative_probe: bool = False) -> dict:
     rubric = RUBRICS.get((req.lessonId, req.revision, req.stepId))
     if negative_probe:
@@ -54,7 +71,8 @@ def resolve_rubric(req: UniversalSemanticRequest, *, negative_probe: bool = Fals
                 req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials')):
             raise ValueError('Unregistered synthetic negative probe')
         return rubric
-    if not rubric or not any(req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials')):
+    if not rubric or not (any(req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials'))
+                          or composed_picture_candidate(rubric, req.phrase)):
         raise ValueError('Unregistered semantic expression')
     return rubric
 
