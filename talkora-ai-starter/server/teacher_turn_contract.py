@@ -123,12 +123,13 @@ async def semantic_answer(req: SemanticRequest):
 
 # V1 remains available for existing pilot clients. V2 requires an independently
 # registered rubric and a second opt-in; encouragement grants no assessment access.
-from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric, evaluate_universal_answer
+from .universal_semantic_answer import UniversalSemanticRequest, resolve_rubric, evaluate_universal_answer, lesson_wide_flags
 
 @router.post('/v2/brain/semantic-answer-v2', dependencies=[Depends(require_bridge_key)])
 async def universal_semantic_answer(req: UniversalSemanticRequest):
     flags = ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
              'TALKORA_GUIDED_QWEN_ENABLED')
+    flags += lesson_wide_flags(req)
     if req.lessonId.startswith('spoken-v2-g02-'):
         flags += ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
     disabled = [name for name in flags if os.getenv(name) != 'true']
@@ -160,6 +161,7 @@ async def universal_semantic_answer(req: UniversalSemanticRequest):
 async def semantic_negative_probe(req: UniversalSemanticRequest):
     flags = ('TALKORA_GUIDED_QWEN_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
              'TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED')
+    flags += lesson_wide_flags(req)
     if req.lessonId.startswith('spoken-v2-g02-'):
         flags += ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
     if any(os.getenv(flag) != 'true' for flag in flags):
