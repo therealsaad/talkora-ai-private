@@ -112,7 +112,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.15.1'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.15.2'
     assert result['registries']['colours']['count'] == 36
     assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
     rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
@@ -135,7 +135,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert len(calls) == 37
 
 
-def test_accuracy_policy_isolates_garden_fix_without_overriding_qwen(harness, monkeypatch):
+def test_accuracy_policy_uses_calibrated_scopes_without_overriding_qwen(harness, monkeypatch):
     client, calls, output = harness
     common = {'X-Talkora-Service-Key': KEY}
     endpoint = '/v2/brain/semantic-answer-v2'
@@ -143,9 +143,9 @@ def test_accuracy_policy_isolates_garden_fix_without_overriding_qwen(harness, mo
     monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
     cases = [
         ('spoken-v2-g01-l01-s07-t05', 'we keep our books in a backpack',
-         'What do we carry to keep our books together?', None, None),
+         'What do we carry to keep our books together?', None, 'match: the answer identifies'),
         ('spoken-v2-g01-l02-s04-t03', 'this looks red',
-         'What colour do you see? Say a little English sentence.', None, None),
+         'What colour do you see? Say a little English sentence.', None, 'match: a grammatical clause'),
         ('spoken-v2-g02-l02-s10', 'this is my garden',
          'Repeat the reviewed model sentence.', 'this is my garden',
          'not scene narration'),
@@ -164,7 +164,8 @@ def test_accuracy_policy_isolates_garden_fix_without_overriding_qwen(harness, mo
                 assert guidance in messages[0]['content']
             else:
                 assert 'reviewedExample' not in context
-                assert 'not scene narration' not in messages[0]['content']
+                assert guidance in messages[0]['content']
+                assert set(context) == {'question', 'target', 'candidatePhrase'}
             assert 'expectedVerdict' not in context
             assert 'Flowers grow in the garden.' not in messages[1]['content']
     assert len(calls) == 12
@@ -193,20 +194,24 @@ def test_accuracy_policy_isolates_garden_fix_without_overriding_qwen(harness, mo
         if step == 'spoken-v2-g02-l02-s11':
             assert context['question'] == 'For more than one, say “There are”.'
             assert 'not scene narration' not in calls[-1]['messages'][0]['content']
+        if step in (cases[0][0], cases[1][0]):
+            assert set(context) == {'question', 'target', 'candidatePhrase'}
+            assert calls[-1]['messages'][0]['content'].startswith('Grade an English speaking exercise.')
     assert len(calls) == 16
 
 
-def test_calibration_is_fixed_synthetic_and_does_not_activate_trial(monkeypatch, capsys):
+def test_calibration_is_fixed_synthetic_and_does_not_mutate_policy(monkeypatch, capsys):
     import asyncio
     from server import semantic_calibration as calibration
-    from server.universal_semantic_answer import evaluation_messages
+    from server.universal_semantic_answer import evaluation_messages, restored_evaluation_messages
     calls = []
     before = {}
     for case in calibration.CASES:
         row, req = calibration.calibration_request(case)
         before[case[0]] = evaluation_messages(row, req)
         if case[0].startswith(('bag-', 'colour-')):
-            assert calibration.trial_messages(row, req) != before[case[0]]
+            assert calibration.trial_messages(row, req) == before[case[0]]
+            assert restored_evaluation_messages(row, req) != before[case[0]]
 
     async def fake(messages):
         calls.append(messages)
@@ -223,3 +228,27 @@ def test_calibration_is_fixed_synthetic_and_does_not_activate_trial(monkeypatch,
     for case in calibration.CASES:
         row, req = calibration.calibration_request(case)
         assert evaluation_messages(row, req) == before[case[0]]
+
+
+def test_only_two_exact_scopes_change_prompt_for_registered_expressions():
+    from server.universal_semantic_answer import (
+        CONCISE_SCOPES, NEGATIVE_PROBES, UniversalSemanticRequest, VERSION,
+        concise_evaluation_messages, evaluation_messages, restored_evaluation_messages,
+    )
+    changed = set()
+    for scope, row in RUBRICS.items():
+        negatives = [p for step, p in NEGATIVE_PROBES if step == row['stepId']]
+        for phrase in row['matches'] + row['candidates'] + negatives:
+            req = UniversalSemanticRequest(version=VERSION, lessonId=scope[0],
+                                           revision=scope[1], stepId=scope[2], phrase=phrase)
+            actual = evaluation_messages(row, req)
+            restored = restored_evaluation_messages(row, req)
+            if scope in CONCISE_SCOPES:
+                assert actual == concise_evaluation_messages(row, req) and actual != restored
+                changed.add(scope)
+            else:
+                assert actual == restored
+    assert changed == {
+        ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s07-t05'),
+        ('spoken-v2-g01-l02', 'v1-colours-guided-draft', 'spoken-v2-g01-l02-s04-t03'),
+    }
