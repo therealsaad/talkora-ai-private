@@ -48,3 +48,20 @@ def test_name_task_restricts_identifying_speech():
         resolve_teacher_turn(packet(stepId=step, utterance='My name is Sam', intent='accepted'))
     reply, _, _ = resolve_teacher_turn(packet(stepId=step, utterance='What is your name?'))
     assert reply.utterance == 'What is your name?'
+
+
+def test_colours_social_scope_is_opt_in_and_only_canonical(monkeypatch):
+    step = next(k for k, v in COLOURS['steps'].items() if not v['independent'])
+    scope = dict(lessonId=COLOURS['lessonId'], revision=COLOURS['revision'], stepId=step)
+    monkeypatch.delenv('TALKORA_COLOURS_SOCIAL_ENABLED', raising=False)
+    with pytest.raises(ValueError):
+        resolve_teacher_turn(packet(**scope, intent='social', utterance='Hello'))
+    monkeypatch.setenv('TALKORA_COLOURS_SOCIAL_ENABLED', 'true')
+    for locale, word in [('en', 'Hello'), ('hi', 'Namaste'), ('mr', 'Namaskar')]:
+        reply, _, _ = resolve_teacher_turn(packet(**scope, intent='social', utterance=word, locale=locale))
+        assert reply.utterance == word
+        assert reply.mode == 'conversation'
+        assert 'Learning focus' not in reply.prompt
+    for intent, utterance in [('social', 'Private text'), ('conversation', 'What is red?'), ('accepted', 'It is red.')]:
+        with pytest.raises(ValueError):
+            resolve_teacher_turn(packet(**scope, intent=intent, utterance=utterance))
