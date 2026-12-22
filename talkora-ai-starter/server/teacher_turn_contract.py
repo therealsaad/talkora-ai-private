@@ -51,10 +51,11 @@ def resolve_teacher_turn(req: TeacherTurnRequest) -> tuple[TeacherReply, str, st
     step = lesson['steps'].get(req.stepId)
     if not step:
         raise ValueError('Unregistered speaking step')
-    # Colours sends only a neutral result category. Do not allow arbitrary
-    # child speech, free conversation, or assessment targets into its brain.
+    # Colours permits neutral observations and separately opted-in canonical
+    # social words only. Never allow free child speech or assessment targets.
     if req.lessonId == COLOURS['lessonId'] and req.intent != 'encouragement':
-        raise ValueError('Colours requires restricted encouragement')
+        if req.intent != 'social' or os.getenv('TALKORA_COLOURS_SOCIAL_ENABLED') != 'true':
+            raise ValueError('Colours requires restricted encouragement or a canonical social turn')
     if req.intent == 'social':
         if req.utterance not in SOCIAL_WORDS:
             raise ValueError('Social turn must be canonical')
@@ -87,7 +88,7 @@ async def teacher_turn(req: TeacherTurnRequest):
     try:
         # Select a reviewed phrase for Colours only; legacy Hello keeps its
         # existing inference schema, validation and response contract.
-        if req.lessonId == COLOURS['lessonId']:
+        if req.lessonId == COLOURS['lessonId'] and req.intent == 'encouragement':
             reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age, select_restricted=True), timeout=7)
         else:
             reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age), timeout=7)
