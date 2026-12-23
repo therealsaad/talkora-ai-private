@@ -3,6 +3,11 @@ import json
 import logging
 import os
 from pathlib import Path
+from server.runtime_env import load_runtime_env
+
+# Direct Uvicorn starts and the launcher use the same service-local .env.
+load_runtime_env()
+
 from server.compat import router as compat_router
 from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from server.qwen_warmup import warm_model

@@ -1,0 +1,10 @@
+# Optional NVIDIA GPU override on a compatible Docker host.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

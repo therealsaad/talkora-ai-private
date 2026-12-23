@@ -47,3 +47,20 @@ jobs:
       - name: Verify 8001 health and sanitized TTS exceptions
         working-directory: priya-service
         run: python -m unittest discover -s tests -p 'test_priya_8001_contract.py' -v
+
+  brain-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build brain without model downloads and verify packaged API
+        working-directory: talkora-ai-starter
+        run: |
+          docker build -t talkora-brain-ci .
+          docker run --rm --entrypoint python -e TALKORA_SERVICE_KEY=synthetic-container-check-credential -e TALKORA_QWEN_ADMISSION_ENABLED=true -e TALKORA_ENV=production -e TALKORA_PRODUCTION_VOICE_GUARD=true talkora-brain-ci -m server.launch --check
+          docker run --rm --entrypoint python talkora-brain-ci -c "from server.main import app; assert any(r.path == '/v1/brain/ready' for r in app.routes)"
+      - name: Validate CPU and optional GPU compose configuration (no deployment)
+        working-directory: talkora-ai-starter
+        run: |
+          cp .env.example .env
+          OLLAMA_IMAGE_TAG=ci-placeholder docker compose config --quiet
+          OLLAMA_IMAGE_TAG=ci-placeholder docker compose -f compose.yml -f compose.gpu.yml config --quiet
