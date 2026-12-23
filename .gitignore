@@ -27,3 +27,5 @@ ollama/
 *.index.json
 *.source.json
 *.part
+# Safe configuration templates only; real .env stays ignored.
+!.env.example
