@@ -109,11 +109,17 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     cap = '/v2/brain/semantic-capabilities'
     probe = '/v2/brain/semantic-negative-probe'
     monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    monkeypatch.setenv('TALKORA_COLOURS_LESSON_WIDE_ENABLED', 'false')
+    monkeypatch.setenv('TALKORA_SEMANTIC_RECALL_ENABLED', 'false')
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
     assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.2'
     assert result['registries']['colours']['count'] == 36
+    assert result['enabledFlags']['TALKORA_UNIVERSAL_SEMANTIC_ENABLED'] is True
+    assert result['enabledFlags']['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is False
+    assert result['enabledFlags']['TALKORA_SEMANTIC_RECALL_ENABLED'] is False
+    assert 'TALKORA_SERVICE_KEY' not in result['enabledFlags']
     assert result['studentReleaseCertified'] is False and result['inferenceVerified'] is False
     rows = [r for r in LESSON_WIDE.values() if r['lessonId'] == 'spoken-v2-g01-l02']
     assert len(rows) == 36 and all(r['independent'] for r in rows)
@@ -124,6 +130,9 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     monkeypatch.setenv('TALKORA_COLOURS_LESSON_WIDE_ENABLED', 'true')
     assert client.post(endpoint, json=first, headers=common).status_code == 403
     monkeypatch.setenv('TALKORA_SEMANTIC_RECALL_ENABLED', 'true')
+    active = client.get(cap, headers=common).json()['enabledFlags']
+    assert active['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is True
+    assert active['TALKORA_SEMANTIC_RECALL_ENABLED'] is True
     for r in rows:
         data = packet(r['stepId'], r['matches'][0])
         assert client.post(endpoint, json=data, headers=common).json()['verdict'] == 'match'
