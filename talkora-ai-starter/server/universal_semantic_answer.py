@@ -1,6 +1,7 @@
 """Versioned curriculum rubric evaluation; never a progress or feedback writer."""
 import json
 import hashlib
+import os
 import re
 from pathlib import Path
 from typing import Literal
@@ -16,6 +17,13 @@ EVALUATION_POLICY = 'semantic-answer-policy-8.16.2'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json'}
+# Authenticated readiness must expose effective feature switches, not secrets.
+SEMANTIC_RUNTIME_FLAGS = (
+    'TALKORA_GUIDED_QWEN_ENABLED', 'TALKORA_UNIVERSAL_SEMANTIC_ENABLED',
+    'TALKORA_SEMANTIC_EVALUATION_ENABLED', 'TALKORA_HELLO_LESSON_WIDE_ENABLED',
+    'TALKORA_COLOURS_LESSON_WIDE_ENABLED', 'TALKORA_SEMANTIC_RECALL_ENABLED',
+    'TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED',
+)
 REGISTRY_ROWS = {name: json.loads(Path(__file__).with_name(filename).read_text(encoding='utf-8'))
                  for name, filename in REGISTRY_FILES.items()}
 RUBRICS = {(row['lessonId'], row['revision'], row['stepId']): row
@@ -220,4 +228,5 @@ def semantic_capabilities() -> dict:
         canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
         registries[name] = {'count': len(rows), 'sha256': hashlib.sha256(canonical.encode('utf-8')).hexdigest()}
     return {'version': VERSION, 'evaluationPolicy': EVALUATION_POLICY, 'model': ollama_model(), 'registries': registries,
+            'enabledFlags': {flag: os.getenv(flag) == 'true' for flag in SEMANTIC_RUNTIME_FLAGS},
             'inferenceVerified': False, 'studentReleaseCertified': False}
