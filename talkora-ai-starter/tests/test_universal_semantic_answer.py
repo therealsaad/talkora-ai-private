@@ -114,7 +114,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.2'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.3'
     assert result['registries']['colours']['count'] == 36
     assert result['enabledFlags']['TALKORA_UNIVERSAL_SEMANTIC_ENABLED'] is True
     assert result['enabledFlags']['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is False
@@ -322,3 +322,33 @@ def test_8162_composed_context_colour_and_picture_are_model_only(harness, monkey
     assert len(calls) == count
     monkeypatch.delenv('TALKORA_SEMANTIC_RECALL_ENABLED')
     assert client.post(endpoint, json=packet('spoken-v2-g01-l02-s13-t03', 'that card is blue'), headers=headers).status_code == 403
+
+def test_reviewed_picture_context_step_64(harness, monkeypatch):
+    client, calls, output = harness
+    for flag in ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_HELLO_LESSON_WIDE_ENABLED',
+                 'TALKORA_SEMANTIC_RECALL_ENABLED', 'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED'):
+        monkeypatch.setenv(flag, 'true')
+    headers = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    step = 'spoken-v2-g01-l01-s13-t05'
+    positives = ('boy', 'girl', 'students', 'a boy and a girl', 'they are friends',
+                 'i can see two school students', 'i think they are school children')
+    for phrase in positives:
+        output['value'] = {'verdict': 'match'}
+        result = client.post(endpoint, json=packet(step, phrase), headers=headers)
+        assert result.status_code == 200
+        assert result.json()['verdict'] == 'match'
+        context = json.loads(calls[-1]['messages'][1]['content'])
+        assert 'schoolboy and a schoolgirl' in context['pictureDescription']
+        assert 'students' in context['visibleIdentifications']
+        assert context['candidatePhrase'] == phrase
+    assert len(calls) == len(positives)
+    for phrase in ('teacher', 'not a boy', 'two boys', 'three students', 'boy and teacher', 'girl alice'):
+        assert client.post(endpoint, json=packet(step, phrase), headers=headers).status_code == 422
+    assert client.post(endpoint, json=packet('spoken-v2-g01-l01-s13-t03', 'boy'), headers=headers).status_code == 422
+    assert len(calls) == len(positives)
+    output['value'] = {'verdict': 'retry'}
+    assert client.post(endpoint, json=packet(step, 'boy'), headers=headers).json()['verdict'] == 'retry'
+    probe = '/v2/brain/semantic-negative-probe'
+    assert client.post(probe, json=packet(step, 'boy'), headers=headers).status_code == 422
+    assert client.post(probe, json=packet(step, 'teacher'), headers=headers).json()['verdict'] == 'retry'
