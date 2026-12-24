@@ -45,7 +45,7 @@ async def choose_action(req: GuidedCoachRequest) -> str:
     context = {'step': req.stepId, 'prompt': req.prompt, 'goals': req.targets,
                'observation': req.category, 'supportLanguage': req.locale,
                'allowedActions': options}
-    async with qwen_slot(), httpx.AsyncClient(timeout=3.5) as client:
+    async with qwen_slot(), httpx.AsyncClient(timeout=3.5, trust_env=False, follow_redirects=False) as client:
         reply = await client.post(url + '/api/chat', json={
             'model': ollama_model(), 'stream': False, 'think': False, 'format': 'json',
             'keep_alive': OLLAMA_KEEP_ALIVE,
@@ -165,7 +165,7 @@ async def generate_teacher_reply(req: TeacherReplyInput, lesson_title: str, age_
             'Choose exactly one integer choice from allowedChoices. '
             'Return only JSON with choice; do not write or translate the phrase.'
         )
-    async with qwen_slot(), httpx.AsyncClient(timeout=6) as client:
+    async with qwen_slot(), httpx.AsyncClient(timeout=6, trust_env=False, follow_redirects=False) as client:
         response = await client.post(url + '/api/chat', json={
             'model': ollama_model(), 'stream': False, 'think': False,
             'format': reply_schema,
