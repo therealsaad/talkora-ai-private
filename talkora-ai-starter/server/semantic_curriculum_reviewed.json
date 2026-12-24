@@ -1,0 +1,238 @@
+[
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s01",
+    "kind": "sentence",
+    "target": "ball",
+    "question": "Hold the round ball. Start with “I have”.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i have a ball",
+    "audience": "staff",
+    "matches": [
+      "i have a ball",
+      "ball i have a ball"
+    ],
+    "candidates": [
+      "i have got a ball",
+      "i ve got a ball"
+    ],
+    "partials": [
+      "ball",
+      "i have"
+    ],
+    "negativeProbe": "i have a doll"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s02",
+    "kind": "sentence",
+    "target": "doll",
+    "question": "Look at the doll in her arms.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i have a doll",
+    "audience": "staff",
+    "matches": [
+      "i have a doll",
+      "doll i have a doll"
+    ],
+    "candidates": [
+      "i have got a doll",
+      "i ve got a doll"
+    ],
+    "partials": [
+      "doll",
+      "i have"
+    ],
+    "negativeProbe": "i have a kite"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s03",
+    "kind": "sentence",
+    "target": "kite",
+    "question": "Watch the kite climb high.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i have a kite",
+    "audience": "staff",
+    "matches": [
+      "i have a kite",
+      "kite i have a kite"
+    ],
+    "candidates": [
+      "i have got a kite",
+      "i ve got a kite"
+    ],
+    "partials": [
+      "kite",
+      "i have"
+    ],
+    "negativeProbe": "i have a ball"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s04",
+    "kind": "sentence",
+    "target": "car",
+    "question": "Watch the little toy car roll.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i have a toy car",
+    "audience": "staff",
+    "matches": [
+      "i have a toy car",
+      "car i have a toy car"
+    ],
+    "candidates": [
+      "i have got a toy car",
+      "i ve got a toy car"
+    ],
+    "partials": [
+      "car",
+      "i have"
+    ],
+    "negativeProbe": "i have a top"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s05",
+    "kind": "sentence",
+    "target": "top",
+    "question": "See the top spin on its point.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i have a top",
+    "audience": "staff",
+    "matches": [
+      "i have a top",
+      "top i have a top"
+    ],
+    "candidates": [
+      "i have got a top",
+      "i ve got a top"
+    ],
+    "partials": [
+      "top",
+      "i have"
+    ],
+    "negativeProbe": "i have a toy car"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s06",
+    "kind": "sentence",
+    "target": "bat",
+    "question": "She holds a cricket bat. Start with “I play”.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i play with a bat",
+    "audience": "staff",
+    "matches": [
+      "i play with a bat",
+      "bat i play with a bat"
+    ],
+    "candidates": [
+      "i play with the bat"
+    ],
+    "partials": [
+      "bat",
+      "i play"
+    ],
+    "negativeProbe": "i play with a ball"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s07",
+    "kind": "sentence",
+    "target": "game",
+    "question": "Two friends are playing together.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i play a game",
+    "audience": "staff",
+    "matches": [
+      "i play a game",
+      "game i play a game"
+    ],
+    "candidates": [
+      "i play the game"
+    ],
+    "partials": [
+      "game",
+      "i play"
+    ],
+    "negativeProbe": "i play with a bat"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s08",
+    "kind": "sentence",
+    "target": "swing",
+    "question": "The swing goes back and forth.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i play on the swing",
+    "audience": "staff",
+    "matches": [
+      "i play on the swing",
+      "swing i play on the swing"
+    ],
+    "candidates": [
+      "i play on a swing"
+    ],
+    "partials": [
+      "swing",
+      "i play"
+    ],
+    "negativeProbe": "i play on the slide"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s09",
+    "kind": "sentence",
+    "target": "slide",
+    "question": "Watch her slide down.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i play on the slide",
+    "audience": "staff",
+    "matches": [
+      "i play on the slide",
+      "slide i play on the slide"
+    ],
+    "candidates": [
+      "i play on a slide"
+    ],
+    "partials": [
+      "slide",
+      "i play"
+    ],
+    "negativeProbe": "i play on the swing"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l03",
+    "revision": "v1",
+    "stepId": "spoken-v2-g02-l03-s10",
+    "kind": "sentence",
+    "target": "balloon",
+    "question": "Hold the string of the balloon.",
+    "grammar": "repeat-model-sentence",
+    "reviewedModel": "i have a balloon",
+    "audience": "staff",
+    "matches": [
+      "i have a balloon",
+      "balloon i have a balloon"
+    ],
+    "candidates": [
+      "i have got a balloon",
+      "i ve got a balloon"
+    ],
+    "partials": [
+      "balloon",
+      "i have"
+    ],
+    "negativeProbe": "i have a ball"
+  }
+]

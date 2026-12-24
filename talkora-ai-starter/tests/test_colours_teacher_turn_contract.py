@@ -42,7 +42,8 @@ def harness(monkeypatch):
 
     class FakeOllama:
         def __init__(self, **kwargs):
-            pass
+            assert kwargs['trust_env'] is False
+            assert kwargs['follow_redirects'] is False
 
         async def __aenter__(self):
             return self
@@ -143,3 +144,23 @@ def test_hello_keeps_existing_text_schema(harness):
     assert response.status_code == 200
     assert response.json() == {'version': 'teacher-turn-v2', 'reply': 'Keep trying!'}
     assert calls[0][1]['format']['properties'] == {'reply': {'type': 'string'}}
+
+@pytest.mark.parametrize('locale', ['en', 'hi', 'mr'])
+@pytest.mark.parametrize('result', [0, 1])
+def test_reviewed_staff_teacher_turn_uses_local_model(harness, monkeypatch, locale, result):
+    client, calls, _ = harness
+    headers = {'X-Talkora-Service-Key': KEY}
+    data = packet(lessonId='spoken-v2-g02-l03', revision='v1', stepId='spoken-v2-g02-l03-s01',
+                  locale=locale, utterance=OBSERVATIONS[result])
+    monkeypatch.delenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', raising=False)
+    assert client.post('/v2/brain/teacher-turn', headers=headers, json=data).status_code == 422
+    assert calls == []
+    monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
+    response = client.post('/v2/brain/teacher-turn', headers=headers, json=data)
+    assert response.status_code == 200
+    assert response.json() == {'version': 'teacher-turn-v2', 'reply': CHOICES[locale][result]}
+    assert len(calls) == 1
+    assert calls[0][0] == 'http://127.0.0.1:11434/api/chat'
+    context = jsonlib.loads(calls[0][1]['messages'][1]['content'])
+    assert context['learnerSpeech'] == OBSERVATIONS[result]
+    assert context['currentQuestion'] == RESTRICTED_PROMPT

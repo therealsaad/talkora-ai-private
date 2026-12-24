@@ -114,7 +114,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.3'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.4'
     assert result['registries']['colours']['count'] == 36
     assert result['enabledFlags']['TALKORA_UNIVERSAL_SEMANTIC_ENABLED'] is True
     assert result['enabledFlags']['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is False
@@ -255,6 +255,10 @@ def test_only_reviewed_exact_scopes_change_prompt_for_registered_expressions():
             if scope in CONCISE_SCOPES:
                 assert actual == concise_evaluation_messages(row, req) and actual != restored
                 changed.add(scope)
+            elif row.get('reviewedModel'):
+                assert actual != restored
+                assert json.loads(actual[1]['content'])['modelSentence'] == row['reviewedModel']
+                changed.add(scope)
             elif row.get('pictureContext'):
                 assert actual != restored
                 assert json.loads(actual[1]['content'])['pictureDescription'] == row['pictureContext']['description']
@@ -265,7 +269,7 @@ def test_only_reviewed_exact_scopes_change_prompt_for_registered_expressions():
         ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s07-t05'),
         ('spoken-v2-g01-l02', 'v1-colours-guided-draft', 'spoken-v2-g01-l02-s04-t03'),
         ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s13-t05'),
-    }
+    } | {('spoken-v2-g02-l03', 'v1', f'spoken-v2-g02-l03-s{i:02d}') for i in range(1, 11)}
 
 
 def test_composed_picture_phrases_are_scoped_and_model_authoritative(harness, monkeypatch):
@@ -357,3 +361,39 @@ def test_reviewed_picture_context_step_64(harness, monkeypatch):
     probe = '/v2/brain/semantic-negative-probe'
     assert client.post(probe, json=packet(step, 'boy'), headers=headers).status_code == 422
     assert client.post(probe, json=packet(step, 'teacher'), headers=headers).json()['verdict'] == 'retry'
+
+def test_reviewed_curriculum_model_sentences(harness, monkeypatch):
+    from server.universal_semantic_answer import REVIEWED_CURRICULUM
+    client, calls, output = harness
+    headers = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    probe = '/v2/brain/semantic-negative-probe'
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    monkeypatch.delenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', raising=False)
+    assert len(REVIEWED_CURRICULUM) == 10
+    first = next(iter(REVIEWED_CURRICULUM.values()))
+    assert client.post(endpoint, json=packet(first['stepId'], first['reviewedModel']), headers=headers).status_code == 403
+    monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
+    monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
+    for row in REVIEWED_CURRICULUM.values():
+        step = row['stepId']
+        for phrase in row['matches'] + row['candidates']:
+            for verdict in ('match', 'retry'):
+                output['value'] = {'verdict': verdict}
+                result = client.post(endpoint, json=packet(step, phrase), headers=headers)
+                assert result.status_code == 200 and result.json()['verdict'] == verdict
+                context = json.loads(calls[-1]['messages'][1]['content'])
+                assert context['modelSentence'] == row['reviewedModel']
+                assert context['acceptedExamples'] == row['matches'] + row['candidates']
+                normalized = row['reviewedModel'] if phrase == row['target'] + ' ' + row['reviewedModel'] else phrase
+                assert context['candidatePhrase'] == normalized
+        count = len(calls)
+        for phrase in row['partials']:
+            assert client.post(endpoint, json=packet(step, phrase), headers=headers).json()['verdict'] == 'partial'
+        for phrase in (row['negativeProbe'], 'my name is alex', 'not ' + row['reviewedModel']):
+            assert client.post(endpoint, json=packet(step, phrase), headers=headers).status_code == 422
+        assert len(calls) == count
+        assert client.post(probe, json=packet(step, row['negativeProbe'])).status_code == 401
+        output['value'] = {'verdict': 'retry'}
+        assert client.post(probe, json=packet(step, row['negativeProbe']), headers=headers).json()['verdict'] == 'retry'
+    assert client.post(endpoint, json=dict(packet(first['stepId'], first['reviewedModel']), stepId='spoken-v2-g02-l03-s11'), headers=headers).status_code == 422

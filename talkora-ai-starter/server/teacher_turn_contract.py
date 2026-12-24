@@ -27,6 +27,26 @@ COLOURS = json.loads(Path(__file__).with_name('teacher_colours_manifest.json').r
 # Explicitly registered server-owned metadata, never an arbitrary lesson from a client.
 LESSONS = {lesson['lessonId']: lesson for lesson in (HELLO, COLOURS)}
 
+# Shared staff-only coaching scopes from the same mirrored rubric registry.
+# They receive only categorical observations, never a student's answer.
+from .universal_semantic_answer import REGISTRY_ROWS, reviewed_staff_flags
+
+STAFF_LESSONS = {}
+for row in REGISTRY_ROWS['baseline'] + REGISTRY_ROWS['curriculum']:
+    lesson_id = row['lessonId']
+    if lesson_id in LESSONS:
+        continue
+    if not (lesson_id.startswith('spoken-v2-g02-') or row.get('audience') == 'staff'):
+        continue
+    grade = int(lesson_id.split('-g')[1].split('-l')[0])
+    unit = STAFF_LESSONS.setdefault(lesson_id, {
+        'lessonId': lesson_id, 'revision': row['revision'], 'title': f'Class {grade} English practice',
+        'ageBand': 'school age', 'steps': {}})
+    if unit['revision'] != row['revision'] or row['stepId'] in unit['steps']:
+        raise ValueError('Conflicting staff teacher scope')
+    unit['steps'][row['stepId']] = {'independent': False}
+LESSONS.update(STAFF_LESSONS)
+
 class TeacherTurnRequest(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     version: Literal['teacher-turn-v2']
@@ -51,6 +71,9 @@ def resolve_teacher_turn(req: TeacherTurnRequest) -> tuple[TeacherReply, str, st
     step = lesson['steps'].get(req.stepId)
     if not step:
         raise ValueError('Unregistered speaking step')
+    if req.lessonId in STAFF_LESSONS:
+        if req.intent != 'encouragement' or any(os.getenv(flag) != 'true' for flag in reviewed_staff_flags(req)):
+            raise ValueError('Reviewed staff scope requires restricted encouragement')
     # Colours permits neutral observations and separately opted-in canonical
     # social words only. Never allow free child speech or assessment targets.
     if req.lessonId == COLOURS['lessonId'] and req.intent != 'encouragement':
@@ -86,9 +109,9 @@ async def teacher_turn(req: TeacherTurnRequest):
     except ValueError:
         raise HTTPException(422, 'Teacher turn not registered or permitted') from None
     try:
-        # Select a reviewed phrase for Colours only; legacy Hello keeps its
+        # Select a reviewed phrase for restricted scopes; legacy Hello keeps its
         # existing inference schema, validation and response contract.
-        if req.lessonId == COLOURS['lessonId'] and req.intent == 'encouragement':
+        if (req.lessonId == COLOURS['lessonId'] or req.lessonId in STAFF_LESSONS) and req.intent == 'encouragement':
             reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age, select_restricted=True), timeout=7)
         else:
             reply = await asyncio.wait_for(generate_teacher_reply(resolved, title, age), timeout=7)
@@ -138,8 +161,7 @@ async def universal_semantic_answer(req: UniversalSemanticRequest):
     flags = ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
              'TALKORA_GUIDED_QWEN_ENABLED')
     flags += lesson_wide_flags(req)
-    if req.lessonId.startswith('spoken-v2-g02-'):
-        flags += ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
+    flags += reviewed_staff_flags(req)
     disabled = [name for name in flags if os.getenv(name) != 'true']
     log = logging.getLogger('uvicorn.error')
     if disabled:
@@ -170,8 +192,7 @@ async def semantic_negative_probe(req: UniversalSemanticRequest):
     flags = ('TALKORA_GUIDED_QWEN_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
              'TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED')
     flags += lesson_wide_flags(req)
-    if req.lessonId.startswith('spoken-v2-g02-'):
-        flags += ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
+    flags += reviewed_staff_flags(req)
     if any(os.getenv(flag) != 'true' for flag in flags):
         raise HTTPException(403, 'Synthetic negative probe disabled')
     if len(os.getenv('TALKORA_SERVICE_KEY', '')) < 32:
