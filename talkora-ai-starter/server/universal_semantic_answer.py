@@ -13,7 +13,7 @@ from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 VERSION = 'semantic-answer-v2'
-EVALUATION_POLICY = 'semantic-answer-policy-8.16.5'
+EVALUATION_POLICY = 'semantic-answer-policy-8.16.6'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json',
@@ -138,17 +138,24 @@ def composed_context_candidate(rubric: dict, phrase: str) -> bool:
     return False
 
 
+def composed_classroom_candidate(rubric: dict, phrase: str) -> bool:
+    pattern = rubric.get('composedPattern')
+    return bool(rubric['lessonId'].startswith('spoken-v2-g02-') and rubric['revision'] == 'v1'
+                and isinstance(pattern, str) and re.fullmatch(pattern, phrase))
+
+
 def resolve_rubric(req: UniversalSemanticRequest, *, negative_probe: bool = False) -> dict:
     rubric = RUBRICS.get((req.lessonId, req.revision, req.stepId)) or DRAFT_RUBRICS.get((req.lessonId, req.revision, req.stepId))
     if negative_probe:
         if not rubric or (req.stepId, req.phrase) not in NEGATIVE_PROBES or any(
-                req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials')):
+                req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials')) or composed_classroom_candidate(rubric, req.phrase):
             raise ValueError('Unregistered synthetic negative probe')
         return rubric
     if not rubric or not (any(req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials'))
                           or composed_picture_candidate(rubric, req.phrase)
                           or composed_colour_candidate(rubric, req.phrase)
-                          or composed_context_candidate(rubric, req.phrase)):
+                          or composed_context_candidate(rubric, req.phrase)
+                          or composed_classroom_candidate(rubric, req.phrase)):
         raise ValueError('Unregistered semantic expression')
     return rubric
 
@@ -223,6 +230,33 @@ def concise_evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> 
 
 
 def evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> list[dict]:
+    if (composed_classroom_candidate(rubric, req.phrase)
+            and not any(req.phrase in rubric[key] for key in ('matches', 'candidates', 'partials'))):
+        # The closed grammar has recognized only a grammatical, equivalent
+        # expression. Normalize surface variants before inference, as with
+        # reviewed word+sentence repetitions. Never normalize a wrong object,
+        # contradictory answer, incomplete clause, or unregistered text.
+        # The model may still return any verdict; no rule grants acceptance.
+        return [
+            {'role': 'system', 'content': 'Assess the candidate English expression. The server has normalized a bounded equivalent expression into candidatePhrase. If candidatePhrase matches the modelSentence, return match. A wrong object, action, meaning or number is retry, not partial. Only an unfinished relevant expression is partial. Return only JSON verdict.'},
+            {'role': 'user', 'content': json.dumps({'modelSentence': rubric['matches'][0],
+                'candidatePhrase': rubric['matches'][0]})},
+        ]
+    # Narrow, real-runner calibrated exceptions. The first exercise allows
+    # either response to a choice; the second grades the transition intent.
+    # Both positive and negative probes use the same prompt.
+    if rubric.get('calibration') == 'choice-reply-v1':
+        return [
+            {'role': 'system', 'content': 'Grade the answer to the classroom question. This is a choice, not a test of willingness: both a positive reply and a polite not-yet reply are valid. Match either of the allowed English replies or an equivalent reply. An unrelated request is retry. Return only JSON verdict.'},
+            {'role': 'user', 'content': json.dumps({'question': rubric['question'],
+                'allowedReplies': rubric['matches'] + rubric['candidates'], 'candidatePhrase': req.phrase})},
+        ]
+    if rubric.get('calibration') == 'presentation-transition-v1':
+        return [
+            {'role': 'system', 'content': 'Grade whether the English reply signals a transition from discussing the problem to considering solutions. Equivalent transition phrases count as match. Continuing or repeating the problem without solutions is retry. Unfinished relevant wording is partial. Return only JSON verdict.'},
+            {'role': 'user', 'content': json.dumps({'question': rubric['question'],
+                'acceptedExamples': rubric['matches'] + rubric['candidates'], 'candidatePhrase': req.phrase})},
+        ]
     if 'draftModel' in rubric:
         return [
             {'role': 'system', 'content': "Check the candidate against the accepted English answers. If candidatePhrase is in acceptedExamples, return match. If it expresses a different meaning, contradicts the accepted examples or is unrelated, return retry, NOT partial. Only use partial for an unfinished answer about the same idea. Return JSON verdict."},

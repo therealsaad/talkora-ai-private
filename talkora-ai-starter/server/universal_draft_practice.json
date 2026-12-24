@@ -719,7 +719,8 @@
     "partials": [],
     "negativeProbe": "give me a book",
     "audience": "staff-draft",
-    "sourceChapter": "4.3"
+    "sourceChapter": "4.3",
+    "calibration": "choice-reply-v1"
   },
   {
     "lessonId": "spoken-v2-g01-l09",
@@ -4435,7 +4436,8 @@
     "partials": [],
     "negativeProbe": "now i will repeat the problem without solutions",
     "audience": "staff-draft",
-    "sourceChapter": null
+    "sourceChapter": null,
+    "calibration": "presentation-transition-v1"
   },
   {
     "lessonId": "spoken-v2-g09-l05",

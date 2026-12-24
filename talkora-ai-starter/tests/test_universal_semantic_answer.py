@@ -114,7 +114,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.5'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.6'
     assert result['registries']['colours']['count'] == 36
     assert result['enabledFlags']['TALKORA_UNIVERSAL_SEMANTIC_ENABLED'] is True
     assert result['enabledFlags']['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is False
@@ -436,3 +436,45 @@ def test_universal_draft_coverage_and_staff_boundary(harness, monkeypatch):
     output['value'] = {'verdict': 'retry'}
     assert client.post('/v2/brain/semantic-negative-probe', json=wrong, headers=common).json()['verdict'] == 'retry'
     assert len(calls) == 2
+
+
+def test_closed_classroom_forms_remain_model_authoritative(harness, monkeypatch):
+    from server.universal_semantic_answer import RUBRICS, UniversalSemanticRequest, resolve_rubric, evaluation_messages
+    client, calls, output = harness
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
+    headers = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    rows = [r for r in RUBRICS.values() if 'composedExample' in r]
+    assert len(rows) == 40
+    for row in rows:
+        data = {'version': 'semantic-answer-v2', **{k: row[k] for k in ('lessonId', 'revision', 'stepId')},
+                'phrase': row['composedExample']}
+        req = UniversalSemanticRequest(**data)
+        assert resolve_rubric(req) == row
+        assert json.loads(evaluation_messages(row, req)[1]['content']) == {
+            'modelSentence': row['matches'][0], 'candidatePhrase': row['matches'][0]}
+        for verdict in ('match', 'retry'):
+            output['value'] = {'verdict': verdict}
+            response = client.post(endpoint, json=data, headers=headers)
+            assert response.status_code == 200 and response.json()['verdict'] == verdict
+        count = len(calls)
+        for wrong in ('not ' + row['composedExample'], row['composedExample'] + ' alex', 'my name is alex'):
+            assert client.post(endpoint, json=dict(data, phrase=wrong), headers=headers).status_code == 422
+        assert len(calls) == count
+
+
+def test_calibrated_draft_choice_and_transition_use_same_positive_negative_prompt():
+    from server.universal_semantic_answer import DRAFT_RUBRICS, UniversalSemanticRequest, resolve_rubric, evaluation_messages
+    rows = [r for r in DRAFT_RUBRICS.values() if 'calibration' in r]
+    assert {r['stepId'] for r in rows} == {'spoken-v2-g01-l09-draft-s03', 'spoken-v2-g09-l04-draft-s02'}
+    for row in rows:
+        systems = set()
+        for phrase in row['matches'] + row['candidates'] + [row['negativeProbe']]:
+            req = UniversalSemanticRequest(version='semantic-answer-v2', **{k: row[k] for k in ('lessonId', 'revision', 'stepId')}, phrase=phrase)
+            assert resolve_rubric(req, negative_probe=phrase == row['negativeProbe']) == row
+            messages = evaluation_messages(row, req)
+            systems.add(messages[0]['content'])
+            context = json.loads(messages[1]['content'])
+            assert context['question'] == row['question'] and context['candidatePhrase'] == phrase
+        assert len(systems) == 1
