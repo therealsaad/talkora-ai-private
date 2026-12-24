@@ -32,15 +32,15 @@ LESSONS = {lesson['lessonId']: lesson for lesson in (HELLO, COLOURS)}
 from .universal_semantic_answer import REGISTRY_ROWS, reviewed_staff_flags
 
 STAFF_LESSONS = {}
-for row in REGISTRY_ROWS['baseline'] + REGISTRY_ROWS['curriculum']:
+for row in REGISTRY_ROWS['baseline'] + REGISTRY_ROWS['curriculum'] + REGISTRY_ROWS['drafts']:
     lesson_id = row['lessonId']
     if lesson_id in LESSONS:
         continue
-    if not (lesson_id.startswith('spoken-v2-g02-') or row.get('audience') == 'staff'):
+    if not (lesson_id.startswith('spoken-v2-g02-') or row.get('audience') in ('staff', 'staff-draft')):
         continue
     grade = int(lesson_id.split('-g')[1].split('-l')[0])
     unit = STAFF_LESSONS.setdefault(lesson_id, {
-        'lessonId': lesson_id, 'revision': row['revision'], 'title': f'Class {grade} English practice',
+        'lessonId': lesson_id, 'revision': row['revision'], 'title': row.get('title', f'Class {grade} English practice'),
         'ageBand': 'school age', 'steps': {}})
     if unit['revision'] != row['revision'] or row['stepId'] in unit['steps']:
         raise ValueError('Conflicting staff teacher scope')

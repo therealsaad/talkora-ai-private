@@ -13,11 +13,11 @@ from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 VERSION = 'semantic-answer-v2'
-EVALUATION_POLICY = 'semantic-answer-policy-8.16.4'
+EVALUATION_POLICY = 'semantic-answer-policy-8.16.5'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json',
-                  'curriculum': 'semantic_curriculum_reviewed.json'}
+                  'curriculum': 'semantic_curriculum_reviewed.json', 'drafts': 'universal_draft_practice.json'}
 # Authenticated readiness must expose effective feature switches, not secrets.
 SEMANTIC_RUNTIME_FLAGS = (
     'TALKORA_GUIDED_QWEN_ENABLED', 'TALKORA_UNIVERSAL_SEMANTIC_ENABLED',
@@ -37,9 +37,16 @@ REVIEWED_CURRICULUM = {(row['lessonId'], row['revision'], row['stepId']): row
 if set(REVIEWED_CURRICULUM).intersection(RUBRICS):
     raise ValueError('Duplicate reviewed semantic scope')
 RUBRICS.update(REVIEWED_CURRICULUM)
+DRAFT_RUBRICS = {(row['lessonId'], row['revision'], row['stepId']): row for row in REGISTRY_ROWS['drafts']}
+if len(DRAFT_RUBRICS) != len(REGISTRY_ROWS['drafts']) or set(DRAFT_RUBRICS).intersection(RUBRICS):
+    raise ValueError('Duplicate draft semantic scope')
+if len({row['address'] for row in DRAFT_RUBRICS.values()}) != 95 or any(row['audience'] != 'staff-draft' for row in DRAFT_RUBRICS.values()):
+    raise ValueError('Invalid universal draft coverage')
 
 
 def reviewed_staff_flags(req) -> tuple[str, ...]:
+    if (req.lessonId, req.revision, req.stepId) in DRAFT_RUBRICS:
+        return ('TALKORA_CURRICULUM_SEMANTIC_STAFF_ENABLED',)
     if req.lessonId.startswith('spoken-v2-g02-'):
         return ('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED',)
     row = REVIEWED_CURRICULUM.get((req.lessonId, req.revision, req.stepId))
@@ -57,7 +64,7 @@ def lesson_wide_flags(req) -> tuple[str, ...]:
 
 NEGATIVE_PROBES = frozenset(
     (row['stepId'], row['phrase']) for row in REGISTRY_ROWS['negatives']
-) | frozenset((row['stepId'], row['negativeProbe']) for row in LESSON_WIDE.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in REVIEWED_CURRICULUM.values())
+) | frozenset((row['stepId'], row['negativeProbe']) for row in LESSON_WIDE.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in REVIEWED_CURRICULUM.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in DRAFT_RUBRICS.values())
 
 
 class UniversalSemanticRequest(BaseModel):
@@ -132,7 +139,7 @@ def composed_context_candidate(rubric: dict, phrase: str) -> bool:
 
 
 def resolve_rubric(req: UniversalSemanticRequest, *, negative_probe: bool = False) -> dict:
-    rubric = RUBRICS.get((req.lessonId, req.revision, req.stepId))
+    rubric = RUBRICS.get((req.lessonId, req.revision, req.stepId)) or DRAFT_RUBRICS.get((req.lessonId, req.revision, req.stepId))
     if negative_probe:
         if not rubric or (req.stepId, req.phrase) not in NEGATIVE_PROBES or any(
                 req.phrase in rubric[k] for k in ('matches', 'candidates', 'partials')):
@@ -216,6 +223,12 @@ def concise_evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> 
 
 
 def evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> list[dict]:
+    if 'draftModel' in rubric:
+        return [
+            {'role': 'system', 'content': "Check the candidate against the accepted English answers. If candidatePhrase is in acceptedExamples, return match. If it expresses a different meaning, contradicts the accepted examples or is unrelated, return retry, NOT partial. Only use partial for an unfinished answer about the same idea. Return JSON verdict."},
+            {'role': 'user', 'content': json.dumps({'modelSentence': rubric['matches'][0],
+                'acceptedExamples': rubric['matches'] + rubric['candidates'], 'candidatePhrase': req.phrase})},
+        ]
     if 'reviewedModel' in rubric:
         # The authored teacher models the word and then the full sentence. An
         # exact reviewed word+sentence repetition is an STT formatting variant.

@@ -114,7 +114,7 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     assert client.get(cap).status_code == 401
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
-    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.4'
+    assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.5'
     assert result['registries']['colours']['count'] == 36
     assert result['enabledFlags']['TALKORA_UNIVERSAL_SEMANTIC_ENABLED'] is True
     assert result['enabledFlags']['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is False
@@ -397,3 +397,42 @@ def test_reviewed_curriculum_model_sentences(harness, monkeypatch):
         output['value'] = {'verdict': 'retry'}
         assert client.post(probe, json=packet(step, row['negativeProbe']), headers=headers).json()['verdict'] == 'retry'
     assert client.post(endpoint, json=dict(packet(first['stepId'], first['reviewedModel']), stepId='spoken-v2-g02-l03-s11'), headers=headers).status_code == 422
+
+
+def test_universal_draft_coverage_and_staff_boundary(harness, monkeypatch):
+    from server.universal_semantic_answer import DRAFT_RUBRICS, REGISTRY_ROWS, UniversalSemanticRequest, resolve_rubric, evaluation_messages
+    expected = {f'g{g:02d}-l{l:02d}' for g in range(1, 11) for l in range(1, 11)} - {'g01-l01', 'g01-l02', 'g02-l01', 'g02-l02', 'g02-l03'}
+    assert {r['address'] for r in DRAFT_RUBRICS.values()} == expected
+    assert len(DRAFT_RUBRICS) == len(REGISTRY_ROWS['drafts']) == 212
+    assert not set(DRAFT_RUBRICS).intersection(RUBRICS)
+    def payload(row, phrase):
+        return {'version': 'semantic-answer-v2', **{k: row[k] for k in ('lessonId', 'revision', 'stepId')}, 'phrase': phrase}
+    for row in DRAFT_RUBRICS.values():
+        assert row['audience'] == 'staff-draft'
+        for phrase in row['matches'] + row['candidates'] + row['partials']:
+            req = UniversalSemanticRequest(**payload(row, phrase))
+            assert resolve_rubric(req) == row
+            assert json.loads(evaluation_messages(row, req)[1]['content'])['candidatePhrase'] == phrase
+        req = UniversalSemanticRequest(**payload(row, row['negativeProbe']))
+        assert resolve_rubric(req, negative_probe=True) == row
+    client, calls, output = harness
+    row = next(r for r in DRAFT_RUBRICS.values() if r['address'] == 'g02-l04')
+    common = {'X-Talkora-Service-Key': KEY}
+    endpoint = '/v2/brain/semantic-answer-v2'
+    good = payload(row, row['candidates'][0])
+    monkeypatch.setenv('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'true')
+    monkeypatch.setenv('TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'true')
+    monkeypatch.delenv('TALKORA_CURRICULUM_SEMANTIC_STAFF_ENABLED', raising=False)
+    assert client.post(endpoint, json=good, headers=common).status_code == 403
+    monkeypatch.setenv('TALKORA_CURRICULUM_SEMANTIC_STAFF_ENABLED', 'true')
+    assert client.post(endpoint, json=good).status_code == 401
+    assert client.post(endpoint, json=dict(good, phrase='my name is private'), headers=common).status_code == 422
+    assert client.post(endpoint, json=dict(good, revision='wrong'), headers=common).status_code == 422
+    assert not calls
+    assert client.post(endpoint, json=good, headers=common).json()['verdict'] == 'match'
+    wrong = payload(row, row['negativeProbe'])
+    assert client.post(endpoint, json=wrong, headers=common).status_code == 422
+    monkeypatch.setenv('TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'true')
+    output['value'] = {'verdict': 'retry'}
+    assert client.post('/v2/brain/semantic-negative-probe', json=wrong, headers=common).json()['verdict'] == 'retry'
+    assert len(calls) == 2
