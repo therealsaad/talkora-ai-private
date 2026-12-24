@@ -21,7 +21,9 @@
       "ball",
       "i have"
     ],
-    "negativeProbe": "i have a doll"
+    "negativeProbe": "i have a doll",
+    "composedPattern": "(?:i have(?: got)?|i ve got) (?:a|one) ball",
+    "composedExample": "i have one ball"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -45,7 +47,9 @@
       "doll",
       "i have"
     ],
-    "negativeProbe": "i have a kite"
+    "negativeProbe": "i have a kite",
+    "composedPattern": "(?:i have(?: got)?|i ve got) (?:a|one) doll",
+    "composedExample": "i have one doll"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -69,7 +73,9 @@
       "kite",
       "i have"
     ],
-    "negativeProbe": "i have a ball"
+    "negativeProbe": "i have a ball",
+    "composedPattern": "(?:i have(?: got)?|i ve got) (?:a|one) kite",
+    "composedExample": "i have one kite"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -93,7 +99,9 @@
       "car",
       "i have"
     ],
-    "negativeProbe": "i have a top"
+    "negativeProbe": "i have a top",
+    "composedPattern": "(?:i have(?: got)?|i ve got) (?:a|one) toy car",
+    "composedExample": "i have one toy car"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -117,7 +125,9 @@
       "top",
       "i have"
     ],
-    "negativeProbe": "i have a toy car"
+    "negativeProbe": "i have a toy car",
+    "composedPattern": "(?:i have(?: got)?|i ve got) (?:a|one) top",
+    "composedExample": "i have one top"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -140,7 +150,9 @@
       "bat",
       "i play"
     ],
-    "negativeProbe": "i play with a ball"
+    "negativeProbe": "i play with a ball",
+    "composedPattern": "i play with (?:a|the|one) bat",
+    "composedExample": "i play with one bat"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -163,7 +175,9 @@
       "game",
       "i play"
     ],
-    "negativeProbe": "i play with a bat"
+    "negativeProbe": "i play with a bat",
+    "composedPattern": "i play (?:a|the|one) game",
+    "composedExample": "i play one game"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -186,7 +200,9 @@
       "swing",
       "i play"
     ],
-    "negativeProbe": "i play on the slide"
+    "negativeProbe": "i play on the slide",
+    "composedPattern": "i play on (?:a|the) swing(?: here)?",
+    "composedExample": "i play on the swing here"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -209,7 +225,9 @@
       "slide",
       "i play"
     ],
-    "negativeProbe": "i play on the swing"
+    "negativeProbe": "i play on the swing",
+    "composedPattern": "i play on (?:a|the) slide(?: here)?",
+    "composedExample": "i play on the slide here"
   },
   {
     "lessonId": "spoken-v2-g02-l03",
@@ -233,6 +251,8 @@
       "balloon",
       "i have"
     ],
-    "negativeProbe": "i have a ball"
+    "negativeProbe": "i have a ball",
+    "composedPattern": "(?:i have(?: got)?|i ve got) (?:a|one) balloon",
+    "composedExample": "i have one balloon"
   }
 ]
