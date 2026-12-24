@@ -384,8 +384,9 @@ def test_reviewed_curriculum_model_sentences(harness, monkeypatch):
                 assert result.status_code == 200 and result.json()['verdict'] == verdict
                 context = json.loads(calls[-1]['messages'][1]['content'])
                 assert context['modelSentence'] == row['reviewedModel']
-                assert context['sceneInstruction'] == row['question']
-                assert context['candidatePhrase'] == phrase
+                assert context['acceptedExamples'] == row['matches'] + row['candidates']
+                normalized = row['reviewedModel'] if phrase == row['target'] + ' ' + row['reviewedModel'] else phrase
+                assert context['candidatePhrase'] == normalized
         count = len(calls)
         for phrase in row['partials']:
             assert client.post(endpoint, json=packet(step, phrase), headers=headers).json()['verdict'] == 'partial'
