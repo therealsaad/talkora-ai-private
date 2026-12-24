@@ -17,7 +17,10 @@ def test_registered_adapter_uses_canonical_prompt():
     assert title == 'Hello and Me, Class 1'
     assert age == 'five to seven'
     assert len(HELLO['steps']) == 58
-    assert list(LESSONS) == [HELLO['lessonId'], COLOURS['lessonId'], 'spoken-v2-g02-l01', 'spoken-v2-g02-l02', 'spoken-v2-g02-l03']
+    assert list(LESSONS)[:5] == [HELLO['lessonId'], COLOURS['lessonId'], 'spoken-v2-g02-l01', 'spoken-v2-g02-l02', 'spoken-v2-g02-l03']
+    from server.universal_semantic_answer import DRAFT_RUBRICS
+    assert set(list(LESSONS)[5:]) == {r['lessonId'] for r in DRAFT_RUBRICS.values()}
+    assert len(LESSONS) == 100
 
 def test_version_and_unregistered_curriculum_are_rejected():
     for bad in ({'version': 'unknown'}, {'prompt': 'Untrusted prompt'}, {'studentId': 'fake'}, {'history': []}, {'advance': True}):

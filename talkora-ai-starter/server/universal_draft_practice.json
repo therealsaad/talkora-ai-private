@@ -1,0 +1,5236 @@
+[
+  {
+    "lessonId": "spoken-v2-g01-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l03-draft-s01",
+    "address": "g01-l03",
+    "title": "People and Family",
+    "grade": 1,
+    "skill": "context",
+    "question": "Use the English word for a group of parents and children.",
+    "draftModel": "Family",
+    "kind": "vocabulary",
+    "target": "family",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "family"
+    ],
+    "candidates": [
+      "a family"
+    ],
+    "partials": [],
+    "negativeProbe": "a teacher",
+    "audience": "staff-draft",
+    "sourceChapter": "1.7"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l03-draft-s02",
+    "address": "g01-l03",
+    "title": "People and Family",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Greet someone in English.",
+    "draftModel": "Hello",
+    "kind": "vocabulary",
+    "target": "hello",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "hello"
+    ],
+    "candidates": [
+      "hi"
+    ],
+    "partials": [],
+    "negativeProbe": "goodbye",
+    "audience": "staff-draft",
+    "sourceChapter": "1.8"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l03-draft-s03",
+    "address": "g01-l03",
+    "title": "People and Family",
+    "grade": 1,
+    "skill": "context",
+    "question": "In this practice the bear is named Coco. Say its name.",
+    "draftModel": "Coco",
+    "kind": "vocabulary",
+    "target": "coco",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "coco"
+    ],
+    "candidates": [
+      "the bear is coco"
+    ],
+    "partials": [],
+    "negativeProbe": "teddy",
+    "audience": "staff-draft",
+    "sourceChapter": "1.9"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l03-draft-s04",
+    "address": "g01-l03",
+    "title": "People and Family",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say the morning routine: washing your face.",
+    "draftModel": "I wash my face",
+    "kind": "sentence",
+    "target": "i wash my face",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i wash my face"
+    ],
+    "candidates": [
+      "i wash my face in the morning"
+    ],
+    "partials": [],
+    "negativeProbe": "i wash my hands",
+    "audience": "staff-draft",
+    "sourceChapter": "1.10"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l04-draft-s01",
+    "address": "g01-l04",
+    "title": "Colours and Counting",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say what you do with a ball.",
+    "draftModel": "I play with a ball",
+    "kind": "sentence",
+    "target": "i play with a ball",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i play with a ball"
+    ],
+    "candidates": [
+      "i play with the ball"
+    ],
+    "partials": [],
+    "negativeProbe": "i play with a kite",
+    "audience": "staff-draft",
+    "sourceChapter": "2.1"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l04-draft-s02",
+    "address": "g01-l04",
+    "title": "Colours and Counting",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name the plant with a trunk and branches.",
+    "draftModel": "Tree",
+    "kind": "vocabulary",
+    "target": "tree",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "tree"
+    ],
+    "candidates": [
+      "a tree"
+    ],
+    "partials": [],
+    "negativeProbe": "flower",
+    "audience": "staff-draft",
+    "sourceChapter": "2.2"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l04-draft-s03",
+    "address": "g01-l04",
+    "title": "Colours and Counting",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name the furniture used for writing at school.",
+    "draftModel": "Desk",
+    "kind": "vocabulary",
+    "target": "desk",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "desk"
+    ],
+    "candidates": [
+      "a desk"
+    ],
+    "partials": [],
+    "negativeProbe": "chair",
+    "audience": "staff-draft",
+    "sourceChapter": "2.3"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l04-draft-s04",
+    "address": "g01-l04",
+    "title": "Colours and Counting",
+    "grade": 1,
+    "skill": "context",
+    "question": "Pretend you are pointing to your house. Say it.",
+    "draftModel": "This is my house",
+    "kind": "sentence",
+    "target": "this is my house",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "this is my house"
+    ],
+    "candidates": [
+      "that is my house"
+    ],
+    "partials": [],
+    "negativeProbe": "this is my school",
+    "audience": "staff-draft",
+    "sourceChapter": "2.4"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l05-draft-s01",
+    "address": "g01-l05",
+    "title": "Things I Like",
+    "grade": 1,
+    "skill": "context",
+    "question": "Water falls from clouds. Name the weather.",
+    "draftModel": "Rain",
+    "kind": "vocabulary",
+    "target": "rain",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "rain"
+    ],
+    "candidates": [
+      "it is raining"
+    ],
+    "partials": [],
+    "negativeProbe": "sunshine",
+    "audience": "staff-draft",
+    "sourceChapter": "2.5"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l05-draft-s02",
+    "address": "g01-l05",
+    "title": "Things I Like",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Someone helps you. What do you say?",
+    "draftModel": "Thank you",
+    "kind": "sentence",
+    "target": "thank you",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "thank you"
+    ],
+    "candidates": [
+      "thanks"
+    ],
+    "partials": [],
+    "negativeProbe": "go away",
+    "audience": "staff-draft",
+    "sourceChapter": "2.6"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l05-draft-s03",
+    "address": "g01-l05",
+    "title": "Things I Like",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say that you are drawing.",
+    "draftModel": "I draw",
+    "kind": "sentence",
+    "target": "i draw",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i draw"
+    ],
+    "candidates": [
+      "i am drawing"
+    ],
+    "partials": [],
+    "negativeProbe": "i read",
+    "audience": "staff-draft",
+    "sourceChapter": "2.7"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l05-draft-s04",
+    "address": "g01-l05",
+    "title": "Things I Like",
+    "grade": 1,
+    "skill": "request",
+    "question": "Ask politely for a book.",
+    "draftModel": "May I have a book",
+    "kind": "sentence",
+    "target": "may i have a book",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "may i have a book"
+    ],
+    "candidates": [
+      "could i have a book"
+    ],
+    "partials": [],
+    "negativeProbe": "may i have a ball",
+    "audience": "staff-draft",
+    "sourceChapter": "2.8"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l06-draft-s01",
+    "address": "g01-l06",
+    "title": "Animals Around Us",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name a large road vehicle that carries many passengers.",
+    "draftModel": "Bus",
+    "kind": "vocabulary",
+    "target": "bus",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "bus"
+    ],
+    "candidates": [
+      "a bus"
+    ],
+    "partials": [],
+    "negativeProbe": "train",
+    "audience": "staff-draft",
+    "sourceChapter": "2.9"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l06-draft-s02",
+    "address": "g01-l06",
+    "title": "Animals Around Us",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name a small round spotted beetle: a ladybug.",
+    "draftModel": "Ladybug",
+    "kind": "vocabulary",
+    "target": "ladybug",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "ladybug"
+    ],
+    "candidates": [
+      "a ladybug"
+    ],
+    "partials": [],
+    "negativeProbe": "butterfly",
+    "audience": "staff-draft",
+    "sourceChapter": "2.10"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l06-draft-s03",
+    "address": "g01-l06",
+    "title": "Animals Around Us",
+    "grade": 1,
+    "skill": "description",
+    "question": "Imagine a yellow flower. Describe it.",
+    "draftModel": "The flower is yellow",
+    "kind": "sentence",
+    "target": "the flower is yellow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the flower is yellow"
+    ],
+    "candidates": [
+      "it is a yellow flower"
+    ],
+    "partials": [],
+    "negativeProbe": "the flower is red",
+    "audience": "staff-draft",
+    "sourceChapter": "2.11"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l06-draft-s04",
+    "address": "g01-l06",
+    "title": "Animals Around Us",
+    "grade": 1,
+    "skill": "description",
+    "question": "Say that we feel happy.",
+    "draftModel": "We are happy",
+    "kind": "sentence",
+    "target": "we are happy",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "we are happy"
+    ],
+    "candidates": [
+      "we feel happy"
+    ],
+    "partials": [],
+    "negativeProbe": "we are sad",
+    "audience": "staff-draft",
+    "sourceChapter": "2.12"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l07-draft-s01",
+    "address": "g01-l07",
+    "title": "Action Words",
+    "grade": 1,
+    "skill": "context",
+    "question": "Say the opposite of big.",
+    "draftModel": "Small",
+    "kind": "vocabulary",
+    "target": "small",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "small"
+    ],
+    "candidates": [
+      "it is small"
+    ],
+    "partials": [],
+    "negativeProbe": "big",
+    "audience": "staff-draft",
+    "sourceChapter": "3.1"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l07-draft-s02",
+    "address": "g01-l07",
+    "title": "Action Words",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Invite a friend to play.",
+    "draftModel": "Come and play",
+    "kind": "sentence",
+    "target": "come and play",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "come and play"
+    ],
+    "candidates": [
+      "come play with us"
+    ],
+    "partials": [],
+    "negativeProbe": "go away",
+    "audience": "staff-draft",
+    "sourceChapter": "3.2"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l07-draft-s03",
+    "address": "g01-l07",
+    "title": "Action Words",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Should we use kind words? Say yes in English.",
+    "draftModel": "Yes use kind words",
+    "kind": "sentence",
+    "target": "yes use kind words",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "yes use kind words"
+    ],
+    "candidates": [
+      "yes we should use kind words"
+    ],
+    "partials": [
+      "yes use"
+    ],
+    "negativeProbe": "no use unkind words",
+    "audience": "staff-draft",
+    "sourceChapter": "3.3"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l07-draft-s04",
+    "address": "g01-l07",
+    "title": "Action Words",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say what we do with a book when reading.",
+    "draftModel": "We read a book",
+    "kind": "sentence",
+    "target": "we read a book",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "we read a book"
+    ],
+    "candidates": [
+      "we read books"
+    ],
+    "partials": [],
+    "negativeProbe": "we throw a book",
+    "audience": "staff-draft",
+    "sourceChapter": "3.4"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l07-draft-s05",
+    "address": "g01-l07",
+    "title": "Action Words",
+    "grade": 1,
+    "skill": "request",
+    "question": "Ask someone to open the book.",
+    "draftModel": "Open the book",
+    "kind": "sentence",
+    "target": "open the book",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "open the book"
+    ],
+    "candidates": [
+      "please open the book"
+    ],
+    "partials": [],
+    "negativeProbe": "close the book",
+    "audience": "staff-draft",
+    "sourceChapter": "3.5"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l08-draft-s01",
+    "address": "g01-l08",
+    "title": "Simple Questions",
+    "grade": 1,
+    "skill": "request",
+    "question": "Ask politely for one apple.",
+    "draftModel": "One apple please",
+    "kind": "sentence",
+    "target": "one apple please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "one apple please"
+    ],
+    "candidates": [
+      "an apple please"
+    ],
+    "partials": [],
+    "negativeProbe": "one banana please",
+    "audience": "staff-draft",
+    "sourceChapter": "3.6"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l08-draft-s02",
+    "address": "g01-l08",
+    "title": "Simple Questions",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name the small animal with a bushy tail that climbs trees: a squirrel.",
+    "draftModel": "Squirrel",
+    "kind": "vocabulary",
+    "target": "squirrel",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "squirrel"
+    ],
+    "candidates": [
+      "a squirrel"
+    ],
+    "partials": [],
+    "negativeProbe": "rabbit",
+    "audience": "staff-draft",
+    "sourceChapter": "3.7"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l08-draft-s03",
+    "address": "g01-l08",
+    "title": "Simple Questions",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Wish a friend a speedy recovery.",
+    "draftModel": "Get well soon",
+    "kind": "sentence",
+    "target": "get well soon",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "get well soon"
+    ],
+    "candidates": [
+      "i hope you feel better soon"
+    ],
+    "partials": [],
+    "negativeProbe": "goodbye",
+    "audience": "staff-draft",
+    "sourceChapter": "3.8"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l08-draft-s04",
+    "address": "g01-l08",
+    "title": "Simple Questions",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name the small insect that lives in a colony: an ant.",
+    "draftModel": "Ant",
+    "kind": "vocabulary",
+    "target": "ant",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "ant"
+    ],
+    "candidates": [
+      "an ant"
+    ],
+    "partials": [],
+    "negativeProbe": "grasshopper",
+    "audience": "staff-draft",
+    "sourceChapter": "3.9"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l08-draft-s05",
+    "address": "g01-l08",
+    "title": "Simple Questions",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say a monkey can jump.",
+    "draftModel": "The monkey can jump",
+    "kind": "sentence",
+    "target": "the monkey can jump",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the monkey can jump"
+    ],
+    "candidates": [
+      "a monkey can jump"
+    ],
+    "partials": [],
+    "negativeProbe": "the monkey cannot jump",
+    "audience": "staff-draft",
+    "sourceChapter": "3.10"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l08-draft-s06",
+    "address": "g01-l08",
+    "title": "Simple Questions",
+    "grade": 1,
+    "skill": "description",
+    "question": "Imagine a sleepy cat. Describe how it feels.",
+    "draftModel": "The cat is sleepy",
+    "kind": "sentence",
+    "target": "the cat is sleepy",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the cat is sleepy"
+    ],
+    "candidates": [
+      "the cat feels sleepy"
+    ],
+    "partials": [],
+    "negativeProbe": "the cat is hungry",
+    "audience": "staff-draft",
+    "sourceChapter": "3.11"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l09-draft-s01",
+    "address": "g01-l09",
+    "title": "My Day",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say that you can walk.",
+    "draftModel": "I can walk",
+    "kind": "sentence",
+    "target": "i can walk",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i can walk"
+    ],
+    "candidates": [
+      "i can walk slowly"
+    ],
+    "partials": [],
+    "negativeProbe": "i cannot walk",
+    "audience": "staff-draft",
+    "sourceChapter": "4.1"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l09-draft-s02",
+    "address": "g01-l09",
+    "title": "My Day",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name the large animal that lives near water: a hippo.",
+    "draftModel": "Hippo",
+    "kind": "vocabulary",
+    "target": "hippo",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "hippo"
+    ],
+    "candidates": [
+      "a hippo"
+    ],
+    "partials": [],
+    "negativeProbe": "elephant",
+    "audience": "staff-draft",
+    "sourceChapter": "4.2"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l09-draft-s03",
+    "address": "g01-l09",
+    "title": "My Day",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Can you say a new English word? Reply yes or not yet.",
+    "draftModel": "Yes I can",
+    "kind": "sentence",
+    "target": "yes i can",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "yes i can"
+    ],
+    "candidates": [
+      "not yet"
+    ],
+    "partials": [],
+    "negativeProbe": "give me a book",
+    "audience": "staff-draft",
+    "sourceChapter": "4.3"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l09-draft-s04",
+    "address": "g01-l09",
+    "title": "My Day",
+    "grade": 1,
+    "skill": "context",
+    "question": "Name an animal with feathers.",
+    "draftModel": "Bird",
+    "kind": "vocabulary",
+    "target": "bird",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "bird"
+    ],
+    "candidates": [
+      "a bird"
+    ],
+    "partials": [],
+    "negativeProbe": "fish",
+    "audience": "staff-draft",
+    "sourceChapter": "4.4"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l09-draft-s05",
+    "address": "g01-l09",
+    "title": "My Day",
+    "grade": 1,
+    "skill": "context",
+    "question": "Say these two animals together: elephant and ant.",
+    "draftModel": "Elephant and ant",
+    "kind": "sentence",
+    "target": "elephant and ant",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "elephant and ant"
+    ],
+    "candidates": [
+      "an elephant and an ant"
+    ],
+    "partials": [],
+    "negativeProbe": "dog and cat",
+    "audience": "staff-draft",
+    "sourceChapter": "4.5"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l09-draft-s06",
+    "address": "g01-l09",
+    "title": "My Day",
+    "grade": 1,
+    "skill": "description",
+    "question": "Imagine a rocket going up. Describe its direction.",
+    "draftModel": "Up up rocket",
+    "kind": "sentence",
+    "target": "up up rocket",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "up up rocket"
+    ],
+    "candidates": [
+      "the rocket goes up"
+    ],
+    "partials": [],
+    "negativeProbe": "the rocket goes down",
+    "audience": "staff-draft",
+    "sourceChapter": "4.6"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l10-draft-s01",
+    "address": "g01-l10",
+    "title": "Story Time",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Pretend you hand someone their pencil. What do you say?",
+    "draftModel": "Here you go",
+    "kind": "sentence",
+    "target": "here you go",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "here you go"
+    ],
+    "candidates": [
+      "here is your pencil"
+    ],
+    "partials": [],
+    "negativeProbe": "i will keep your pencil",
+    "audience": "staff-draft",
+    "sourceChapter": "4.7"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l10-draft-s02",
+    "address": "g01-l10",
+    "title": "Story Time",
+    "grade": 1,
+    "skill": "description",
+    "question": "Say that you feel happy.",
+    "draftModel": "I am happy",
+    "kind": "sentence",
+    "target": "i am happy",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i am happy"
+    ],
+    "candidates": [
+      "i feel happy"
+    ],
+    "partials": [],
+    "negativeProbe": "i feel sad",
+    "audience": "staff-draft",
+    "sourceChapter": "4.8"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l10-draft-s03",
+    "address": "g01-l10",
+    "title": "Story Time",
+    "grade": 1,
+    "skill": "dialogue",
+    "question": "Give a pretend gift to a friend. Say it is for them.",
+    "draftModel": "For you",
+    "kind": "sentence",
+    "target": "for you",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "for you"
+    ],
+    "candidates": [
+      "this is for you"
+    ],
+    "partials": [],
+    "negativeProbe": "this is not for you",
+    "audience": "staff-draft",
+    "sourceChapter": "4.9"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l10-draft-s04",
+    "address": "g01-l10",
+    "title": "Story Time",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say that you enjoy fruit.",
+    "draftModel": "I like fruit",
+    "kind": "sentence",
+    "target": "i like fruit",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i like fruit"
+    ],
+    "candidates": [
+      "i enjoy fruit"
+    ],
+    "partials": [],
+    "negativeProbe": "i dislike fruit",
+    "audience": "staff-draft",
+    "sourceChapter": "4.10"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g01-l10-draft-s05",
+    "address": "g01-l10",
+    "title": "Story Time",
+    "grade": 1,
+    "skill": "grammar",
+    "question": "Say you want to play.",
+    "draftModel": "I want to play",
+    "kind": "sentence",
+    "target": "i want to play",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i want to play"
+    ],
+    "candidates": [
+      "i would like to play"
+    ],
+    "partials": [
+      "i want"
+    ],
+    "negativeProbe": "i do not want to play",
+    "audience": "staff-draft",
+    "sourceChapter": "4.11"
+  },
+  {
+    "lessonId": "spoken-v2-g02-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l04-draft-s01",
+    "address": "g02-l04",
+    "title": "Describing People",
+    "grade": 2,
+    "skill": "description",
+    "question": "Describe the friendly librarian. Say that she is helpful.",
+    "draftModel": "She is helpful.",
+    "kind": "sentence",
+    "target": "she is helpful",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she is helpful"
+    ],
+    "candidates": [
+      "the librarian is helpful"
+    ],
+    "partials": [],
+    "negativeProbe": "she is angry",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l04-draft-s02",
+    "address": "g02-l04",
+    "title": "Describing People",
+    "grade": 2,
+    "skill": "description",
+    "question": "Imagine a tall puppet. Describe its height.",
+    "draftModel": "The puppet is tall.",
+    "kind": "sentence",
+    "target": "the puppet is tall",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the puppet is tall"
+    ],
+    "candidates": [
+      "it is tall"
+    ],
+    "partials": [
+      "the puppet"
+    ],
+    "negativeProbe": "it is short",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l05-draft-s01",
+    "address": "g02-l05",
+    "title": "Days and Weather",
+    "grade": 2,
+    "skill": "description",
+    "question": "It is raining outside. Describe today's weather.",
+    "draftModel": "It is rainy.",
+    "kind": "sentence",
+    "target": "it is rainy",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "it is rainy"
+    ],
+    "candidates": [
+      "it is raining"
+    ],
+    "partials": [],
+    "negativeProbe": "it is sunny",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l05-draft-s02",
+    "address": "g02-l05",
+    "title": "Days and Weather",
+    "grade": 2,
+    "skill": "sequence",
+    "question": "Today is Monday. Tell me what day comes next.",
+    "draftModel": "Tuesday comes next.",
+    "kind": "sentence",
+    "target": "tuesday comes next",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "tuesday comes next"
+    ],
+    "candidates": [
+      "tomorrow is tuesday"
+    ],
+    "partials": [],
+    "negativeProbe": "friday comes next",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l06-draft-s01",
+    "address": "g02-l06",
+    "title": "Asking for Help",
+    "grade": 2,
+    "skill": "request",
+    "question": "You cannot reach a book. Ask someone for help politely.",
+    "draftModel": "Can you help me please?",
+    "kind": "sentence",
+    "target": "can you help me please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "can you help me please"
+    ],
+    "candidates": [
+      "could you help me please"
+    ],
+    "partials": [
+      "can you"
+    ],
+    "negativeProbe": "go away",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l06-draft-s02",
+    "address": "g02-l06",
+    "title": "Asking for Help",
+    "grade": 2,
+    "skill": "request",
+    "question": "A friend helps you carry a box. Thank them.",
+    "draftModel": "Thank you for helping me.",
+    "kind": "sentence",
+    "target": "thank you for helping me",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "thank you for helping me"
+    ],
+    "candidates": [
+      "thanks for your help"
+    ],
+    "partials": [
+      "thank you"
+    ],
+    "negativeProbe": "give me the box",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l07-draft-s01",
+    "address": "g02-l07",
+    "title": "Present Tense",
+    "grade": 2,
+    "skill": "grammar",
+    "question": "Imagine you read books every day. Say the routine.",
+    "draftModel": "I read books every day.",
+    "kind": "sentence",
+    "target": "i read books every day",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i read books every day"
+    ],
+    "candidates": [
+      "every day i read books"
+    ],
+    "partials": [],
+    "negativeProbe": "i read books yesterday",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l07-draft-s02",
+    "address": "g02-l07",
+    "title": "Present Tense",
+    "grade": 2,
+    "skill": "grammar",
+    "question": "A dog runs in the park. Say what the dog does.",
+    "draftModel": "The dog runs.",
+    "kind": "sentence",
+    "target": "the dog runs",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the dog runs"
+    ],
+    "candidates": [
+      "it runs"
+    ],
+    "partials": [],
+    "negativeProbe": "the dog sleeps",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l08-draft-s01",
+    "address": "g02-l08",
+    "title": "Sentence Building",
+    "grade": 2,
+    "skill": "grammar",
+    "question": "Use the words bird and fly to make a sentence.",
+    "draftModel": "A bird can fly.",
+    "kind": "sentence",
+    "target": "a bird can fly",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a bird can fly"
+    ],
+    "candidates": [
+      "birds can fly"
+    ],
+    "partials": [
+      "a bird"
+    ],
+    "negativeProbe": "a fish can fly",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l08-draft-s02",
+    "address": "g02-l08",
+    "title": "Sentence Building",
+    "grade": 2,
+    "skill": "grammar",
+    "question": "Use the words blue and sky in a sentence.",
+    "draftModel": "The sky is blue.",
+    "kind": "sentence",
+    "target": "the sky is blue",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the sky is blue"
+    ],
+    "candidates": [
+      "it is a blue sky"
+    ],
+    "partials": [],
+    "negativeProbe": "the sky is green",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l09-draft-s01",
+    "address": "g02-l09",
+    "title": "Simple Conversations",
+    "grade": 2,
+    "skill": "dialogue",
+    "question": "A shopkeeper says hello. Reply politely.",
+    "draftModel": "Hello to you too.",
+    "kind": "sentence",
+    "target": "hello to you too",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "hello to you too"
+    ],
+    "candidates": [
+      "hello there"
+    ],
+    "partials": [
+      "hello to"
+    ],
+    "negativeProbe": "give me water",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l09-draft-s02",
+    "address": "g02-l09",
+    "title": "Simple Conversations",
+    "grade": 2,
+    "skill": "dialogue",
+    "question": "Imagine someone asks how you are. Give a friendly answer.",
+    "draftModel": "I am fine thank you.",
+    "kind": "sentence",
+    "target": "i am fine thank you",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i am fine thank you"
+    ],
+    "candidates": [
+      "i am doing well"
+    ],
+    "partials": [],
+    "negativeProbe": "the shop is open",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l10-draft-s01",
+    "address": "g02-l10",
+    "title": "Story Retelling",
+    "grade": 2,
+    "skill": "listening",
+    "question": "Listen: A kitten found a ball and played. What did it find?",
+    "draftModel": "The kitten found a ball.",
+    "kind": "sentence",
+    "target": "the kitten found a ball",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the kitten found a ball"
+    ],
+    "candidates": [
+      "it found a ball"
+    ],
+    "partials": [
+      "the kitten"
+    ],
+    "negativeProbe": "it found a book",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g02-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g02-l10-draft-s02",
+    "address": "g02-l10",
+    "title": "Story Retelling",
+    "grade": 2,
+    "skill": "sequence",
+    "question": "Listen: A bird flew home and rested. Retell the last action.",
+    "draftModel": "The bird rested.",
+    "kind": "sentence",
+    "target": "the bird rested",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the bird rested"
+    ],
+    "candidates": [
+      "it rested"
+    ],
+    "partials": [],
+    "negativeProbe": "the bird swam",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l01-draft-s01",
+    "address": "g03-l01",
+    "title": "Greetings with Details",
+    "grade": 3,
+    "skill": "dialogue",
+    "question": "Greet a new classmate in the morning and welcome them.",
+    "draftModel": "Good morning welcome to our class.",
+    "kind": "sentence",
+    "target": "good morning welcome to our class",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "good morning welcome to our class"
+    ],
+    "candidates": [
+      "good morning and welcome"
+    ],
+    "partials": [],
+    "negativeProbe": "good night everyone",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l01-draft-s02",
+    "address": "g03-l01",
+    "title": "Greetings with Details",
+    "grade": 3,
+    "skill": "dialogue",
+    "question": "A visitor says nice to meet you. Reply politely.",
+    "draftModel": "Nice to meet you too.",
+    "kind": "sentence",
+    "target": "nice to meet you too",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "nice to meet you too"
+    ],
+    "candidates": [
+      "it is nice to meet you too"
+    ],
+    "partials": [
+      "nice to"
+    ],
+    "negativeProbe": "please close the window",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l02-draft-s01",
+    "address": "g03-l02",
+    "title": "My Daily Routine",
+    "grade": 3,
+    "skill": "grammar",
+    "question": "A fictional pupil gets up at seven. Describe the routine.",
+    "draftModel": "She gets up at seven.",
+    "kind": "sentence",
+    "target": "she gets up at seven",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she gets up at seven"
+    ],
+    "candidates": [
+      "she wakes up at seven"
+    ],
+    "partials": [],
+    "negativeProbe": "she gets up at nine",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l02-draft-s02",
+    "address": "g03-l02",
+    "title": "My Daily Routine",
+    "grade": 3,
+    "skill": "sequence",
+    "question": "After breakfast the pupil goes to school. Say what happens next.",
+    "draftModel": "She goes to school after breakfast.",
+    "kind": "sentence",
+    "target": "she goes to school after breakfast",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she goes to school after breakfast"
+    ],
+    "candidates": [
+      "after breakfast she goes to school"
+    ],
+    "partials": [],
+    "negativeProbe": "she goes home before breakfast",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l03-draft-s01",
+    "address": "g03-l03",
+    "title": "People and Places",
+    "grade": 3,
+    "skill": "context",
+    "question": "Where does a librarian work? Answer in a sentence.",
+    "draftModel": "A librarian works in a library.",
+    "kind": "sentence",
+    "target": "a librarian works in a library",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a librarian works in a library"
+    ],
+    "candidates": [
+      "the librarian works at a library"
+    ],
+    "partials": [],
+    "negativeProbe": "a librarian works on a bus",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l03-draft-s02",
+    "address": "g03-l03",
+    "title": "People and Places",
+    "grade": 3,
+    "skill": "context",
+    "question": "A baker makes bread. Name the place where the baker works.",
+    "draftModel": "The baker works in a bakery.",
+    "kind": "sentence",
+    "target": "the baker works in a bakery",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the baker works in a bakery"
+    ],
+    "candidates": [
+      "a baker works at a bakery"
+    ],
+    "partials": [],
+    "negativeProbe": "the baker works in a hospital",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l04-draft-s01",
+    "address": "g03-l04",
+    "title": "Questions and Answers",
+    "grade": 3,
+    "skill": "question",
+    "question": "Ask a friend which book they prefer.",
+    "draftModel": "Which book do you like?",
+    "kind": "sentence",
+    "target": "which book do you like",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "which book do you like"
+    ],
+    "candidates": [
+      "which book do you prefer"
+    ],
+    "partials": [],
+    "negativeProbe": "the concert starts at noon",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l04-draft-s02",
+    "address": "g03-l04",
+    "title": "Questions and Answers",
+    "grade": 3,
+    "skill": "context",
+    "question": "Julie asks where the pencil is. It is on the desk.",
+    "draftModel": "The pencil is on the desk.",
+    "kind": "sentence",
+    "target": "the pencil is on the desk",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the pencil is on the desk"
+    ],
+    "candidates": [
+      "it is on the desk"
+    ],
+    "partials": [],
+    "negativeProbe": "the pencil is under the chair",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l05-draft-s01",
+    "address": "g03-l05",
+    "title": "Descriptions",
+    "grade": 3,
+    "skill": "description",
+    "question": "Describe a round red ball using both adjectives.",
+    "draftModel": "The ball is round and red.",
+    "kind": "sentence",
+    "target": "the ball is round and red",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the ball is round and red"
+    ],
+    "candidates": [
+      "it is a round red ball"
+    ],
+    "partials": [],
+    "negativeProbe": "the ball is square and blue",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l05-draft-s02",
+    "address": "g03-l05",
+    "title": "Descriptions",
+    "grade": 3,
+    "skill": "description",
+    "question": "Describe an empty quiet room using both adjectives.",
+    "draftModel": "The room is empty and quiet.",
+    "kind": "sentence",
+    "target": "the room is empty and quiet",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the room is empty and quiet"
+    ],
+    "candidates": [
+      "it is a quiet empty room"
+    ],
+    "partials": [],
+    "negativeProbe": "the room is crowded and loud",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l06-draft-s01",
+    "address": "g03-l06",
+    "title": "Short Narratives",
+    "grade": 3,
+    "skill": "sequence",
+    "question": "Listen: A rabbit lost its carrot and found it again. What happened first?",
+    "draftModel": "The rabbit lost its carrot.",
+    "kind": "sentence",
+    "target": "the rabbit lost its carrot",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the rabbit lost its carrot"
+    ],
+    "candidates": [
+      "it lost its carrot first"
+    ],
+    "partials": [],
+    "negativeProbe": "the rabbit ate the carrot first",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l06-draft-s02",
+    "address": "g03-l06",
+    "title": "Short Narratives",
+    "grade": 3,
+    "skill": "context",
+    "question": "A child shared a snack and the friend smiled. Explain the result.",
+    "draftModel": "The friend smiled after getting a snack.",
+    "kind": "sentence",
+    "target": "the friend smiled after getting a snack",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the friend smiled after getting a snack"
+    ],
+    "candidates": [
+      "sharing the snack made the friend smile"
+    ],
+    "partials": [],
+    "negativeProbe": "the friend lost the snack",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l07-draft-s01",
+    "address": "g03-l07",
+    "title": "Likes and Reasons",
+    "grade": 3,
+    "skill": "reason",
+    "question": "Imagine you enjoy drawing because it is fun. Give the reason.",
+    "draftModel": "I like drawing because it is fun.",
+    "kind": "sentence",
+    "target": "i like drawing because it is fun",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i like drawing because it is fun"
+    ],
+    "candidates": [
+      "i enjoy drawing because it is fun"
+    ],
+    "partials": [],
+    "negativeProbe": "i like drawing because it is noisy",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l07-draft-s02",
+    "address": "g03-l07",
+    "title": "Likes and Reasons",
+    "grade": 3,
+    "skill": "reason",
+    "question": "Imagine you prefer the shade because it is cool. Explain.",
+    "draftModel": "I prefer the shade because it is cool.",
+    "kind": "sentence",
+    "target": "i prefer the shade because it is cool",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i prefer the shade because it is cool"
+    ],
+    "candidates": [
+      "i like the shade because it is cool"
+    ],
+    "partials": [],
+    "negativeProbe": "i prefer the shade because it is hot",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l08-draft-s01",
+    "address": "g03-l08",
+    "title": "Listening for Details",
+    "grade": 3,
+    "skill": "listening",
+    "question": "Listen: The green cup is beside the blue plate. What colour is the cup?",
+    "draftModel": "The cup is green.",
+    "kind": "sentence",
+    "target": "the cup is green",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the cup is green"
+    ],
+    "candidates": [
+      "it is green"
+    ],
+    "partials": [],
+    "negativeProbe": "the cup is blue",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l08-draft-s02",
+    "address": "g03-l08",
+    "title": "Listening for Details",
+    "grade": 3,
+    "skill": "listening",
+    "question": "Listen: The bus leaves at nine from the station. When does it leave?",
+    "draftModel": "The bus leaves at nine.",
+    "kind": "sentence",
+    "target": "the bus leaves at nine",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the bus leaves at nine"
+    ],
+    "candidates": [
+      "it leaves at nine"
+    ],
+    "partials": [],
+    "negativeProbe": "the bus leaves at noon",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l09-draft-s01",
+    "address": "g03-l09",
+    "title": "Retell a Story",
+    "grade": 3,
+    "skill": "summary",
+    "question": "Listen: A little seed grew after rain. Retell what helped it grow.",
+    "draftModel": "Rain helped the seed grow.",
+    "kind": "sentence",
+    "target": "rain helped the seed grow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "rain helped the seed grow"
+    ],
+    "candidates": [
+      "the seed grew because of rain"
+    ],
+    "partials": [
+      "rain helped"
+    ],
+    "negativeProbe": "snow helped the seed grow",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l09-draft-s02",
+    "address": "g03-l09",
+    "title": "Retell a Story",
+    "grade": 3,
+    "skill": "summary",
+    "question": "Listen: A puppy found its toy under the bed. Retell the discovery.",
+    "draftModel": "The puppy found its toy under the bed.",
+    "kind": "sentence",
+    "target": "the puppy found its toy under the bed",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the puppy found its toy under the bed"
+    ],
+    "candidates": [
+      "it found the toy under the bed"
+    ],
+    "partials": [],
+    "negativeProbe": "the puppy found food outside",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l10-draft-s01",
+    "address": "g03-l10",
+    "title": "Mini Presentation",
+    "grade": 3,
+    "skill": "presentation",
+    "question": "Imagine introducing a talk about trees. Say its topic.",
+    "draftModel": "Today I will talk about trees.",
+    "kind": "sentence",
+    "target": "today i will talk about trees",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "today i will talk about trees"
+    ],
+    "candidates": [
+      "my talk is about trees today"
+    ],
+    "partials": [],
+    "negativeProbe": "today i will talk about buses",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g03-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g03-l10-draft-s02",
+    "address": "g03-l10",
+    "title": "Mini Presentation",
+    "grade": 3,
+    "skill": "presentation",
+    "question": "Finish your pretend talk politely.",
+    "draftModel": "Thank you for listening to my talk.",
+    "kind": "sentence",
+    "target": "thank you for listening to my talk",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "thank you for listening to my talk"
+    ],
+    "candidates": [
+      "thank you for listening"
+    ],
+    "partials": [],
+    "negativeProbe": "please stop listening",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l01-draft-s01",
+    "address": "g04-l01",
+    "title": "Favourite Things",
+    "grade": 4,
+    "skill": "reason",
+    "question": "Imagine your favourite book is an adventure story. Explain why you like it.",
+    "draftModel": "I like adventure stories because they are exciting.",
+    "kind": "sentence",
+    "target": "i like adventure stories because they are exciting",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i like adventure stories because they are exciting"
+    ],
+    "candidates": [
+      "i enjoy adventure stories because they are exciting"
+    ],
+    "partials": [
+      "i like"
+    ],
+    "negativeProbe": "i dislike adventure stories",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l01-draft-s02",
+    "address": "g04-l01",
+    "title": "Favourite Things",
+    "grade": 4,
+    "skill": "reason",
+    "question": "Choose a quiet reading corner instead of a noisy room. Explain.",
+    "draftModel": "I prefer the quiet corner because I can focus.",
+    "kind": "sentence",
+    "target": "i prefer the quiet corner because i can focus",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i prefer the quiet corner because i can focus"
+    ],
+    "candidates": [
+      "i choose the quiet corner to focus"
+    ],
+    "partials": [],
+    "negativeProbe": "i prefer a noisy room to focus",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l02-draft-s01",
+    "address": "g04-l02",
+    "title": "Listening and Speaking",
+    "grade": 4,
+    "skill": "listening",
+    "question": "Listen: Leela puts her lunch in a yellow bag. What did she pack?",
+    "draftModel": "She packed her lunch.",
+    "kind": "sentence",
+    "target": "she packed her lunch",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she packed her lunch"
+    ],
+    "candidates": [
+      "leela packed her lunch"
+    ],
+    "partials": [],
+    "negativeProbe": "she packed her shoes",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l02-draft-s02",
+    "address": "g04-l02",
+    "title": "Listening and Speaking",
+    "grade": 4,
+    "skill": "request",
+    "question": "Ask someone to repeat something you missed politely.",
+    "draftModel": "Could you repeat that please?",
+    "kind": "sentence",
+    "target": "could you repeat that please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you repeat that please"
+    ],
+    "candidates": [
+      "can you say that again please"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "stop talking now",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l03-draft-s01",
+    "address": "g04-l03",
+    "title": "Family and Friends",
+    "grade": 4,
+    "skill": "dialogue",
+    "question": "Imagine a friend is carrying heavy books. Offer help.",
+    "draftModel": "May I help you carry the books?",
+    "kind": "sentence",
+    "target": "may i help you carry the books",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "may i help you carry the books"
+    ],
+    "candidates": [
+      "can i help you with the books"
+    ],
+    "partials": [
+      "may i"
+    ],
+    "negativeProbe": "leave your books here",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l03-draft-s02",
+    "address": "g04-l03",
+    "title": "Family and Friends",
+    "grade": 4,
+    "skill": "grammar",
+    "question": "Describe what a fictional family does together on Sunday: they cook.",
+    "draftModel": "The family cooks together on Sunday.",
+    "kind": "sentence",
+    "target": "the family cooks together on sunday",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the family cooks together on sunday"
+    ],
+    "candidates": [
+      "they cook together on sunday"
+    ],
+    "partials": [
+      "the family"
+    ],
+    "negativeProbe": "they travel together on monday",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l04-draft-s01",
+    "address": "g04-l04",
+    "title": "Daily Conversations",
+    "grade": 4,
+    "skill": "request",
+    "question": "You want to borrow a pencil in class. Ask politely.",
+    "draftModel": "May I borrow a pencil please?",
+    "kind": "sentence",
+    "target": "may i borrow a pencil please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "may i borrow a pencil please"
+    ],
+    "candidates": [
+      "could i borrow a pencil please"
+    ],
+    "partials": [
+      "may i"
+    ],
+    "negativeProbe": "give me your bag",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l04-draft-s02",
+    "address": "g04-l04",
+    "title": "Daily Conversations",
+    "grade": 4,
+    "skill": "dialogue",
+    "question": "A friend invites you to play and you agree. Reply.",
+    "draftModel": "Yes I would love to play.",
+    "kind": "sentence",
+    "target": "yes i would love to play",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "yes i would love to play"
+    ],
+    "candidates": [
+      "yes i would like to play"
+    ],
+    "partials": [],
+    "negativeProbe": "no i will not play",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l05-draft-s01",
+    "address": "g04-l05",
+    "title": "Questions and Answers",
+    "grade": 4,
+    "skill": "question",
+    "question": "Ask for the reason the plant is growing.",
+    "draftModel": "Why is the plant growing?",
+    "kind": "sentence",
+    "target": "why is the plant growing",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "why is the plant growing"
+    ],
+    "candidates": [
+      "why does the plant grow"
+    ],
+    "partials": [
+      "why is"
+    ],
+    "negativeProbe": "where is the plant",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l05-draft-s02",
+    "address": "g04-l05",
+    "title": "Questions and Answers",
+    "grade": 4,
+    "skill": "reason",
+    "question": "Answer the question: Why does the plant need water?",
+    "draftModel": "The plant needs water to grow.",
+    "kind": "sentence",
+    "target": "the plant needs water to grow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the plant needs water to grow"
+    ],
+    "candidates": [
+      "it needs water to grow"
+    ],
+    "partials": [],
+    "negativeProbe": "the plant needs sand to sing",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l06-draft-s01",
+    "address": "g04-l06",
+    "title": "Describing Experiences",
+    "grade": 4,
+    "skill": "grammar",
+    "question": "Imagine you visited a library yesterday. Describe the visit in past tense.",
+    "draftModel": "I visited a library yesterday.",
+    "kind": "sentence",
+    "target": "i visited a library yesterday",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i visited a library yesterday"
+    ],
+    "candidates": [
+      "yesterday i visited a library"
+    ],
+    "partials": [
+      "i visited"
+    ],
+    "negativeProbe": "i will visit a library tomorrow",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l06-draft-s02",
+    "address": "g04-l06",
+    "title": "Describing Experiences",
+    "grade": 4,
+    "skill": "reason",
+    "question": "A fictional picnic was enjoyable because friends played games. Explain.",
+    "draftModel": "The picnic was fun because friends played games.",
+    "kind": "sentence",
+    "target": "the picnic was fun because friends played games",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the picnic was fun because friends played games"
+    ],
+    "candidates": [
+      "friends played games so the picnic was fun"
+    ],
+    "partials": [],
+    "negativeProbe": "the picnic was boring because nobody came",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l07-draft-s01",
+    "address": "g04-l07",
+    "title": "Past and Present",
+    "grade": 4,
+    "skill": "grammar",
+    "question": "Change the sentence I walk to school into past tense.",
+    "draftModel": "I walked to school.",
+    "kind": "sentence",
+    "target": "i walked to school",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i walked to school"
+    ],
+    "candidates": [
+      "yesterday i walked to school"
+    ],
+    "partials": [
+      "i walked"
+    ],
+    "negativeProbe": "i walk to school",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l07-draft-s02",
+    "address": "g04-l07",
+    "title": "Past and Present",
+    "grade": 4,
+    "skill": "comparison",
+    "question": "Compare yesterday's rain with today's sunshine.",
+    "draftModel": "It rained yesterday but it is sunny today.",
+    "kind": "sentence",
+    "target": "it rained yesterday but it is sunny today",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "it rained yesterday but it is sunny today"
+    ],
+    "candidates": [
+      "yesterday was rainy but today is sunny"
+    ],
+    "partials": [
+      "it rained"
+    ],
+    "negativeProbe": "it snowed yesterday and today",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l08-draft-s01",
+    "address": "g04-l08",
+    "title": "Story Conversation",
+    "grade": 4,
+    "skill": "context",
+    "question": "In a story a mouse helps a trapped lion. Explain the action.",
+    "draftModel": "The mouse helped the lion escape.",
+    "kind": "sentence",
+    "target": "the mouse helped the lion escape",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the mouse helped the lion escape"
+    ],
+    "candidates": [
+      "the mouse helped free the lion"
+    ],
+    "partials": [],
+    "negativeProbe": "the mouse trapped the lion",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l08-draft-s02",
+    "address": "g04-l08",
+    "title": "Story Conversation",
+    "grade": 4,
+    "skill": "reason",
+    "question": "Suggest a kind ending for two friends who disagree.",
+    "draftModel": "The friends listen and solve the problem together.",
+    "kind": "sentence",
+    "target": "the friends listen and solve the problem together",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the friends listen and solve the problem together"
+    ],
+    "candidates": [
+      "they listen and work it out together"
+    ],
+    "partials": [],
+    "negativeProbe": "the friends shout and refuse to listen",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l09-draft-s01",
+    "address": "g04-l09",
+    "title": "Speaking with Confidence",
+    "grade": 4,
+    "skill": "dialogue",
+    "question": "Ask for a moment to think before answering.",
+    "draftModel": "May I have a moment to think?",
+    "kind": "sentence",
+    "target": "may i have a moment to think",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "may i have a moment to think"
+    ],
+    "candidates": [
+      "could i have a moment to think"
+    ],
+    "partials": [
+      "may i"
+    ],
+    "negativeProbe": "i refuse to answer anything",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l09-draft-s02",
+    "address": "g04-l09",
+    "title": "Speaking with Confidence",
+    "grade": 4,
+    "skill": "presentation",
+    "question": "Begin a short explanation with a clear topic about playground safety.",
+    "draftModel": "I want to explain playground safety.",
+    "kind": "sentence",
+    "target": "i want to explain playground safety",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i want to explain playground safety"
+    ],
+    "candidates": [
+      "my topic is playground safety"
+    ],
+    "partials": [
+      "i want"
+    ],
+    "negativeProbe": "my topic is cooking",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l10-draft-s01",
+    "address": "g04-l10",
+    "title": "End-of-Term Reflection",
+    "grade": 4,
+    "skill": "reflection",
+    "question": "A fictional learner improved at asking questions. Reflect on that skill.",
+    "draftModel": "I learned to ask better questions.",
+    "kind": "sentence",
+    "target": "i learned to ask better questions",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i learned to ask better questions"
+    ],
+    "candidates": [
+      "i improved at asking questions"
+    ],
+    "partials": [],
+    "negativeProbe": "i learned to avoid questions",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g04-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g04-l10-draft-s02",
+    "address": "g04-l10",
+    "title": "End-of-Term Reflection",
+    "grade": 4,
+    "skill": "reflection",
+    "question": "Set a pretend speaking goal: practise clear sentences tomorrow.",
+    "draftModel": "I will practise clear sentences tomorrow.",
+    "kind": "sentence",
+    "target": "i will practise clear sentences tomorrow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i will practise clear sentences tomorrow"
+    ],
+    "candidates": [
+      "tomorrow i will practise clear sentences"
+    ],
+    "partials": [],
+    "negativeProbe": "i will stop practising tomorrow",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l01-draft-s01",
+    "address": "g05-l01",
+    "title": "Daily Life and Routines",
+    "grade": 5,
+    "skill": "grammar",
+    "question": "Describe a fictional routine using usually: reading before bed.",
+    "draftModel": "I usually read before bed.",
+    "kind": "sentence",
+    "target": "i usually read before bed",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i usually read before bed"
+    ],
+    "candidates": [
+      "usually i read before bed"
+    ],
+    "partials": [
+      "i usually"
+    ],
+    "negativeProbe": "i never read before bed",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l01-draft-s02",
+    "address": "g05-l01",
+    "title": "Daily Life and Routines",
+    "grade": 5,
+    "skill": "sequence",
+    "question": "Link brushing teeth and breakfast in the right order.",
+    "draftModel": "First I brush my teeth then I eat breakfast.",
+    "kind": "sentence",
+    "target": "first i brush my teeth then i eat breakfast",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "first i brush my teeth then i eat breakfast"
+    ],
+    "candidates": [
+      "i brush my teeth before eating breakfast"
+    ],
+    "partials": [],
+    "negativeProbe": "first i eat breakfast then brush my teeth",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l02-draft-s01",
+    "address": "g05-l02",
+    "title": "Descriptive Vocabulary",
+    "grade": 5,
+    "skill": "description",
+    "question": "Describe a river as wide and calm in a complete sentence.",
+    "draftModel": "The river is wide and calm.",
+    "kind": "sentence",
+    "target": "the river is wide and calm",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the river is wide and calm"
+    ],
+    "candidates": [
+      "it is a wide calm river"
+    ],
+    "partials": [],
+    "negativeProbe": "the river is narrow and rough",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l02-draft-s02",
+    "address": "g05-l02",
+    "title": "Descriptive Vocabulary",
+    "grade": 5,
+    "skill": "grammar",
+    "question": "Replace very big with enormous to describe a tree.",
+    "draftModel": "The tree is enormous.",
+    "kind": "sentence",
+    "target": "the tree is enormous",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the tree is enormous"
+    ],
+    "candidates": [
+      "it is an enormous tree"
+    ],
+    "partials": [],
+    "negativeProbe": "the tree is tiny",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l03-draft-s01",
+    "address": "g05-l03",
+    "title": "Past Experiences",
+    "grade": 5,
+    "skill": "grammar",
+    "question": "Imagine a school event happened last week. Describe attending it.",
+    "draftModel": "I attended a school event last week.",
+    "kind": "sentence",
+    "target": "i attended a school event last week",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i attended a school event last week"
+    ],
+    "candidates": [
+      "last week i attended a school event"
+    ],
+    "partials": [
+      "i attended"
+    ],
+    "negativeProbe": "i will attend a school event next week",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l03-draft-s02",
+    "address": "g05-l03",
+    "title": "Past Experiences",
+    "grade": 5,
+    "skill": "reason",
+    "question": "Explain why the imaginary excursion was memorable: you learned about birds.",
+    "draftModel": "The excursion was memorable because I learned about birds.",
+    "kind": "sentence",
+    "target": "the excursion was memorable because i learned about birds",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the excursion was memorable because i learned about birds"
+    ],
+    "candidates": [
+      "learning about birds made the excursion memorable"
+    ],
+    "partials": [],
+    "negativeProbe": "the excursion was memorable because i learned about cars",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l04-draft-s01",
+    "address": "g05-l04",
+    "title": "Giving Directions",
+    "grade": 5,
+    "skill": "sequence",
+    "question": "Give a direction: walk straight then turn left at the library.",
+    "draftModel": "Walk straight then turn left at the library.",
+    "kind": "sentence",
+    "target": "walk straight then turn left at the library",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "walk straight then turn left at the library"
+    ],
+    "candidates": [
+      "go straight and turn left at the library"
+    ],
+    "partials": [
+      "walk straight"
+    ],
+    "negativeProbe": "turn right at the library",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l04-draft-s02",
+    "address": "g05-l04",
+    "title": "Giving Directions",
+    "grade": 5,
+    "skill": "context",
+    "question": "Tell a visitor the park is opposite the school.",
+    "draftModel": "The park is opposite the school.",
+    "kind": "sentence",
+    "target": "the park is opposite the school",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the park is opposite the school"
+    ],
+    "candidates": [
+      "the park is across from the school"
+    ],
+    "partials": [],
+    "negativeProbe": "the park is behind the school",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l05-draft-s01",
+    "address": "g05-l05",
+    "title": "Opinions and Reasons",
+    "grade": 5,
+    "skill": "reason",
+    "question": "Give a reason for choosing reusable bottles: less waste.",
+    "draftModel": "I prefer reusable bottles because they reduce waste.",
+    "kind": "sentence",
+    "target": "i prefer reusable bottles because they reduce waste",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i prefer reusable bottles because they reduce waste"
+    ],
+    "candidates": [
+      "reusable bottles reduce waste so i prefer them"
+    ],
+    "partials": [],
+    "negativeProbe": "i prefer reusable bottles because they increase waste",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l05-draft-s02",
+    "address": "g05-l05",
+    "title": "Opinions and Reasons",
+    "grade": 5,
+    "skill": "reason",
+    "question": "Explain why you support silent reading time: it helps focus.",
+    "draftModel": "Silent reading helps students focus.",
+    "kind": "sentence",
+    "target": "silent reading helps students focus",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "silent reading helps students focus"
+    ],
+    "candidates": [
+      "i support silent reading because it helps focus"
+    ],
+    "partials": [],
+    "negativeProbe": "silent reading prevents students from focusing",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l06-draft-s01",
+    "address": "g05-l06",
+    "title": "Asking Follow-up Questions",
+    "grade": 5,
+    "skill": "question",
+    "question": "Someone says they enjoyed a story. Ask about the best part.",
+    "draftModel": "Which part of the story did you enjoy most?",
+    "kind": "sentence",
+    "target": "which part of the story did you enjoy most",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "which part of the story did you enjoy most"
+    ],
+    "candidates": [
+      "what was your favourite part of the story"
+    ],
+    "partials": [
+      "which part"
+    ],
+    "negativeProbe": "the concert starts at noon",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l06-draft-s02",
+    "address": "g05-l06",
+    "title": "Asking Follow-up Questions",
+    "grade": 5,
+    "skill": "question",
+    "question": "A classmate mentions a project. Ask how it will be completed.",
+    "draftModel": "How will you finish the project?",
+    "kind": "sentence",
+    "target": "how will you finish the project",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "how will you finish the project"
+    ],
+    "candidates": [
+      "how do you plan to complete the project"
+    ],
+    "partials": [
+      "how will"
+    ],
+    "negativeProbe": "what colour is your shirt",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l07-draft-s01",
+    "address": "g05-l07",
+    "title": "Role-play",
+    "grade": 5,
+    "skill": "request",
+    "question": "Role-play ordering water at a cafe politely.",
+    "draftModel": "Could I have a glass of water please?",
+    "kind": "sentence",
+    "target": "could i have a glass of water please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could i have a glass of water please"
+    ],
+    "candidates": [
+      "may i have a glass of water please"
+    ],
+    "partials": [
+      "could i"
+    ],
+    "negativeProbe": "the concert starts at noon",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l07-draft-s02",
+    "address": "g05-l07",
+    "title": "Role-play",
+    "grade": 5,
+    "skill": "question",
+    "question": "At a library ask when a borrowed book is due.",
+    "draftModel": "When should I return the book?",
+    "kind": "sentence",
+    "target": "when should i return the book",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "when should i return the book"
+    ],
+    "candidates": [
+      "when is the book due"
+    ],
+    "partials": [
+      "when should"
+    ],
+    "negativeProbe": "where is the nearest cafe",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l08-draft-s01",
+    "address": "g05-l08",
+    "title": "Story Sequencing",
+    "grade": 5,
+    "skill": "sequence",
+    "question": "A girl planted a seed then watered it. Describe the sequence.",
+    "draftModel": "First she planted a seed then watered it.",
+    "kind": "sentence",
+    "target": "first she planted a seed then watered it",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "first she planted a seed then watered it"
+    ],
+    "candidates": [
+      "she planted the seed before watering it"
+    ],
+    "partials": [
+      "first she"
+    ],
+    "negativeProbe": "she watered the seed before planting it",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l08-draft-s02",
+    "address": "g05-l08",
+    "title": "Story Sequencing",
+    "grade": 5,
+    "skill": "reason",
+    "question": "The paper plane fell after its wing bent. Say the cause first.",
+    "draftModel": "The wing bent so the paper plane fell.",
+    "kind": "sentence",
+    "target": "the wing bent so the paper plane fell",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the wing bent so the paper plane fell"
+    ],
+    "candidates": [
+      "because its wing bent the paper plane fell"
+    ],
+    "partials": [],
+    "negativeProbe": "the wing bent after the plane fell",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l09-draft-s01",
+    "address": "g05-l09",
+    "title": "Listening for Meaning",
+    "grade": 5,
+    "skill": "listening",
+    "question": "Listen: Reena brought an umbrella because clouds were dark. Why?",
+    "draftModel": "She brought an umbrella because clouds were dark.",
+    "kind": "sentence",
+    "target": "she brought an umbrella because clouds were dark",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she brought an umbrella because clouds were dark"
+    ],
+    "candidates": [
+      "the dark clouds made her bring an umbrella"
+    ],
+    "partials": [],
+    "negativeProbe": "she brought an umbrella because the sky was clear",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l09-draft-s02",
+    "address": "g05-l09",
+    "title": "Listening for Meaning",
+    "grade": 5,
+    "skill": "listening",
+    "question": "Listen: The library closes early for cleaning. Explain the meaning.",
+    "draftModel": "The library closes early so it can be cleaned.",
+    "kind": "sentence",
+    "target": "the library closes early so it can be cleaned",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the library closes early so it can be cleaned"
+    ],
+    "candidates": [
+      "it closes early for cleaning"
+    ],
+    "partials": [],
+    "negativeProbe": "the library opens early for a party",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l10-draft-s01",
+    "address": "g05-l10",
+    "title": "Personal Presentation",
+    "grade": 5,
+    "skill": "presentation",
+    "question": "Introduce a presentation about a fictional recycling project.",
+    "draftModel": "Today I will explain our recycling project.",
+    "kind": "sentence",
+    "target": "today i will explain our recycling project",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "today i will explain our recycling project"
+    ],
+    "candidates": [
+      "my presentation is about our recycling project"
+    ],
+    "partials": [],
+    "negativeProbe": "today i will explain a football match",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g05-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g05-l10-draft-s02",
+    "address": "g05-l10",
+    "title": "Personal Presentation",
+    "grade": 5,
+    "skill": "presentation",
+    "question": "Conclude with the project's key benefit: reducing waste.",
+    "draftModel": "In conclusion recycling helps reduce waste.",
+    "kind": "sentence",
+    "target": "in conclusion recycling helps reduce waste",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "in conclusion recycling helps reduce waste"
+    ],
+    "candidates": [
+      "to conclude recycling reduces waste"
+    ],
+    "partials": [],
+    "negativeProbe": "in conclusion recycling increases waste",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l01-draft-s01",
+    "address": "g06-l01",
+    "title": "Express Opinions",
+    "grade": 6,
+    "skill": "reason",
+    "question": "State an opinion supporting more trees because they provide shade.",
+    "draftModel": "I think more trees are useful because they provide shade.",
+    "kind": "sentence",
+    "target": "i think more trees are useful because they provide shade",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i think more trees are useful because they provide shade"
+    ],
+    "candidates": [
+      "i support planting trees because they provide shade"
+    ],
+    "partials": [],
+    "negativeProbe": "i think trees are useless because they provide shade",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l01-draft-s02",
+    "address": "g06-l01",
+    "title": "Express Opinions",
+    "grade": 6,
+    "skill": "dialogue",
+    "question": "Disagree politely with a proposal to remove the library.",
+    "draftModel": "I disagree because students need the library.",
+    "kind": "sentence",
+    "target": "i disagree because students need the library",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i disagree because students need the library"
+    ],
+    "candidates": [
+      "i respectfully disagree because students need books"
+    ],
+    "partials": [
+      "i disagree"
+    ],
+    "negativeProbe": "i agree we should remove all books",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l02-draft-s01",
+    "address": "g06-l02",
+    "title": "Explain a Process",
+    "grade": 6,
+    "skill": "sequence",
+    "question": "Explain the first step of planting a seed: put soil in a pot.",
+    "draftModel": "First fill a pot with soil.",
+    "kind": "sentence",
+    "target": "first fill a pot with soil",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "first fill a pot with soil"
+    ],
+    "candidates": [
+      "begin by putting soil in a pot"
+    ],
+    "partials": [
+      "first fill"
+    ],
+    "negativeProbe": "first put the pot in water",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l02-draft-s02",
+    "address": "g06-l02",
+    "title": "Explain a Process",
+    "grade": 6,
+    "skill": "sequence",
+    "question": "Explain the next step: add water gently after planting.",
+    "draftModel": "After planting gently water the soil.",
+    "kind": "sentence",
+    "target": "after planting gently water the soil",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "after planting gently water the soil"
+    ],
+    "candidates": [
+      "water the soil gently after planting"
+    ],
+    "partials": [
+      "after planting"
+    ],
+    "negativeProbe": "water the soil before adding the pot",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l03-draft-s01",
+    "address": "g06-l03",
+    "title": "Listening Comprehension",
+    "grade": 6,
+    "skill": "listening",
+    "question": "Listen: A team postponed a match because of rain. Why was it postponed?",
+    "draftModel": "The match was postponed because of rain.",
+    "kind": "sentence",
+    "target": "the match was postponed because of rain",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the match was postponed because of rain"
+    ],
+    "candidates": [
+      "rain caused the match to be postponed"
+    ],
+    "partials": [],
+    "negativeProbe": "the match was postponed because of sunshine",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l03-draft-s02",
+    "address": "g06-l03",
+    "title": "Listening Comprehension",
+    "grade": 6,
+    "skill": "listening",
+    "question": "Listen: The museum allows visits on Saturday but not Sunday. Which day works?",
+    "draftModel": "Saturday is the available day.",
+    "kind": "sentence",
+    "target": "saturday is the available day",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "saturday is the available day"
+    ],
+    "candidates": [
+      "visitors can go on saturday"
+    ],
+    "partials": [
+      "saturday is"
+    ],
+    "negativeProbe": "visitors can go on sunday",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l04-draft-s01",
+    "address": "g06-l04",
+    "title": "Descriptive Speech",
+    "grade": 6,
+    "skill": "description",
+    "question": "Describe the fictional garden using peaceful and fragrant.",
+    "draftModel": "The garden is peaceful and fragrant.",
+    "kind": "sentence",
+    "target": "the garden is peaceful and fragrant",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the garden is peaceful and fragrant"
+    ],
+    "candidates": [
+      "it is a fragrant peaceful garden"
+    ],
+    "partials": [],
+    "negativeProbe": "the garden is noisy and unpleasant",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l04-draft-s02",
+    "address": "g06-l04",
+    "title": "Descriptive Speech",
+    "grade": 6,
+    "skill": "comparison",
+    "question": "Describe a crowded station in contrast with an empty platform.",
+    "draftModel": "The station is crowded but the platform is empty.",
+    "kind": "sentence",
+    "target": "the station is crowded but the platform is empty",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the station is crowded but the platform is empty"
+    ],
+    "candidates": [
+      "the platform is empty although the station is crowded"
+    ],
+    "partials": [],
+    "negativeProbe": "the station and platform are both empty",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l05-draft-s01",
+    "address": "g06-l05",
+    "title": "Grammar in Conversation",
+    "grade": 6,
+    "skill": "grammar",
+    "question": "Use the future tense to say the team plans to practise tomorrow.",
+    "draftModel": "The team will practise tomorrow.",
+    "kind": "sentence",
+    "target": "the team will practise tomorrow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the team will practise tomorrow"
+    ],
+    "candidates": [
+      "tomorrow the team will practise"
+    ],
+    "partials": [],
+    "negativeProbe": "the team practised yesterday",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l05-draft-s02",
+    "address": "g06-l05",
+    "title": "Grammar in Conversation",
+    "grade": 6,
+    "skill": "grammar",
+    "question": "Use because to combine: the road is wet; it rained.",
+    "draftModel": "The road is wet because it rained.",
+    "kind": "sentence",
+    "target": "the road is wet because it rained",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the road is wet because it rained"
+    ],
+    "candidates": [
+      "because it rained the road is wet"
+    ],
+    "partials": [],
+    "negativeProbe": "the road is dry because it rained",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l06-draft-s01",
+    "address": "g06-l06",
+    "title": "Storytelling",
+    "grade": 6,
+    "skill": "sequence",
+    "question": "A fictional explorer heard a noise and opened a door. Retell in order.",
+    "draftModel": "The explorer heard a noise then opened a door.",
+    "kind": "sentence",
+    "target": "the explorer heard a noise then opened a door",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the explorer heard a noise then opened a door"
+    ],
+    "candidates": [
+      "after hearing a noise the explorer opened a door"
+    ],
+    "partials": [],
+    "negativeProbe": "the explorer opened the door before hearing anything",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l06-draft-s02",
+    "address": "g06-l06",
+    "title": "Storytelling",
+    "grade": 6,
+    "skill": "summary",
+    "question": "A lost dog returned thanks to a neighbour. State the resolution.",
+    "draftModel": "The neighbour helped the lost dog return home.",
+    "kind": "sentence",
+    "target": "the neighbour helped the lost dog return home",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the neighbour helped the lost dog return home"
+    ],
+    "candidates": [
+      "the dog returned home with help from a neighbour"
+    ],
+    "partials": [],
+    "negativeProbe": "the neighbour sent the dog away",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l07-draft-s01",
+    "address": "g06-l07",
+    "title": "Making Requests",
+    "grade": 6,
+    "skill": "request",
+    "question": "Ask a classmate to lower their voice politely.",
+    "draftModel": "Could you speak more quietly please?",
+    "kind": "sentence",
+    "target": "could you speak more quietly please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you speak more quietly please"
+    ],
+    "candidates": [
+      "would you mind speaking more quietly"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "stop talking forever",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l07-draft-s02",
+    "address": "g06-l07",
+    "title": "Making Requests",
+    "grade": 6,
+    "skill": "request",
+    "question": "Ask the teacher for clarification of an instruction politely.",
+    "draftModel": "Could you explain the instruction again please?",
+    "kind": "sentence",
+    "target": "could you explain the instruction again please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you explain the instruction again please"
+    ],
+    "candidates": [
+      "may i ask you to explain the instruction again"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "i do not want any explanation",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l08-draft-s01",
+    "address": "g06-l08",
+    "title": "Comparing Choices",
+    "grade": 6,
+    "skill": "comparison",
+    "question": "Compare a bicycle and a bus for a short journey: bicycle needs no fuel.",
+    "draftModel": "A bicycle uses no fuel unlike a bus.",
+    "kind": "sentence",
+    "target": "a bicycle uses no fuel unlike a bus",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a bicycle uses no fuel unlike a bus"
+    ],
+    "candidates": [
+      "unlike a bus a bicycle needs no fuel"
+    ],
+    "partials": [],
+    "negativeProbe": "a bicycle uses more fuel than a bus",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l08-draft-s02",
+    "address": "g06-l08",
+    "title": "Comparing Choices",
+    "grade": 6,
+    "skill": "comparison",
+    "question": "Compare two books: one is shorter but the other has more detail.",
+    "draftModel": "The shorter book is quick but the other offers detail.",
+    "kind": "sentence",
+    "target": "the shorter book is quick but the other offers detail",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the shorter book is quick but the other offers detail"
+    ],
+    "candidates": [
+      "one book is shorter while the other is more detailed"
+    ],
+    "partials": [
+      "the shorter"
+    ],
+    "negativeProbe": "both books have exactly the same length and detail",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l09-draft-s01",
+    "address": "g06-l09",
+    "title": "Short Debates",
+    "grade": 6,
+    "skill": "reason",
+    "question": "Present a reason for school gardens: they teach students about plants.",
+    "draftModel": "School gardens help students learn about plants.",
+    "kind": "sentence",
+    "target": "school gardens help students learn about plants",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "school gardens help students learn about plants"
+    ],
+    "candidates": [
+      "i support school gardens because students learn about plants"
+    ],
+    "partials": [],
+    "negativeProbe": "school gardens prevent learning about plants",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l09-draft-s02",
+    "address": "g06-l09",
+    "title": "Short Debates",
+    "grade": 6,
+    "skill": "dialogue",
+    "question": "Acknowledge a concern about maintenance and suggest teamwork.",
+    "draftModel": "Maintenance is a concern but students can share the work.",
+    "kind": "sentence",
+    "target": "maintenance is a concern but students can share the work",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "maintenance is a concern but students can share the work"
+    ],
+    "candidates": [
+      "students can work together to address maintenance"
+    ],
+    "partials": [],
+    "negativeProbe": "maintenance is impossible so nobody should help",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l10-draft-s01",
+    "address": "g06-l10",
+    "title": "Confident Presentation",
+    "grade": 6,
+    "skill": "presentation",
+    "question": "Open a presentation about water conservation with its purpose.",
+    "draftModel": "Today I will explain ways to conserve water.",
+    "kind": "sentence",
+    "target": "today i will explain ways to conserve water",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "today i will explain ways to conserve water"
+    ],
+    "candidates": [
+      "my presentation explains how to save water"
+    ],
+    "partials": [],
+    "negativeProbe": "today i will explain how to waste water",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g06-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g06-l10-draft-s02",
+    "address": "g06-l10",
+    "title": "Confident Presentation",
+    "grade": 6,
+    "skill": "presentation",
+    "question": "Signal your final point clearly: everyone can save water.",
+    "draftModel": "My final point is that everyone can save water.",
+    "kind": "sentence",
+    "target": "my final point is that everyone can save water",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "my final point is that everyone can save water"
+    ],
+    "candidates": [
+      "finally everyone can help conserve water"
+    ],
+    "partials": [],
+    "negativeProbe": "my final point is that nobody can save water",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l01-draft-s01",
+    "address": "g07-l01",
+    "title": "Narrative Storytelling",
+    "grade": 7,
+    "skill": "narrative",
+    "question": "Introduce a fictional story: a student discovers a map in a library.",
+    "draftModel": "A student discovered a map in the library.",
+    "kind": "sentence",
+    "target": "a student discovered a map in the library",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a student discovered a map in the library"
+    ],
+    "candidates": [
+      "the story begins with a student finding a library map"
+    ],
+    "partials": [],
+    "negativeProbe": "a student discovered a boat in the ocean",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l01-draft-s02",
+    "address": "g07-l01",
+    "title": "Narrative Storytelling",
+    "grade": 7,
+    "skill": "narrative",
+    "question": "Explain the turning point: the map led to a hidden reading room.",
+    "draftModel": "The map led to a hidden reading room.",
+    "kind": "sentence",
+    "target": "the map led to a hidden reading room",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the map led to a hidden reading room"
+    ],
+    "candidates": [
+      "following the map revealed a hidden reading room"
+    ],
+    "partials": [],
+    "negativeProbe": "the map led to an empty playground",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l02-draft-s01",
+    "address": "g07-l02",
+    "title": "Sequence and Time",
+    "grade": 7,
+    "skill": "sequence",
+    "question": "Describe the sequence: finish homework before going to the park.",
+    "draftModel": "After finishing homework the pupil went to the park.",
+    "kind": "sentence",
+    "target": "after finishing homework the pupil went to the park",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "after finishing homework the pupil went to the park"
+    ],
+    "candidates": [
+      "the pupil finished homework before going to the park"
+    ],
+    "partials": [
+      "after finishing"
+    ],
+    "negativeProbe": "the pupil went to the park before finishing homework",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l02-draft-s02",
+    "address": "g07-l02",
+    "title": "Sequence and Time",
+    "grade": 7,
+    "skill": "grammar",
+    "question": "Describe simultaneous actions using while: reading and waiting.",
+    "draftModel": "She read while waiting for the bus.",
+    "kind": "sentence",
+    "target": "she read while waiting for the bus",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she read while waiting for the bus"
+    ],
+    "candidates": [
+      "while waiting for the bus she read"
+    ],
+    "partials": [],
+    "negativeProbe": "she read after the bus arrived",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l03-draft-s01",
+    "address": "g07-l03",
+    "title": "Giving Clear Instructions",
+    "grade": 7,
+    "skill": "sequence",
+    "question": "Give clear instructions to start a poster: choose a title before drawing.",
+    "draftModel": "Choose a title before drawing the poster.",
+    "kind": "sentence",
+    "target": "choose a title before drawing the poster",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "choose a title before drawing the poster"
+    ],
+    "candidates": [
+      "first choose a title then draw the poster"
+    ],
+    "partials": [
+      "choose a"
+    ],
+    "negativeProbe": "draw the poster before choosing a title",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l03-draft-s02",
+    "address": "g07-l03",
+    "title": "Giving Clear Instructions",
+    "grade": 7,
+    "skill": "sequence",
+    "question": "Explain the final instruction: check spelling before sharing.",
+    "draftModel": "Check the spelling before sharing the poster.",
+    "kind": "sentence",
+    "target": "check the spelling before sharing the poster",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "check the spelling before sharing the poster"
+    ],
+    "candidates": [
+      "before sharing check the spelling"
+    ],
+    "partials": [
+      "check the"
+    ],
+    "negativeProbe": "share first and check spelling later",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l04-draft-s01",
+    "address": "g07-l04",
+    "title": "Summarising Text",
+    "grade": 7,
+    "skill": "summary",
+    "question": "A paragraph says plants need light and water to grow. Summarise it.",
+    "draftModel": "Plants need light and water to grow.",
+    "kind": "sentence",
+    "target": "plants need light and water to grow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "plants need light and water to grow"
+    ],
+    "candidates": [
+      "light and water help plants grow"
+    ],
+    "partials": [],
+    "negativeProbe": "plants need music and paper to grow",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l04-draft-s02",
+    "address": "g07-l04",
+    "title": "Summarising Text",
+    "grade": 7,
+    "skill": "summary",
+    "question": "A short passage says cycling reduces traffic and pollution. Summarise the main idea.",
+    "draftModel": "Cycling reduces traffic and pollution.",
+    "kind": "sentence",
+    "target": "cycling reduces traffic and pollution",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "cycling reduces traffic and pollution"
+    ],
+    "candidates": [
+      "cycling can reduce congestion and pollution"
+    ],
+    "partials": [
+      "cycling reduces"
+    ],
+    "negativeProbe": "cycling increases traffic and pollution",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l05-draft-s01",
+    "address": "g07-l05",
+    "title": "People and Culture",
+    "grade": 7,
+    "skill": "reason",
+    "question": "Explain why people learn about different festivals: to understand cultures.",
+    "draftModel": "Learning about festivals helps us understand different cultures.",
+    "kind": "sentence",
+    "target": "learning about festivals helps us understand different cultures",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "learning about festivals helps us understand different cultures"
+    ],
+    "candidates": [
+      "festivals can help us understand other cultures"
+    ],
+    "partials": [],
+    "negativeProbe": "learning about festivals prevents cultural understanding",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l05-draft-s02",
+    "address": "g07-l05",
+    "title": "People and Culture",
+    "grade": 7,
+    "skill": "dialogue",
+    "question": "Give a respectful response to a different custom.",
+    "draftModel": "I respect customs that are different from mine.",
+    "kind": "sentence",
+    "target": "i respect customs that are different from mine",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i respect customs that are different from mine"
+    ],
+    "candidates": [
+      "different customs deserve respect"
+    ],
+    "partials": [
+      "i respect"
+    ],
+    "negativeProbe": "all different customs should be mocked",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l06-draft-s01",
+    "address": "g07-l06",
+    "title": "Role-play Dialogues",
+    "grade": 7,
+    "skill": "request",
+    "question": "Role-play asking a librarian for a science book.",
+    "draftModel": "Could you recommend a science book please?",
+    "kind": "sentence",
+    "target": "could you recommend a science book please",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you recommend a science book please"
+    ],
+    "candidates": [
+      "may i ask for a science book recommendation"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "give me every book",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l06-draft-s02",
+    "address": "g07-l06",
+    "title": "Role-play Dialogues",
+    "grade": 7,
+    "skill": "dialogue",
+    "question": "Role-play replying that a book is unavailable and offering another.",
+    "draftModel": "That book is unavailable but I can suggest another.",
+    "kind": "sentence",
+    "target": "that book is unavailable but i can suggest another",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "that book is unavailable but i can suggest another"
+    ],
+    "candidates": [
+      "i can recommend another book since that one is unavailable"
+    ],
+    "partials": [
+      "that book"
+    ],
+    "negativeProbe": "the book is available so no alternative is needed",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l07-draft-s01",
+    "address": "g07-l07",
+    "title": "Persuasive Reasons",
+    "grade": 7,
+    "skill": "reason",
+    "question": "Persuade a school to reduce paper waste with one benefit.",
+    "draftModel": "Reducing paper waste saves trees.",
+    "kind": "sentence",
+    "target": "reducing paper waste saves trees",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "reducing paper waste saves trees"
+    ],
+    "candidates": [
+      "we should reduce paper waste to save trees"
+    ],
+    "partials": [
+      "reducing paper"
+    ],
+    "negativeProbe": "we should waste paper to save trees",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l07-draft-s02",
+    "address": "g07-l07",
+    "title": "Persuasive Reasons",
+    "grade": 7,
+    "skill": "reason",
+    "question": "Support a book exchange using the reason that books can be reused.",
+    "draftModel": "A book exchange lets students reuse books.",
+    "kind": "sentence",
+    "target": "a book exchange lets students reuse books",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a book exchange lets students reuse books"
+    ],
+    "candidates": [
+      "students can reuse books through a book exchange"
+    ],
+    "partials": [],
+    "negativeProbe": "a book exchange means every book is discarded",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l08-draft-s01",
+    "address": "g07-l08",
+    "title": "Question Handling",
+    "grade": 7,
+    "skill": "question",
+    "question": "Ask for clarification when a question is unclear.",
+    "draftModel": "Could you clarify what you mean by that question?",
+    "kind": "sentence",
+    "target": "could you clarify what you mean by that question",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you clarify what you mean by that question"
+    ],
+    "candidates": [
+      "could you explain the question more clearly"
+    ],
+    "partials": [],
+    "negativeProbe": "i will ignore the question",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l08-draft-s02",
+    "address": "g07-l08",
+    "title": "Question Handling",
+    "grade": 7,
+    "skill": "reason",
+    "question": "Answer a question with evidence: the plant grew after regular watering.",
+    "draftModel": "Regular watering helped the plant grow.",
+    "kind": "sentence",
+    "target": "regular watering helped the plant grow",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "regular watering helped the plant grow"
+    ],
+    "candidates": [
+      "the plant grew because it was watered regularly"
+    ],
+    "partials": [
+      "regular watering"
+    ],
+    "negativeProbe": "the plant grew because it was never watered",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l09-draft-s01",
+    "address": "g07-l09",
+    "title": "Collaborative Discussion",
+    "grade": 7,
+    "skill": "dialogue",
+    "question": "Invite a quiet group member to contribute respectfully.",
+    "draftModel": "Would you like to share your idea?",
+    "kind": "sentence",
+    "target": "would you like to share your idea",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "would you like to share your idea"
+    ],
+    "candidates": [
+      "we would like to hear your idea"
+    ],
+    "partials": [
+      "would you"
+    ],
+    "negativeProbe": "you should not share your idea",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l09-draft-s02",
+    "address": "g07-l09",
+    "title": "Collaborative Discussion",
+    "grade": 7,
+    "skill": "reason",
+    "question": "Build on an idea about saving paper by suggesting double-sided printing.",
+    "draftModel": "We could also print on both sides of the paper.",
+    "kind": "sentence",
+    "target": "we could also print on both sides of the paper",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "we could also print on both sides of the paper"
+    ],
+    "candidates": [
+      "printing on both sides could save more paper"
+    ],
+    "partials": [
+      "we could"
+    ],
+    "negativeProbe": "we should print only on one side to save paper",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l10-draft-s01",
+    "address": "g07-l10",
+    "title": "Story Reflection",
+    "grade": 7,
+    "skill": "reflection",
+    "question": "Reflect on a character who admitted a mistake: honesty matters.",
+    "draftModel": "The character showed that honesty matters.",
+    "kind": "sentence",
+    "target": "the character showed that honesty matters",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the character showed that honesty matters"
+    ],
+    "candidates": [
+      "the story teaches the importance of honesty"
+    ],
+    "partials": [
+      "the character"
+    ],
+    "negativeProbe": "the story teaches that honesty is useless",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g07-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g07-l10-draft-s02",
+    "address": "g07-l10",
+    "title": "Story Reflection",
+    "grade": 7,
+    "skill": "reflection",
+    "question": "Suggest how a character could improve by asking for help sooner.",
+    "draftModel": "The character could ask for help sooner.",
+    "kind": "sentence",
+    "target": "the character could ask for help sooner",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the character could ask for help sooner"
+    ],
+    "candidates": [
+      "asking for help earlier could improve the situation"
+    ],
+    "partials": [],
+    "negativeProbe": "the character should never ask for help",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l01-draft-s01",
+    "address": "g08-l01",
+    "title": "Polite Real-Life Conversations",
+    "grade": 8,
+    "skill": "request",
+    "question": "Politely ask a shop assistant whether an item is available.",
+    "draftModel": "Could you tell me if this item is available?",
+    "kind": "sentence",
+    "target": "could you tell me if this item is available",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you tell me if this item is available"
+    ],
+    "candidates": [
+      "is this item available please"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "give me that item now",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l01-draft-s02",
+    "address": "g08-l01",
+    "title": "Polite Real-Life Conversations",
+    "grade": 8,
+    "skill": "dialogue",
+    "question": "Decline an invitation kindly because you have another commitment.",
+    "draftModel": "Thank you but I have another commitment.",
+    "kind": "sentence",
+    "target": "thank you but i have another commitment",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "thank you but i have another commitment"
+    ],
+    "candidates": [
+      "thanks for inviting me but i have another commitment"
+    ],
+    "partials": [
+      "thank you"
+    ],
+    "negativeProbe": "i will come because i have no commitment",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l02-draft-s01",
+    "address": "g08-l02",
+    "title": "Travel and Directions",
+    "grade": 8,
+    "skill": "question",
+    "question": "Ask how to reach the fictional museum from the station.",
+    "draftModel": "How can I get to the museum from the station?",
+    "kind": "sentence",
+    "target": "how can i get to the museum from the station",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "how can i get to the museum from the station"
+    ],
+    "candidates": [
+      "what is the way to the museum from the station"
+    ],
+    "partials": [
+      "how can"
+    ],
+    "negativeProbe": "where can i buy a ticket to the park",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l02-draft-s02",
+    "address": "g08-l02",
+    "title": "Travel and Directions",
+    "grade": 8,
+    "skill": "sequence",
+    "question": "Explain the route: cross the bridge then turn right.",
+    "draftModel": "Cross the bridge and then turn right.",
+    "kind": "sentence",
+    "target": "cross the bridge and then turn right",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "cross the bridge and then turn right"
+    ],
+    "candidates": [
+      "after crossing the bridge turn right"
+    ],
+    "partials": [],
+    "negativeProbe": "cross the bridge and turn left",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l03-draft-s01",
+    "address": "g08-l03",
+    "title": "Explaining Ideas",
+    "grade": 8,
+    "skill": "reason",
+    "question": "Explain the idea of a timetable helping organize tasks.",
+    "draftModel": "A timetable helps organize tasks and time.",
+    "kind": "sentence",
+    "target": "a timetable helps organize tasks and time",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a timetable helps organize tasks and time"
+    ],
+    "candidates": [
+      "a timetable helps us manage our time and tasks"
+    ],
+    "partials": [],
+    "negativeProbe": "a timetable makes planning impossible",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l03-draft-s02",
+    "address": "g08-l03",
+    "title": "Explaining Ideas",
+    "grade": 8,
+    "skill": "reason",
+    "question": "Explain why a model bridge needs strong supports.",
+    "draftModel": "Strong supports help the model bridge stay stable.",
+    "kind": "sentence",
+    "target": "strong supports help the model bridge stay stable",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "strong supports help the model bridge stay stable"
+    ],
+    "candidates": [
+      "the bridge needs strong supports for stability"
+    ],
+    "partials": [
+      "strong supports"
+    ],
+    "negativeProbe": "weak supports make the bridge more stable",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l04-draft-s01",
+    "address": "g08-l04",
+    "title": "Reading Comprehension",
+    "grade": 8,
+    "skill": "summary",
+    "question": "A passage says a library extended hours for exams. Identify the main purpose.",
+    "draftModel": "The library extended hours to support exam preparation.",
+    "kind": "sentence",
+    "target": "the library extended hours to support exam preparation",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the library extended hours to support exam preparation"
+    ],
+    "candidates": [
+      "longer library hours help students prepare for exams"
+    ],
+    "partials": [],
+    "negativeProbe": "the library shortened hours to stop exam preparation",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l04-draft-s02",
+    "address": "g08-l04",
+    "title": "Reading Comprehension",
+    "grade": 8,
+    "skill": "listening",
+    "question": "A notice says the club meets after lunch on Tuesday. Extract the detail.",
+    "draftModel": "The club meets after lunch on Tuesday.",
+    "kind": "sentence",
+    "target": "the club meets after lunch on tuesday",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the club meets after lunch on tuesday"
+    ],
+    "candidates": [
+      "it meets on tuesday after lunch"
+    ],
+    "partials": [
+      "the club"
+    ],
+    "negativeProbe": "it meets before lunch on monday",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l05-draft-s01",
+    "address": "g08-l05",
+    "title": "Listening and Inference",
+    "grade": 8,
+    "skill": "inference",
+    "question": "Listen: A student carries an umbrella and the sky is grey. Infer the reason.",
+    "draftModel": "She probably expects rain.",
+    "kind": "sentence",
+    "target": "she probably expects rain",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "she probably expects rain"
+    ],
+    "candidates": [
+      "the grey sky suggests she expects rain"
+    ],
+    "partials": [],
+    "negativeProbe": "she probably expects bright sunshine",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l05-draft-s02",
+    "address": "g08-l05",
+    "title": "Listening and Inference",
+    "grade": 8,
+    "skill": "inference",
+    "question": "Listen: The hall is quiet and everyone is reading. Infer the activity.",
+    "draftModel": "They are probably having a reading session.",
+    "kind": "sentence",
+    "target": "they are probably having a reading session",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "they are probably having a reading session"
+    ],
+    "candidates": [
+      "it seems to be a quiet reading session"
+    ],
+    "partials": [],
+    "negativeProbe": "they are probably playing loud music",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l06-draft-s01",
+    "address": "g08-l06",
+    "title": "Everyday Problem Solving",
+    "grade": 8,
+    "skill": "reason",
+    "question": "A team has only one set of materials. Suggest taking turns.",
+    "draftModel": "The team can take turns using the materials.",
+    "kind": "sentence",
+    "target": "the team can take turns using the materials",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the team can take turns using the materials"
+    ],
+    "candidates": [
+      "they could share the materials by taking turns"
+    ],
+    "partials": [
+      "the team"
+    ],
+    "negativeProbe": "only one person should use the materials forever",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l06-draft-s02",
+    "address": "g08-l06",
+    "title": "Everyday Problem Solving",
+    "grade": 8,
+    "skill": "reason",
+    "question": "A clock is missing in a classroom. Suggest a simple shared solution.",
+    "draftModel": "The class could use a shared timer.",
+    "kind": "sentence",
+    "target": "the class could use a shared timer",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the class could use a shared timer"
+    ],
+    "candidates": [
+      "a shared timer could solve the problem"
+    ],
+    "partials": [],
+    "negativeProbe": "the class should stop tracking time",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l07-draft-s01",
+    "address": "g08-l07",
+    "title": "Group Discussion",
+    "grade": 8,
+    "skill": "dialogue",
+    "question": "Invite different views before a group decision.",
+    "draftModel": "Let us hear everyone before deciding.",
+    "kind": "sentence",
+    "target": "let us hear everyone before deciding",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "let us hear everyone before deciding"
+    ],
+    "candidates": [
+      "we should hear all opinions before making a decision"
+    ],
+    "partials": [
+      "let us"
+    ],
+    "negativeProbe": "we should decide without hearing anyone",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l07-draft-s02",
+    "address": "g08-l07",
+    "title": "Group Discussion",
+    "grade": 8,
+    "skill": "summary",
+    "question": "Summarise the group agreement: choose a library project.",
+    "draftModel": "We agreed to choose the library project.",
+    "kind": "sentence",
+    "target": "we agreed to choose the library project",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "we agreed to choose the library project"
+    ],
+    "candidates": [
+      "the group decided on the library project"
+    ],
+    "partials": [],
+    "negativeProbe": "we agreed to cancel all projects",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l08-draft-s01",
+    "address": "g08-l08",
+    "title": "Argument with Reasons",
+    "grade": 8,
+    "skill": "reason",
+    "question": "Argue for a school reading club: it encourages daily reading.",
+    "draftModel": "A reading club encourages students to read regularly.",
+    "kind": "sentence",
+    "target": "a reading club encourages students to read regularly",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a reading club encourages students to read regularly"
+    ],
+    "candidates": [
+      "i support a reading club because it encourages regular reading"
+    ],
+    "partials": [],
+    "negativeProbe": "a reading club stops students from reading regularly",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l08-draft-s02",
+    "address": "g08-l08",
+    "title": "Argument with Reasons",
+    "grade": 8,
+    "skill": "dialogue",
+    "question": "Respond to a counterargument about time by suggesting short sessions.",
+    "draftModel": "Short sessions could address the concern about time.",
+    "kind": "sentence",
+    "target": "short sessions could address the concern about time",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "short sessions could address the concern about time"
+    ],
+    "candidates": [
+      "we could keep sessions short to manage time"
+    ],
+    "partials": [
+      "short sessions"
+    ],
+    "negativeProbe": "we should make sessions longer to save time",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l09-draft-s01",
+    "address": "g08-l09",
+    "title": "Informal Presentation",
+    "grade": 8,
+    "skill": "presentation",
+    "question": "Introduce an informal presentation about a favourite fictional invention.",
+    "draftModel": "Today I want to share an interesting invention.",
+    "kind": "sentence",
+    "target": "today i want to share an interesting invention",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "today i want to share an interesting invention"
+    ],
+    "candidates": [
+      "i would like to talk about an interesting invention today"
+    ],
+    "partials": [],
+    "negativeProbe": "today i want to discuss exam dates",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l09-draft-s02",
+    "address": "g08-l09",
+    "title": "Informal Presentation",
+    "grade": 8,
+    "skill": "presentation",
+    "question": "Transition from explaining the invention to its benefits.",
+    "draftModel": "Now let us look at its benefits.",
+    "kind": "sentence",
+    "target": "now let us look at its benefits",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "now let us look at its benefits"
+    ],
+    "candidates": [
+      "next i will explain its advantages"
+    ],
+    "partials": [
+      "now let"
+    ],
+    "negativeProbe": "now i will ignore its benefits",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l10-draft-s01",
+    "address": "g08-l10",
+    "title": "Communication Review",
+    "grade": 8,
+    "skill": "reflection",
+    "question": "Reflect on why asking clarifying questions helps communication.",
+    "draftModel": "Clarifying questions reduce misunderstandings.",
+    "kind": "sentence",
+    "target": "clarifying questions reduce misunderstandings",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "clarifying questions reduce misunderstandings"
+    ],
+    "candidates": [
+      "asking for clarification helps prevent misunderstandings"
+    ],
+    "partials": [],
+    "negativeProbe": "clarifying questions create more confusion every time",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g08-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g08-l10-draft-s02",
+    "address": "g08-l10",
+    "title": "Communication Review",
+    "grade": 8,
+    "skill": "reflection",
+    "question": "Set a communication goal to give reasons clearly.",
+    "draftModel": "My goal is to explain my reasons clearly.",
+    "kind": "sentence",
+    "target": "my goal is to explain my reasons clearly",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "my goal is to explain my reasons clearly"
+    ],
+    "candidates": [
+      "i want to give clear reasons when speaking"
+    ],
+    "partials": [],
+    "negativeProbe": "my goal is to avoid explaining reasons",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l01-draft-s01",
+    "address": "g09-l01",
+    "title": "Discussion and Evidence",
+    "grade": 9,
+    "skill": "evidence",
+    "question": "Use evidence from a survey where most pupils preferred reading breaks.",
+    "draftModel": "The survey shows most pupils preferred reading breaks.",
+    "kind": "sentence",
+    "target": "the survey shows most pupils preferred reading breaks",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the survey shows most pupils preferred reading breaks"
+    ],
+    "candidates": [
+      "most pupils preferred reading breaks according to the survey"
+    ],
+    "partials": [],
+    "negativeProbe": "the survey shows most pupils disliked reading breaks",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l01-draft-s02",
+    "address": "g09-l01",
+    "title": "Discussion and Evidence",
+    "grade": 9,
+    "skill": "evidence",
+    "question": "Explain why one observation alone cannot establish a general conclusion.",
+    "draftModel": "One observation is not enough for a general conclusion.",
+    "kind": "sentence",
+    "target": "one observation is not enough for a general conclusion",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "one observation is not enough for a general conclusion"
+    ],
+    "candidates": [
+      "a general conclusion needs more than one observation"
+    ],
+    "partials": [],
+    "negativeProbe": "one observation always proves every conclusion",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l02-draft-s01",
+    "address": "g09-l02",
+    "title": "Narrative Development",
+    "grade": 9,
+    "skill": "narrative",
+    "question": "Introduce the conflict in a story where a team's model breaks.",
+    "draftModel": "The main conflict begins when the team's model breaks.",
+    "kind": "sentence",
+    "target": "the main conflict begins when the team s model breaks",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the main conflict begins when the team s model breaks"
+    ],
+    "candidates": [
+      "the team s broken model creates the main conflict"
+    ],
+    "partials": [
+      "the main"
+    ],
+    "negativeProbe": "the story begins with the finished model winning",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l02-draft-s02",
+    "address": "g09-l02",
+    "title": "Narrative Development",
+    "grade": 9,
+    "skill": "narrative",
+    "question": "Describe how the team resolves the conflict by rebuilding together.",
+    "draftModel": "The team resolves the problem by rebuilding together.",
+    "kind": "sentence",
+    "target": "the team resolves the problem by rebuilding together",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the team resolves the problem by rebuilding together"
+    ],
+    "candidates": [
+      "working together to rebuild resolves the conflict"
+    ],
+    "partials": [],
+    "negativeProbe": "the team resolves the problem by abandoning the model",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l03-draft-s01",
+    "address": "g09-l03",
+    "title": "Comparing Arguments",
+    "grade": 9,
+    "skill": "comparison",
+    "question": "Compare proposals: one offers speed and the other accuracy.",
+    "draftModel": "One proposal prioritises speed while the other prioritises accuracy.",
+    "kind": "sentence",
+    "target": "one proposal prioritises speed while the other prioritises accuracy",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "one proposal prioritises speed while the other prioritises accuracy"
+    ],
+    "candidates": [
+      "the first focuses on speed and the second on accuracy"
+    ],
+    "partials": [
+      "one proposal"
+    ],
+    "negativeProbe": "both proposals prioritise speed alone",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l03-draft-s02",
+    "address": "g09-l03",
+    "title": "Comparing Arguments",
+    "grade": 9,
+    "skill": "evidence",
+    "question": "Explain why evidence makes the second argument stronger.",
+    "draftModel": "The second argument is stronger because it includes evidence.",
+    "kind": "sentence",
+    "target": "the second argument is stronger because it includes evidence",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the second argument is stronger because it includes evidence"
+    ],
+    "candidates": [
+      "evidence makes the second argument more convincing"
+    ],
+    "partials": [],
+    "negativeProbe": "the second argument is stronger because it lacks evidence",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l04-draft-s01",
+    "address": "g09-l04",
+    "title": "Presentation Planning",
+    "grade": 9,
+    "skill": "presentation",
+    "question": "Introduce the purpose of a presentation about energy saving.",
+    "draftModel": "My presentation explains practical ways to save energy.",
+    "kind": "sentence",
+    "target": "my presentation explains practical ways to save energy",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "my presentation explains practical ways to save energy"
+    ],
+    "candidates": [
+      "i will explain practical ways to conserve energy"
+    ],
+    "partials": [],
+    "negativeProbe": "my presentation explains ways to waste energy",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l04-draft-s02",
+    "address": "g09-l04",
+    "title": "Presentation Planning",
+    "grade": 9,
+    "skill": "presentation",
+    "question": "Signal a transition from the problem to proposed solutions.",
+    "draftModel": "Now I will move from the problem to possible solutions.",
+    "kind": "sentence",
+    "target": "now i will move from the problem to possible solutions",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "now i will move from the problem to possible solutions"
+    ],
+    "candidates": [
+      "next let us consider possible solutions to the problem"
+    ],
+    "partials": [],
+    "negativeProbe": "now i will repeat the problem without solutions",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l05-draft-s01",
+    "address": "g09-l05",
+    "title": "Grammar in Context",
+    "grade": 9,
+    "skill": "grammar",
+    "question": "Use the conditional: if the team plans ahead it will finish on time.",
+    "draftModel": "If the team plans ahead it will finish on time.",
+    "kind": "sentence",
+    "target": "if the team plans ahead it will finish on time",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "if the team plans ahead it will finish on time"
+    ],
+    "candidates": [
+      "the team will finish on time if it plans ahead"
+    ],
+    "partials": [],
+    "negativeProbe": "if the team plans ahead it will never finish",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l05-draft-s02",
+    "address": "g09-l05",
+    "title": "Grammar in Context",
+    "grade": 9,
+    "skill": "grammar",
+    "question": "Report the statement the speaker said I am ready using reported speech.",
+    "draftModel": "The speaker said they were ready.",
+    "kind": "sentence",
+    "target": "the speaker said they were ready",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the speaker said they were ready"
+    ],
+    "candidates": [
+      "they said they were ready"
+    ],
+    "partials": [],
+    "negativeProbe": "the speaker said they were not ready",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l06-draft-s01",
+    "address": "g09-l06",
+    "title": "Formal and Informal Speech",
+    "grade": 9,
+    "skill": "request",
+    "question": "Ask for information in a formal school email introduction.",
+    "draftModel": "I would appreciate further information about the event.",
+    "kind": "sentence",
+    "target": "i would appreciate further information about the event",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i would appreciate further information about the event"
+    ],
+    "candidates": [
+      "could you provide further information about the event"
+    ],
+    "partials": [
+      "i would"
+    ],
+    "negativeProbe": "tell me everything right now",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l06-draft-s02",
+    "address": "g09-l06",
+    "title": "Formal and Informal Speech",
+    "grade": 9,
+    "skill": "dialogue",
+    "question": "Rephrase formally: thanks for helping with our project.",
+    "draftModel": "Thank you for your assistance with our project.",
+    "kind": "sentence",
+    "target": "thank you for your assistance with our project",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "thank you for your assistance with our project"
+    ],
+    "candidates": [
+      "i appreciate your assistance with our project"
+    ],
+    "partials": [
+      "thank you"
+    ],
+    "negativeProbe": "i refuse to thank you for your assistance",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l07-draft-s01",
+    "address": "g09-l07",
+    "title": "Comprehension and Inference",
+    "grade": 9,
+    "skill": "inference",
+    "question": "A passage describes a shop closing early during a storm. Infer the reason.",
+    "draftModel": "The shop likely closed early because of the storm.",
+    "kind": "sentence",
+    "target": "the shop likely closed early because of the storm",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the shop likely closed early because of the storm"
+    ],
+    "candidates": [
+      "the storm probably caused the early closure"
+    ],
+    "partials": [],
+    "negativeProbe": "the shop probably closed because of bright sunshine",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l07-draft-s02",
+    "address": "g09-l07",
+    "title": "Comprehension and Inference",
+    "grade": 9,
+    "skill": "inference",
+    "question": "A character repeatedly checks a clock before a bus arrives. Infer their concern.",
+    "draftModel": "The character is probably worried about missing the bus.",
+    "kind": "sentence",
+    "target": "the character is probably worried about missing the bus",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "the character is probably worried about missing the bus"
+    ],
+    "candidates": [
+      "they likely worry that they might miss the bus"
+    ],
+    "partials": [],
+    "negativeProbe": "the character is probably worried about cooking dinner",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l08-draft-s01",
+    "address": "g09-l08",
+    "title": "Interview Practice",
+    "grade": 9,
+    "skill": "reason",
+    "question": "Respond to an imaginary interview question about teamwork using a fictional project.",
+    "draftModel": "I would cooperate by sharing tasks with the team.",
+    "kind": "sentence",
+    "target": "i would cooperate by sharing tasks with the team",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i would cooperate by sharing tasks with the team"
+    ],
+    "candidates": [
+      "i would share responsibilities and work with the team"
+    ],
+    "partials": [],
+    "negativeProbe": "i would avoid working with the team",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l08-draft-s02",
+    "address": "g09-l08",
+    "title": "Interview Practice",
+    "grade": 9,
+    "skill": "question",
+    "question": "Ask an interviewer politely about training opportunities.",
+    "draftModel": "Could you tell me about available training opportunities?",
+    "kind": "sentence",
+    "target": "could you tell me about available training opportunities",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you tell me about available training opportunities"
+    ],
+    "candidates": [
+      "may i ask about training opportunities"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "the concert starts at noon",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l09-draft-s01",
+    "address": "g09-l09",
+    "title": "Structured Speaking",
+    "grade": 9,
+    "skill": "presentation",
+    "question": "Introduce an argument with the central claim that planning saves time.",
+    "draftModel": "My main argument is that planning saves time.",
+    "kind": "sentence",
+    "target": "my main argument is that planning saves time",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "my main argument is that planning saves time"
+    ],
+    "candidates": [
+      "the central claim is that planning saves time"
+    ],
+    "partials": [],
+    "negativeProbe": "my main argument is that planning wastes time",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l09-draft-s02",
+    "address": "g09-l09",
+    "title": "Structured Speaking",
+    "grade": 9,
+    "skill": "evidence",
+    "question": "Link evidence to the claim: planning reduced duplicated work.",
+    "draftModel": "Reduced duplicated work supports the claim that planning saves time.",
+    "kind": "sentence",
+    "target": "reduced duplicated work supports the claim that planning saves time",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "reduced duplicated work supports the claim that planning saves time"
+    ],
+    "candidates": [
+      "less repeated work shows how planning saves time"
+    ],
+    "partials": [
+      "reduced duplicated"
+    ],
+    "negativeProbe": "repeated work proves planning cannot save time",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l10-draft-s01",
+    "address": "g09-l10",
+    "title": "Reflective Conversation",
+    "grade": 9,
+    "skill": "reflection",
+    "question": "Reflect on how listening to opposing views can improve decisions.",
+    "draftModel": "Listening to opposing views can improve decisions.",
+    "kind": "sentence",
+    "target": "listening to opposing views can improve decisions",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "listening to opposing views can improve decisions"
+    ],
+    "candidates": [
+      "considering other views helps us make better decisions"
+    ],
+    "partials": [
+      "listening to"
+    ],
+    "negativeProbe": "ignoring opposing views always improves decisions",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g09-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g09-l10-draft-s02",
+    "address": "g09-l10",
+    "title": "Reflective Conversation",
+    "grade": 9,
+    "skill": "reflection",
+    "question": "Identify a speaking improvement goal: support claims with relevant examples.",
+    "draftModel": "I want to support my claims with relevant examples.",
+    "kind": "sentence",
+    "target": "i want to support my claims with relevant examples",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i want to support my claims with relevant examples"
+    ],
+    "candidates": [
+      "my goal is to give relevant examples for my claims"
+    ],
+    "partials": [],
+    "negativeProbe": "i want to make claims without examples",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l01-draft-s01",
+    "address": "g10-l01",
+    "title": "Introductions and Interviews",
+    "grade": 10,
+    "skill": "dialogue",
+    "question": "Give a fictional interview introduction focusing on learning and teamwork.",
+    "draftModel": "I am interested in learning and enjoy working in teams.",
+    "kind": "sentence",
+    "target": "i am interested in learning and enjoy working in teams",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i am interested in learning and enjoy working in teams"
+    ],
+    "candidates": [
+      "i enjoy learning and collaborating with others"
+    ],
+    "partials": [
+      "i am"
+    ],
+    "negativeProbe": "i dislike learning and refuse to work with others",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l01",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l01-draft-s02",
+    "address": "g10-l01",
+    "title": "Introductions and Interviews",
+    "grade": 10,
+    "skill": "question",
+    "question": "Ask an interviewer a clear question about a project's responsibilities.",
+    "draftModel": "Could you describe the main responsibilities of the project?",
+    "kind": "sentence",
+    "target": "could you describe the main responsibilities of the project",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could you describe the main responsibilities of the project"
+    ],
+    "candidates": [
+      "what are the main responsibilities for this project"
+    ],
+    "partials": [
+      "could you"
+    ],
+    "negativeProbe": "the concert starts at noon",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l02-draft-s01",
+    "address": "g10-l02",
+    "title": "Expressing an Opinion",
+    "grade": 10,
+    "skill": "reason",
+    "question": "Express an opinion that community libraries support lifelong learning.",
+    "draftModel": "I believe community libraries support lifelong learning.",
+    "kind": "sentence",
+    "target": "i believe community libraries support lifelong learning",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i believe community libraries support lifelong learning"
+    ],
+    "candidates": [
+      "in my view community libraries encourage lifelong learning"
+    ],
+    "partials": [
+      "i believe"
+    ],
+    "negativeProbe": "community libraries prevent lifelong learning",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l02",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l02-draft-s02",
+    "address": "g10-l02",
+    "title": "Expressing an Opinion",
+    "grade": 10,
+    "skill": "dialogue",
+    "question": "Acknowledge cost concerns and offer a measured alternative of shared resources.",
+    "draftModel": "Although costs matter shared resources can make libraries affordable.",
+    "kind": "sentence",
+    "target": "although costs matter shared resources can make libraries affordable",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "although costs matter shared resources can make libraries affordable"
+    ],
+    "candidates": [
+      "shared resources can help address concerns about library costs"
+    ],
+    "partials": [
+      "although costs"
+    ],
+    "negativeProbe": "costs matter so all libraries should be removed",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l03-draft-s01",
+    "address": "g10-l03",
+    "title": "Explaining Evidence",
+    "grade": 10,
+    "skill": "evidence",
+    "question": "Explain how a rise in attendance after longer hours supports that change.",
+    "draftModel": "Higher attendance suggests longer hours made visits easier.",
+    "kind": "sentence",
+    "target": "higher attendance suggests longer hours made visits easier",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "higher attendance suggests longer hours made visits easier"
+    ],
+    "candidates": [
+      "the rise in attendance supports extending opening hours"
+    ],
+    "partials": [],
+    "negativeProbe": "higher attendance proves longer hours made visits harder",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l03",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l03-draft-s02",
+    "address": "g10-l03",
+    "title": "Explaining Evidence",
+    "grade": 10,
+    "skill": "evidence",
+    "question": "State a limitation: a small survey may not represent every learner.",
+    "draftModel": "A small survey may not represent all learners.",
+    "kind": "sentence",
+    "target": "a small survey may not represent all learners",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a small survey may not represent all learners"
+    ],
+    "candidates": [
+      "a limited sample might not reflect every learner"
+    ],
+    "partials": [],
+    "negativeProbe": "a small survey always represents every learner",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l04-draft-s01",
+    "address": "g10-l04",
+    "title": "Formal Presentations",
+    "grade": 10,
+    "skill": "presentation",
+    "question": "Open a formal presentation announcing a proposal to reduce school waste.",
+    "draftModel": "Today I will present a proposal to reduce school waste.",
+    "kind": "sentence",
+    "target": "today i will present a proposal to reduce school waste",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "today i will present a proposal to reduce school waste"
+    ],
+    "candidates": [
+      "my presentation outlines a proposal to reduce school waste"
+    ],
+    "partials": [],
+    "negativeProbe": "today i will present a plan to increase waste",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l04",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l04-draft-s02",
+    "address": "g10-l04",
+    "title": "Formal Presentations",
+    "grade": 10,
+    "skill": "summary",
+    "question": "Conclude by summarising the proposal and its benefit: less waste.",
+    "draftModel": "In summary the proposal would help reduce school waste.",
+    "kind": "sentence",
+    "target": "in summary the proposal would help reduce school waste",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "in summary the proposal would help reduce school waste"
+    ],
+    "candidates": [
+      "to conclude this proposal could reduce school waste"
+    ],
+    "partials": [],
+    "negativeProbe": "in summary the proposal would increase school waste",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l05-draft-s01",
+    "address": "g10-l05",
+    "title": "Comprehension and Summary",
+    "grade": 10,
+    "skill": "summary",
+    "question": "Summarise a passage: shared transport reduces costs and traffic.",
+    "draftModel": "Shared transport can reduce costs and traffic.",
+    "kind": "sentence",
+    "target": "shared transport can reduce costs and traffic",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "shared transport can reduce costs and traffic"
+    ],
+    "candidates": [
+      "travelling together lowers costs and reduces traffic"
+    ],
+    "partials": [],
+    "negativeProbe": "shared transport increases costs and traffic",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l05",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l05-draft-s02",
+    "address": "g10-l05",
+    "title": "Comprehension and Summary",
+    "grade": 10,
+    "skill": "evidence",
+    "question": "Distinguish a claim from an example: the project saved resources by reusing paper.",
+    "draftModel": "Reusing paper is an example of saving resources.",
+    "kind": "sentence",
+    "target": "reusing paper is an example of saving resources",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "reusing paper is an example of saving resources"
+    ],
+    "candidates": [
+      "the paper reuse illustrates the claim about saving resources"
+    ],
+    "partials": [],
+    "negativeProbe": "reusing paper proves that resources were wasted",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l06-draft-s01",
+    "address": "g10-l06",
+    "title": "Persuasive Speaking",
+    "grade": 10,
+    "skill": "reason",
+    "question": "Persuade an audience to support accessible reading materials because everyone benefits.",
+    "draftModel": "Accessible reading materials allow more people to learn.",
+    "kind": "sentence",
+    "target": "accessible reading materials allow more people to learn",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "accessible reading materials allow more people to learn"
+    ],
+    "candidates": [
+      "we should support accessible materials so more people can learn"
+    ],
+    "partials": [
+      "accessible reading"
+    ],
+    "negativeProbe": "reading materials should be inaccessible to most people",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l06",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l06-draft-s02",
+    "address": "g10-l06",
+    "title": "Persuasive Speaking",
+    "grade": 10,
+    "skill": "dialogue",
+    "question": "Respond to a concern about resources by proposing a phased approach.",
+    "draftModel": "A phased approach could address resource concerns.",
+    "kind": "sentence",
+    "target": "a phased approach could address resource concerns",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "a phased approach could address resource concerns"
+    ],
+    "candidates": [
+      "we can introduce the proposal gradually to manage resources"
+    ],
+    "partials": [
+      "a phased"
+    ],
+    "negativeProbe": "we must ignore all resource concerns",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l07-draft-s01",
+    "address": "g10-l07",
+    "title": "Collaborative Discussions",
+    "grade": 10,
+    "skill": "dialogue",
+    "question": "Invite a different perspective in a collaborative project discussion.",
+    "draftModel": "Could someone offer another perspective on this proposal?",
+    "kind": "sentence",
+    "target": "could someone offer another perspective on this proposal",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "could someone offer another perspective on this proposal"
+    ],
+    "candidates": [
+      "i would welcome a different perspective on this proposal"
+    ],
+    "partials": [
+      "could someone"
+    ],
+    "negativeProbe": "nobody should offer a different perspective",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l07",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l07-draft-s02",
+    "address": "g10-l07",
+    "title": "Collaborative Discussions",
+    "grade": 10,
+    "skill": "summary",
+    "question": "Summarise consensus: test the idea before expanding it.",
+    "draftModel": "We agree to test the idea before expanding it.",
+    "kind": "sentence",
+    "target": "we agree to test the idea before expanding it",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "we agree to test the idea before expanding it"
+    ],
+    "candidates": [
+      "our consensus is to pilot the idea before expansion"
+    ],
+    "partials": [],
+    "negativeProbe": "we agreed to expand the idea without testing",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l08-draft-s01",
+    "address": "g10-l08",
+    "title": "Debate and Rebuttal",
+    "grade": 10,
+    "skill": "reason",
+    "question": "Present a rebuttal: cost savings alone do not justify lower quality.",
+    "draftModel": "Cost savings alone do not justify reducing quality.",
+    "kind": "sentence",
+    "target": "cost savings alone do not justify reducing quality",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "cost savings alone do not justify reducing quality"
+    ],
+    "candidates": [
+      "lower costs do not justify compromising quality"
+    ],
+    "partials": [],
+    "negativeProbe": "cost savings justify reducing quality in every case",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l08",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l08-draft-s02",
+    "address": "g10-l08",
+    "title": "Debate and Rebuttal",
+    "grade": 10,
+    "skill": "dialogue",
+    "question": "Concede a valid point about speed but argue accuracy still matters.",
+    "draftModel": "Speed matters but accuracy remains essential.",
+    "kind": "sentence",
+    "target": "speed matters but accuracy remains essential",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "speed matters but accuracy remains essential"
+    ],
+    "candidates": [
+      "although speed is important accuracy still matters"
+    ],
+    "partials": [],
+    "negativeProbe": "speed matters so accuracy is irrelevant",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l09-draft-s01",
+    "address": "g10-l09",
+    "title": "Communication for Careers",
+    "grade": 10,
+    "skill": "request",
+    "question": "Say a professional request for feedback on a fictional project.",
+    "draftModel": "I would appreciate feedback on this project.",
+    "kind": "sentence",
+    "target": "i would appreciate feedback on this project",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i would appreciate feedback on this project"
+    ],
+    "candidates": [
+      "could you provide feedback on this project please"
+    ],
+    "partials": [
+      "i would"
+    ],
+    "negativeProbe": "i refuse all feedback on this project",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l09",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l09-draft-s02",
+    "address": "g10-l09",
+    "title": "Communication for Careers",
+    "grade": 10,
+    "skill": "reason",
+    "question": "Explain an imaginary skill relevant to a team project: clear communication.",
+    "draftModel": "Clear communication helps teams coordinate their work.",
+    "kind": "sentence",
+    "target": "clear communication helps teams coordinate their work",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "clear communication helps teams coordinate their work"
+    ],
+    "candidates": [
+      "good communication enables a team to coordinate effectively"
+    ],
+    "partials": [],
+    "negativeProbe": "clear communication makes teamwork impossible",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l10-draft-s01",
+    "address": "g10-l10",
+    "title": "Final Speaking Portfolio",
+    "grade": 10,
+    "skill": "reflection",
+    "question": "Reflect on growth in explaining evidence and supporting arguments.",
+    "draftModel": "I have improved at explaining evidence and supporting arguments.",
+    "kind": "sentence",
+    "target": "i have improved at explaining evidence and supporting arguments",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i have improved at explaining evidence and supporting arguments"
+    ],
+    "candidates": [
+      "i now support arguments more clearly using evidence"
+    ],
+    "partials": [
+      "i have"
+    ],
+    "negativeProbe": "i no longer use evidence in arguments",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  },
+  {
+    "lessonId": "spoken-v2-g10-l10",
+    "revision": "universal-draft-v1",
+    "stepId": "spoken-v2-g10-l10-draft-s02",
+    "address": "g10-l10",
+    "title": "Final Speaking Portfolio",
+    "grade": 10,
+    "skill": "reflection",
+    "question": "Set a future speaking goal of adapting explanations for different audiences.",
+    "draftModel": "I aim to adapt explanations for different audiences.",
+    "kind": "sentence",
+    "target": "i aim to adapt explanations for different audiences",
+    "grammar": "draft-contextual-practice",
+    "matches": [
+      "i aim to adapt explanations for different audiences"
+    ],
+    "candidates": [
+      "my next goal is to tailor explanations to different audiences"
+    ],
+    "partials": [],
+    "negativeProbe": "i aim to use identical explanations for every audience",
+    "audience": "staff-draft",
+    "sourceChapter": null
+  }
+]
