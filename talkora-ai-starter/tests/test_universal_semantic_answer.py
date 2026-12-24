@@ -239,7 +239,7 @@ def test_calibration_is_fixed_synthetic_and_does_not_mutate_policy(monkeypatch, 
         assert evaluation_messages(row, req) == before[case[0]]
 
 
-def test_only_two_exact_scopes_change_prompt_for_registered_expressions():
+def test_only_reviewed_exact_scopes_change_prompt_for_registered_expressions():
     from server.universal_semantic_answer import (
         CONCISE_SCOPES, NEGATIVE_PROBES, UniversalSemanticRequest, VERSION,
         concise_evaluation_messages, evaluation_messages, restored_evaluation_messages,
@@ -255,11 +255,16 @@ def test_only_two_exact_scopes_change_prompt_for_registered_expressions():
             if scope in CONCISE_SCOPES:
                 assert actual == concise_evaluation_messages(row, req) and actual != restored
                 changed.add(scope)
+            elif row.get('pictureContext'):
+                assert actual != restored
+                assert json.loads(actual[1]['content'])['pictureDescription'] == row['pictureContext']['description']
+                changed.add(scope)
             else:
                 assert actual == restored
     assert changed == {
         ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s07-t05'),
         ('spoken-v2-g01-l02', 'v1-colours-guided-draft', 'spoken-v2-g01-l02-s04-t03'),
+        ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s13-t05'),
     }
 
 
