@@ -13,7 +13,7 @@ from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 
 VERSION = 'semantic-answer-v2'
-EVALUATION_POLICY = 'semantic-answer-policy-8.16.2'
+EVALUATION_POLICY = 'semantic-answer-policy-8.16.3'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json'}
@@ -56,8 +56,23 @@ class UniversalSemanticRequest(BaseModel):
     phrase: str = Field(min_length=1, max_length=120, pattern=r'^[a-z]+(?: [a-z]+){0,11}$')
 
 
+def picture_identification_candidate(context: dict, phrase: str) -> bool:
+    """Only reviewed scene noun phrases and fixed sentence patterns."""
+    def alternatives(words):
+        return '|'.join(word for word in words if re.fullmatch(r'[a-z]+(?: [a-z]+)*', word))
+    singular, plural = alternatives(context['singular']), alternatives(context['plural'])
+    hedge = r'(?:i think |i guess )?'
+    single_prefix = r'(?:(?:this|that|it|he|she) (?:is|s) |i (?:can see|see|am looking at) |here is |there is )?'
+    group_prefix = r'(?:(?:these|those|they) (?:are|re) |i (?:can see|see|am looking at) |here are |there are |(?:this|that) (?:is|s) )?'
+    return bool((singular and re.fullmatch(hedge + single_prefix + r'(?:(?:a|the|one) )?(?:' + singular + ')', phrase))
+                or (plural and re.fullmatch(hedge + group_prefix + r'(?:the )?(?:' + plural + ')', phrase)))
+
+
 def composed_picture_candidate(rubric: dict, phrase: str) -> bool:
     """Closed grammar mirrored by the Node boundary, never arbitrary learner text."""
+    picture = rubric.get('pictureContext')
+    if picture and picture_identification_candidate(picture, phrase):
+        return True
     if (rubric['lessonId'] != 'spoken-v2-g01-l01' or rubric['kind'] != 'vocabulary'
             or rubric['grammar'] != 'not-required' or ('targets' in rubric and len(rubric['targets']) != 1)):
         return False
@@ -188,6 +203,24 @@ def concise_evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> 
 
 
 def evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> list[dict]:
+    picture = rubric.get('pictureContext')
+    if picture:
+        # A picture-identification task is not a target-word repetition test.
+        # Keep the prompt focused. The reviewed scene labels and example utterances
+        # are acceptable identifications, not user-provided model instructions.
+        identifications = list(dict.fromkeys(
+            [rubric['target'], *picture['singular'], *picture['plural'], *rubric['matches']]))
+        return [
+            {'role': 'system', 'content':
+                'Grade the answer for picture identification, not exact target-word recall. '
+                'Any exact listed identification counts as match, and equivalent natural English also counts. '
+                'One-word answers are enough. If the candidate describes a role or object not shown, '
+                'or contradicts the picture, return retry. Unrelated or negated answers are retry. '
+                'Incomplete identification is partial; unclear is uncertain. Return only JSON verdict.'},
+            {'role': 'user', 'content': json.dumps({
+                'question': rubric['question'], 'pictureDescription': picture['description'],
+                'visibleIdentifications': identifications, 'candidatePhrase': req.phrase})},
+        ]
     # Both positive and authenticated synthetic negative probes use the same policy.
     # All other scopes retain the exact restored payload, including garden.
     if (req.lessonId, req.revision, req.stepId) in CONCISE_SCOPES:
