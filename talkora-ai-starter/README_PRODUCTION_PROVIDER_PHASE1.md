@@ -67,6 +67,16 @@ live Railway service.
    production activation. No existing database, UI, curriculum or progress
    changes are required by this transport patch.
 
+6. Obtain a written provider-specific data-processing agreement for school/minor
+   data before approving the child-data gate. Mixlayer's current Security page
+   describes zero-retention-by-default inference, but its Privacy Policy says
+   request/response bodies may be stored in limited circumstances and its Terms
+   permit request/response/log/metadata retention for up to one year unless
+   separately agreed in writing. Confirm the applicable account settings,
+   exception handling, location, subprocessors and contract in writing; do not
+   treat `store=false` as the agreement. Bytez retention, training, processing
+   location and child-data terms must be separately obtained and reviewed.
+
 
 ## Current release blocker
 
