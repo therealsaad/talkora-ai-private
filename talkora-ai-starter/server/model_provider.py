@@ -253,10 +253,7 @@ async def chat(client, address, *, json, cloud_allowed=False):
     """Return the existing Ollama response envelope, preserving local behavior."""
     names = provider_chain() if cloud_allowed else ("ollama",)
     if names == ("ollama",):
-        response = await client.post(address + "/api/chat", json=json)
-        response.headers["X-Talkora-Provider"] = "ollama"
-        response.headers["X-Talkora-Model"] = ollama_model()
-        return response
+        return await client.post(address + "/api/chat", json=json)
     if json.get("stream"):
         raise ValueError("Cloud streaming is not supported")
     try:
