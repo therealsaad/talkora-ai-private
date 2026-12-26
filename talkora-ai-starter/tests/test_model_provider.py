@@ -192,7 +192,7 @@ class ProductionGateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "fallback"):
                 mp.provider_chain()
         with patch.dict(os.environ, {"TALKORA_MODEL_PROVIDER_CHAIN": "dedicated,ollama"}):
-            with self.assertRaisesRegex(ValueError, "dedicated"):
+            with self.assertRaisesRegex(ValueError, "fallback"):
                 mp.provider_chain()
 
     def test_production_pins_reviewed_model_identity(self):
