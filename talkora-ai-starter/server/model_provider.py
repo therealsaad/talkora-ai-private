@@ -40,29 +40,88 @@ class ProviderUnavailable(httpx.RequestError):
         self.retryable = retryable
 
 
+def _environment() -> str:
+    return (os.getenv("TALKORA_ENV") or os.getenv("ENVIRONMENT")
+            or os.getenv("NODE_ENV") or "development").strip().lower()
+
+
+def _strong_bridge_key() -> bool:
+    value = os.getenv("TALKORA_SERVICE_KEY", "").strip()
+    return len(value) >= 32 and not value.lower().startswith(
+        ("test", "demo", "change-me", "replace-me", "placeholder")
+    )
+
+
+def synthetic_cloud_candidate() -> bool:
+    """Cloud inference in a dedicated synthetic-only staging environment."""
+    return (
+        _environment() == "staging"
+        and os.getenv("TALKORA_CLOUD_RUNTIME_STAGE") == "synthetic"
+        and os.getenv("TALKORA_PRODUCTION_VOICE_GUARD") != "true"
+    )
+
+
+def production_cloud_candidate() -> bool:
+    """Manual fail-closed release attestation; never enabled by defaults."""
+    approvals = (
+        "TALKORA_CLOUD_STUDENT_TRAFFIC_ENABLED",
+        "TALKORA_CLOUD_PROVIDER_TERMS_APPROVED",
+        "TALKORA_CLOUD_CHILD_DATA_APPROVED",
+        "TALKORA_CLOUD_CAPACITY_APPROVED",
+        "TALKORA_CLOUD_CLASSROOM_ACCEPTANCE_APPROVED",
+        "TALKORA_CLOUD_SCHOOL_RELEASE_APPROVED",
+    )
+    return (
+        _environment() == "production"
+        and os.getenv("TALKORA_PRODUCTION_VOICE_GUARD") == "true"
+        and os.getenv("TALKORA_QWEN_ADMISSION_ENABLED") == "true"
+        and _strong_bridge_key()
+        and all(os.getenv(name) == "YES" for name in approvals)
+    )
+
+
 def provider_chain():
     names = tuple(x.strip() for x in os.getenv("TALKORA_MODEL_PROVIDER_CHAIN", "ollama").split(","))
-    if not names or len(set(names)) != len(names) or any(n not in (*ENDPOINTS, "dedicated", "ollama") for n in names):
+    allowed = (*ENDPOINTS, "dedicated", "ollama")
+    if not names or len(set(names)) != len(names) or any(n not in allowed for n in names):
         raise ValueError("Invalid model provider chain")
     if "ollama" in names and names[-1] != "ollama":
         raise ValueError("Local fallback must be last")
-    if names != ("ollama",):
-        if (os.getenv("TALKORA_ENV") != "staging"
-                or os.getenv("TALKORA_CLOUD_RUNTIME_STAGE") != "synthetic"
-                or os.getenv("TALKORA_PRODUCTION_VOICE_GUARD") == "true"
-                or len(os.getenv("TALKORA_SERVICE_KEY", "").strip()) < 32
-                or os.getenv("TALKORA_QWEN_ADMISSION_ENABLED") != "true"):
-            raise ValueError("Cloud candidates require authenticated synthetic staging; student release is not approved")
-        for name in names:
-            if name != "ollama":
-                provider(name)
-    return names
+    if names == ("ollama",):
+        return names
 
+    staging = synthetic_cloud_candidate()
+    production = production_cloud_candidate()
+    if not (staging or production):
+        raise ValueError("Cloud candidates require the approved synthetic-staging or production release gates")
+
+    if staging:
+        if not _strong_bridge_key() or os.getenv("TALKORA_QWEN_ADMISSION_ENABLED") != "true":
+            raise ValueError("Synthetic cloud staging requires bridge authentication and bounded admission")
+    if production:
+        if names[-1] != "ollama" or "dedicated" in names:
+            raise ValueError("Production cloud inference requires the canonical local Ollama fallback")
+        if not any(name in ENDPOINTS for name in names[:-1]):
+            raise ValueError("Production cloud inference requires an approved cloud provider")
+        # Ollama remains private and loopback-only as the deterministic outage fallback.
+        local_ollama_url()
+
+    for name in names:
+        if name != "ollama":
+            provider(name)
+    return names
 
 def provider(name):
     model = os.getenv(f"TALKORA_{name.upper()}_MODEL", "").strip()
     if not model or len(model) > 160 or "qwen" not in model.lower():
         raise ValueError("Explicit Qwen model required")
+    if production_cloud_candidate():
+        approved_models = {
+            "mixlayer": "qwen/qwen3.5-4b-free",
+            "bytez": "Qwen/Qwen3-4B-Instruct-2507",
+        }
+        if name not in approved_models or model != approved_models[name]:
+            raise ValueError("Production requires the explicitly reviewed provider model identity")
     if name == "dedicated":
         url = os.getenv("TALKORA_DEDICATED_ENDPOINT", "")
         origin = urlsplit(url)
@@ -79,11 +138,25 @@ def provider(name):
 
 def capabilities():
     names = provider_chain()
-    return {"providers": [{"provider": n, "model": provider(n).model if n != "ollama" else ollama_model()}
-                          for n in names],
-            "requestedContext": OLLAMA_NUM_CTX, "remoteContextVerified": False,
-            "cloudStudentReleaseCertified": False, "coordination": "process-local",
-            "cloudStreaming": False}
+    rows = [{"provider": n, "model": provider(n).model if n != "ollama" else ollama_model()}
+            for n in names]
+    mode = ("approved-production-candidate" if production_cloud_candidate() and names != ("ollama",)
+            else "synthetic-staging" if synthetic_cloud_candidate() and names != ("ollama",)
+            else "local")
+    return {
+        "model": ollama_model(),
+        "providerChain": rows,
+        "primaryProvider": rows[0]["provider"],
+        "primaryModel": rows[0]["model"],
+        "requestedContext": OLLAMA_NUM_CTX,
+        "remoteContextVerified": False,
+        # This code reports the selected path; it never self-certifies student release.
+        "cloudStudentReleaseCertified": False,
+        "studentTrafficGateEnabled": production_cloud_candidate() and names != ("ollama",),
+        "runtimeMode": mode,
+        "coordination": "process-local",
+        "cloudStreaming": False,
+    }
 
 
 def strict_object(raw):
@@ -170,6 +243,7 @@ async def cloud_request(client, spec, source):
     LOG.info("Model inference provider=%s latencyMs=%d inputTokens=%d outputTokens=%d",
              spec.name, round((monotonic()-started)*1000), tokens[0], tokens[1])
     return httpx.Response(200, json={"message": {"content": raw}, "done": True},
+                          headers={"X-Talkora-Provider": spec.name, "X-Talkora-Model": spec.model},
                           request=httpx.Request("POST", spec.url))
 
 
@@ -177,7 +251,10 @@ async def chat(client, address, *, json, cloud_allowed=False):
     """Return the existing Ollama response envelope, preserving local behavior."""
     names = provider_chain() if cloud_allowed else ("ollama",)
     if names == ("ollama",):
-        return await client.post(address + "/api/chat", json=json)
+        response = await client.post(address + "/api/chat", json=json)
+        response.headers["X-Talkora-Provider"] = "ollama"
+        response.headers["X-Talkora-Model"] = ollama_model()
+        return response
     if json.get("stream"):
         raise ValueError("Cloud streaming is not supported")
     try:
