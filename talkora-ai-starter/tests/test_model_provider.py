@@ -144,3 +144,90 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+PRODUCTION_ENV = {
+    "TALKORA_ENV": "production",
+    "TALKORA_PRODUCTION_VOICE_GUARD": "true",
+    "TALKORA_QWEN_ADMISSION_ENABLED": "true",
+    "TALKORA_QWEN_MAX_ACTIVE": "1",
+    "TALKORA_QWEN_MAX_QUEUED": "4",
+    "TALKORA_QWEN_QUEUE_WAIT_MS": "250",
+    "TALKORA_SERVICE_KEY": "production-test-bridge-key-" * 2,
+    "TALKORA_MODEL_PROVIDER_CHAIN": "mixlayer,bytez,ollama",
+    "TALKORA_MIXLAYER_MODEL": "qwen/qwen3.5-4b-free",
+    "TALKORA_BYTEZ_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "MIXLAYER_API_KEY": "synthetic-mixlayer",
+    "BYTEZ_API_KEY": "synthetic-bytez",
+    "TALKORA_CLOUD_STUDENT_TRAFFIC_ENABLED": "YES",
+    "TALKORA_CLOUD_PROVIDER_TERMS_APPROVED": "YES",
+    "TALKORA_CLOUD_CHILD_DATA_APPROVED": "YES",
+    "TALKORA_CLOUD_CAPACITY_APPROVED": "YES",
+    "TALKORA_CLOUD_CLASSROOM_ACCEPTANCE_APPROVED": "YES",
+    "TALKORA_CLOUD_SCHOOL_RELEASE_APPROVED": "YES",
+    "TALKORA_ENABLE_EXPERIMENTAL_CHAT": "false",
+}
+
+
+class ProductionGateTests(unittest.TestCase):
+    def setUp(self):
+        self.env = patch.dict(os.environ, PRODUCTION_ENV, clear=True)
+        self.env.start()
+        self.addCleanup(self.env.stop)
+
+    def test_production_is_closed_without_each_explicit_release_approval(self):
+        for name in (
+            "TALKORA_CLOUD_STUDENT_TRAFFIC_ENABLED",
+            "TALKORA_CLOUD_PROVIDER_TERMS_APPROVED",
+            "TALKORA_CLOUD_CHILD_DATA_APPROVED",
+            "TALKORA_CLOUD_CAPACITY_APPROVED",
+            "TALKORA_CLOUD_CLASSROOM_ACCEPTANCE_APPROVED",
+            "TALKORA_CLOUD_SCHOOL_RELEASE_APPROVED",
+        ):
+            with self.subTest(flag=name), patch.dict(os.environ, {name: "NO"}):
+                with self.assertRaises(ValueError):
+                    mp.provider_chain()
+
+    def test_production_requires_local_fallback_and_disallows_unreviewed_provider(self):
+        with patch.dict(os.environ, {"TALKORA_MODEL_PROVIDER_CHAIN": "mixlayer,bytez"}):
+            with self.assertRaisesRegex(ValueError, "local fallback"):
+                mp.provider_chain()
+        with patch.dict(os.environ, {"TALKORA_MODEL_PROVIDER_CHAIN": "dedicated,ollama"}):
+            with self.assertRaisesRegex(ValueError, "dedicated"):
+                mp.provider_chain()
+
+    def test_production_pins_reviewed_model_identity(self):
+        with patch.dict(os.environ, {"TALKORA_MIXLAYER_MODEL": "qwen/qwen3.5-4b-free-preview"}):
+            with self.assertRaisesRegex(ValueError, "reviewed provider model identity"):
+                mp.provider_chain()
+
+    def test_production_capabilities_never_claim_student_release_certification(self):
+        self.assertEqual(mp.provider_chain(), ("mixlayer", "bytez", "ollama"))
+        value = mp.capabilities()
+        self.assertEqual(value["runtimeMode"], "approved-production-candidate")
+        self.assertTrue(value["studentTrafficGateEnabled"])
+        self.assertEqual(value["primaryProvider"], "mixlayer")
+        self.assertEqual(value["primaryModel"], "qwen/qwen3.5-4b-free")
+        self.assertFalse(value["remoteContextVerified"])
+        self.assertFalse(value["cloudStudentReleaseCertified"])
+
+    def test_valid_production_failover_attributes_the_actual_provider(self):
+        seen = []
+
+        def handler(req):
+            seen.append(req.url.host)
+            if req.url.host == "mixlayer.ai":
+                return httpx.Response(429)
+            if req.url.host == "api.bytez.com":
+                return result(req, "Qwen/Qwen3-4B-Instruct-2507")
+            raise AssertionError("Local fallback should not be used after a valid Bytez answer")
+
+        async def run():
+            async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+                return await mp.chat(client, "http://127.0.0.1:11434",
+                                     json=PAYLOAD, cloud_allowed=True)
+
+        response = asyncio.run(run())
+        self.assertEqual(seen, ["mixlayer.ai", "api.bytez.com"])
+        self.assertEqual(response.headers["X-Talkora-Provider"], "bytez")
+        self.assertEqual(response.headers["X-Talkora-Model"], "Qwen/Qwen3-4B-Instruct-2507")
+
