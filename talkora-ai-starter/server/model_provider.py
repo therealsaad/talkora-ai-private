@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from . import distributed_runtime
 from .runtime_config import OLLAMA_NUM_CTX, local_ollama_url, ollama_model
 
 LOG = logging.getLogger("uvicorn.error")
@@ -82,7 +83,7 @@ def capabilities():
     return {"providers": [{"provider": n, "model": provider(n).model if n != "ollama" else ollama_model()}
                           for n in names],
             "requestedContext": OLLAMA_NUM_CTX, "remoteContextVerified": False,
-            "cloudStudentReleaseCertified": False, "coordination": "process-local",
+            "cloudStudentReleaseCertified": False, "coordination": "redis" if distributed_runtime.enabled() else "process-local",
             "cloudStreaming": False}
 
 
@@ -190,11 +191,11 @@ async def chat(client, address, *, json, cloud_allowed=False):
                 if monotonic() < reopens:
                     continue
                 try:
-                    async with asyncio.timeout(2.5):
+                    async with asyncio.timeout(2.5), distributed_runtime.provider_slot(name):
                         result = await cloud_request(client, provider(name), json)
                     _circuits.pop(name, None)
                     return result
-                except (ProviderUnavailable, TimeoutError) as exc:
+                except (ProviderUnavailable, TimeoutError, distributed_runtime.RuntimeBusy) as exc:
                     if isinstance(exc, ProviderUnavailable) and not exc.retryable:
                         raise
                     failures += 1

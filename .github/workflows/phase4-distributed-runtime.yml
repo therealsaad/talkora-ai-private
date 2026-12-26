@@ -1,0 +1,29 @@
+name: Phase 4 Python brain Redis integration
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-redis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: talkora-ai-starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q server
+      - run: python -m unittest discover -s tests -p test_distributed_runtime.py -v
+        env:
+          TALKORA_TEST_REDIS_URL: redis://127.0.0.1:6379/0
