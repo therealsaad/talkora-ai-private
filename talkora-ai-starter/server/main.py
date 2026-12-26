@@ -14,6 +14,7 @@ from server.qwen_warmup import warm_model
 import httpx
 from server.model_provider import chat as model_chat, capabilities, cloud_selected
 from server.qwen_admission import qwen_slot
+from server import distributed_runtime
 from server.brain_readiness import BrainReadiness, guard_enabled, validate_guard
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
@@ -46,6 +47,7 @@ async def _startup_warmup():
 @app.on_event('startup')
 async def start_qwen_warmup():
     validate_guard()
+    await distributed_runtime.open_runtime()
     app.state.brain_readiness = BrainReadiness()
     if cloud_selected():
         return  # An isolated candidate is not release-ready.
@@ -65,12 +67,13 @@ async def stop_qwen_warmup():
     if task is not None:
         task.cancel()
         await asyncio.gather(task, return_exceptions=True)
+    await distributed_runtime.close_runtime()
 
 
 @app.get('/v1/brain/ready', dependencies=[Depends(require_bridge_key)])
 async def brain_ready():
     readiness = getattr(app.state, 'brain_readiness', None)
-    ready = readiness is not None and await readiness.check()
+    ready = readiness is not None and await distributed_runtime.ready() and await readiness.check()
     return JSONResponse({'ready': ready}, status_code=200 if ready else 503, headers={'Cache-Control': 'no-store'})
 
 @app.get('/v1/brain/provider-capabilities', dependencies=[Depends(require_bridge_key)])

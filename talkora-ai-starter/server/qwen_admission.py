@@ -8,6 +8,7 @@ import logging
 import os
 from time import monotonic
 import httpx
+from . import distributed_runtime
 
 
 def bounded_int(name, default, minimum, maximum):
@@ -105,5 +106,5 @@ async def qwen_slot(*, warmup=False):
     if os.getenv("TALKORA_QWEN_ADMISSION_ENABLED") != "true":
         yield
         return
-    async with admission().slot(warmup=warmup):
+    async with distributed_runtime.qwen_slot(warmup=warmup), admission().slot(warmup=warmup):
         yield
