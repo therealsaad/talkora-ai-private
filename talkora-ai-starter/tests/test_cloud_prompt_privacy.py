@@ -53,7 +53,7 @@ class CloudPromptPrivacyTests(unittest.TestCase):
         req = BrainRequest(
             grade=1,
             levelId="g01-l01",
-            studentMessage="x" * 1300,
+            studentMessage="x" * 1000,
             unitTitle="U" * 500,
             lessonTitle="L" * 500,
             stage="S" * 200,
