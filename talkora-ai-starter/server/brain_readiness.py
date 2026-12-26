@@ -10,6 +10,7 @@ from .runtime_config import local_ollama_url, ollama_model, CANONICAL_QWEN_MODEL
 from .qwen_warmup import warm_model
 from .qwen_admission import admission
 from .bridge_security import is_production
+from .model_provider import provider_chain, cloud_selected
 
 
 def guard_enabled():
@@ -17,6 +18,7 @@ def guard_enabled():
 
 
 def validate_guard():
+    provider_chain()
     if ollama_model() != CANONICAL_QWEN_MODEL:
         raise RuntimeError("Voice runtime requires the approved Qwen model qwen3:4b-instruct")
     if not guard_enabled():
@@ -51,7 +53,7 @@ class BrainReadiness:
             return await model_loaded(client)
 
     async def check(self):
-        if self.draining:
+        if self.draining or cloud_selected():
             return False
         async with self.lock:
             if monotonic() - self.checked >= 2:

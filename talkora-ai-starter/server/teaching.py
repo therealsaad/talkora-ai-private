@@ -15,6 +15,7 @@ from enum import Enum
 from typing import Literal
 
 import httpx
+from server.model_provider import stream_chat
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .class1_language import resolve_support_language
@@ -359,7 +360,7 @@ class QwenWordingSelector:
             for attempt in range(2):
                 try:
                     # Stream and bound upstream bytes before decoding, even for faulty Ollama.
-                    async with client.stream("POST", address + "/api/chat", json=payload) as response:
+                    async with stream_chat(client, address, json=payload) as response:
                         response.raise_for_status()
                         raw = bytearray()
                         async for chunk in response.aiter_bytes(chunk_size=1024):

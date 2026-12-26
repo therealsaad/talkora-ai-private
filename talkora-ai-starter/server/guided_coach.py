@@ -5,6 +5,7 @@ import os
 from typing import Literal, Protocol
 
 import httpx
+from server.model_provider import chat as model_chat
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -46,7 +47,7 @@ async def choose_action(req: GuidedCoachRequest) -> str:
                'observation': req.category, 'supportLanguage': req.locale,
                'allowedActions': options}
     async with qwen_slot(), httpx.AsyncClient(timeout=3.5, trust_env=False, follow_redirects=False) as client:
-        reply = await client.post(url + '/api/chat', json={
+        reply = await model_chat(client, url, cloud_allowed=True, json={
             'model': ollama_model(), 'stream': False, 'think': False, 'format': 'json',
             'keep_alive': OLLAMA_KEEP_ALIVE,
             'options': {'temperature': 0, 'num_predict': 30, 'num_ctx': OLLAMA_NUM_CTX},
@@ -166,7 +167,7 @@ async def generate_teacher_reply(req: TeacherReplyInput, lesson_title: str, age_
             'Return only JSON with choice; do not write or translate the phrase.'
         )
     async with qwen_slot(), httpx.AsyncClient(timeout=6, trust_env=False, follow_redirects=False) as client:
-        response = await client.post(url + '/api/chat', json={
+        response = await model_chat(client, url, cloud_allowed=True, json={
             'model': ollama_model(), 'stream': False, 'think': False,
             'format': reply_schema,
             'keep_alive': OLLAMA_KEEP_ALIVE,

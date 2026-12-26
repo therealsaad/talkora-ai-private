@@ -2,6 +2,7 @@
 import json
 from typing import Literal
 import httpx
+from server.model_provider import chat as model_chat
 from pydantic import BaseModel, ConfigDict, Field
 from .qwen_admission import qwen_slot
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
@@ -46,8 +47,8 @@ async def evaluate_semantic_answer(target: str, question: str, phrase: str) -> s
     context = {'question': question, 'englishLearningConcept': target, 'candidatePhrase': phrase}
     schema = {'type': 'object', 'properties': {'verdict': {'type': 'string', 'enum': list(VERDICTS)}},
               'required': ['verdict'], 'additionalProperties': False}
-    async with qwen_slot(), httpx.AsyncClient(timeout=3.5) as client:
-        response = await client.post(url + '/api/chat', json={
+    async with qwen_slot(), httpx.AsyncClient(timeout=3.5, trust_env=False, follow_redirects=False) as client:
+        response = await model_chat(client, url, cloud_allowed=True, json={
             'model': ollama_model(), 'stream': False, 'think': False, 'format': schema,
             'keep_alive': OLLAMA_KEEP_ALIVE,
             'options': {'temperature': 0, 'num_predict': 24, 'num_ctx': OLLAMA_NUM_CTX},

@@ -12,6 +12,7 @@ from server.compat import router as compat_router
 from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from server.qwen_warmup import warm_model
 import httpx
+from server.model_provider import chat as model_chat, capabilities, cloud_selected
 from server.qwen_admission import qwen_slot
 from server.brain_readiness import BrainReadiness, guard_enabled, validate_guard
 from fastapi import Depends, FastAPI, HTTPException
@@ -46,6 +47,8 @@ async def _startup_warmup():
 async def start_qwen_warmup():
     validate_guard()
     app.state.brain_readiness = BrainReadiness()
+    if cloud_selected():
+        return  # An isolated candidate is not release-ready.
     if guard_enabled():
         app.state.qwen_warmup_task = asyncio.create_task(app.state.brain_readiness.recover())
         return
@@ -70,8 +73,14 @@ async def brain_ready():
     ready = readiness is not None and await readiness.check()
     return JSONResponse({'ready': ready}, status_code=200 if ready else 503, headers={'Cache-Control': 'no-store'})
 
+@app.get('/v1/brain/provider-capabilities', dependencies=[Depends(require_bridge_key)])
+async def provider_capabilities():
+    return JSONResponse(capabilities(), headers={'Cache-Control': 'no-store'})
+
 @app.post('/v1/brain/warmup', dependencies=[Depends(require_bridge_key)])
 async def brain_warmup():
+    if cloud_selected():
+        raise HTTPException(503, detail="Cloud candidate is not production-ready")
     try:
         return await warm_model()
     except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
@@ -108,7 +117,7 @@ async def chat(req: ChatRequest):
     ]
     try:
         async with qwen_slot(), httpx.AsyncClient(timeout=90.0) as client:
-            result = await client.post(f'{OLLAMA_URL}/api/chat', json={
+            result = await model_chat(client, OLLAMA_URL, json={
                 'model': MODEL, 'messages': messages, 'stream': False,
                 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
                 'options': {'temperature': 0.3, 'num_predict': 220, 'num_ctx': OLLAMA_NUM_CTX}

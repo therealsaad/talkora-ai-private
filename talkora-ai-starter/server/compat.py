@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Annotated
 
 import httpx
+from server.model_provider import chat as model_chat
 from server.qwen_admission import qwen_slot
 from fastapi import APIRouter, Depends, HTTPException, Header
 from .voice_timing import timing_id, accepted_id
@@ -198,7 +199,7 @@ async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Hea
         raise HTTPException(503, 'Pilot accepts local Ollama only')
     try:
         async with qwen_slot(), httpx.AsyncClient(timeout=75) as client:
-            result = await client.post(url+'/api/chat',json={'model':ollama_model(),
+            result = await model_chat(client, url, json={'model':ollama_model(),
                 'stream':False,'format':'json','think':False,'keep_alive':OLLAMA_KEEP_ALIVE,
                 'options':{'temperature':0.2,'num_predict':350,'num_ctx':OLLAMA_NUM_CTX},
                 'messages':[{'role':'system','content':system},{'role':'user','content':req.studentMessage}]})
