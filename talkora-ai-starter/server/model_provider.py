@@ -54,10 +54,12 @@ def _strong_bridge_key() -> bool:
 
 def synthetic_cloud_candidate() -> bool:
     """Cloud inference in a dedicated synthetic-only staging environment."""
+    names = tuple(x.strip() for x in os.getenv("TALKORA_MODEL_PROVIDER_CHAIN", "ollama").split(","))
     return (
         _environment() == "staging"
         and os.getenv("TALKORA_CLOUD_RUNTIME_STAGE") == "synthetic"
         and os.getenv("TALKORA_PRODUCTION_VOICE_GUARD") != "true"
+        and names != ("ollama",)
     )
 
 
