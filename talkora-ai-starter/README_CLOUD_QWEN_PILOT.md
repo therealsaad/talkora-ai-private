@@ -28,8 +28,15 @@ transport failure, 408/429/5xx, not wrong verdicts or authentication failures.
 
 ## Railway setup
 
-Create a separate staging service from this repo, root directory
-`/talkora-ai-starter` (existing Dockerfile). Override start command:
+The supplied Railway candidate URL is
+`https://talkora-ai-private-production.up.railway.app`. **Do not assume it is
+running this pilot app merely because the hostname responds.** Verify the
+Railway service root directory is `/talkora-ai-starter`, its start command is
+the pilot command below, and its private pilot variables are configured. If
+that host currently runs `server.main:app`, keep it as the canonical brain and
+create a separate Railway staging service for this pilot. Create the staging
+service from this repo, root directory `/talkora-ai-starter` (existing Dockerfile).
+Override start command:
 
     python -m uvicorn server.cloud_pilot_app:app --host 0.0.0.0 --port 8002 --workers 1 --no-access-log
 
