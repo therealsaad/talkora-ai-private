@@ -10,7 +10,7 @@ from .runtime_config import local_ollama_url, ollama_model, CANONICAL_QWEN_MODEL
 from .qwen_warmup import warm_model
 from .qwen_admission import admission
 from .bridge_security import is_production
-from .model_provider import provider_chain, cloud_selected
+from .model_provider import provider_chain, synthetic_cloud_candidate
 
 
 def guard_enabled():
@@ -53,7 +53,7 @@ class BrainReadiness:
             return await model_loaded(client)
 
     async def check(self):
-        if self.draining or cloud_selected():
+        if self.draining or synthetic_cloud_candidate():
             return False
         async with self.lock:
             if monotonic() - self.checked >= 2:

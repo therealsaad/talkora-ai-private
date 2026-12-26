@@ -12,7 +12,7 @@ from server.compat import router as compat_router
 from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
 from server.qwen_warmup import warm_model
 import httpx
-from server.model_provider import chat as model_chat, capabilities, cloud_selected
+from server.model_provider import chat as model_chat, capabilities, cloud_selected, synthetic_cloud_candidate
 from server.qwen_admission import qwen_slot
 from server.brain_readiness import BrainReadiness, guard_enabled, validate_guard
 from fastapi import Depends, FastAPI, HTTPException
@@ -47,8 +47,8 @@ async def _startup_warmup():
 async def start_qwen_warmup():
     validate_guard()
     app.state.brain_readiness = BrainReadiness()
-    if cloud_selected():
-        return  # An isolated candidate is not release-ready.
+    if synthetic_cloud_candidate():
+        return  # Isolated synthetic staging is not the student-facing brain.
     if guard_enabled():
         app.state.qwen_warmup_task = asyncio.create_task(app.state.brain_readiness.recover())
         return
@@ -79,8 +79,8 @@ async def provider_capabilities():
 
 @app.post('/v1/brain/warmup', dependencies=[Depends(require_bridge_key)])
 async def brain_warmup():
-    if cloud_selected():
-        raise HTTPException(503, detail="Cloud candidate is not production-ready")
+    if synthetic_cloud_candidate():
+        raise HTTPException(503, detail="Synthetic cloud candidate is not student-ready")
     try:
         return await warm_model()
     except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
