@@ -12,17 +12,40 @@ The separate cloud_pilot_app is not a classroom backend.
 | Reliability | 1.11–1.14 | Ordered outage-only failover, bounded wall clock, existing admission, process-local cooldown, cancellation propagation, numeric-only usage/timing; no distributed quota or true cloud streaming |
 | Release | 1.15–1.20 | BLOCKED: provider terms and capacity, Node bridge/model agreement, deployment, hosted classroom acceptance, production certification |
 
-Cloud mode is currently **only for isolated synthetic staging**, not a production
-switch. Startup rejects cloud selection in production. A staging configuration
-must have a matching 32+ character bridge key, admission enabled, explicit models
-and credentials. It must never be connected to production student traffic or data.
-The authenticated provider-capabilities route reports configured candidates and
-explicitly denies certification. The existing production readiness route returns
-503 in cloud candidate mode; semantic capabilities do not impersonate the
-canonical Ollama model. Startup does not warm local Ollama in cloud staging.
-Use an isolated local staging runner to exercise server.main with synthetic
-curriculum turns (not the separate pilot). Do not deploy the candidate to the
-production Railway service.
+Cloud inference remains **disabled by default**. The provider chain defaults
+to `ollama`; the synthetic candidate path remains restricted to an isolated
+staging environment. A separate production candidate gate now exists, but it
+requires the production voice guard, bounded Qwen admission, a strong distinct
+bridge secret, an explicit local Ollama fallback, exact reviewed Mixlayer/Bytez
+model identities, and every approval below set to `YES`:
+
+- `TALKORA_CLOUD_STUDENT_TRAFFIC_ENABLED`
+- `TALKORA_CLOUD_PROVIDER_TERMS_APPROVED`
+- `TALKORA_CLOUD_CHILD_DATA_APPROVED`
+- `TALKORA_CLOUD_CAPACITY_APPROVED`
+- `TALKORA_CLOUD_CLASSROOM_ACCEPTANCE_APPROVED`
+- `TALKORA_CLOUD_SCHOOL_RELEASE_APPROVED`
+
+These settings are a manual release attestation, not evidence that the approvals
+have happened. The service still reports `cloudStudentReleaseCertified=false`
+and `remoteContextVerified=false`; remote context length, provider processing
+terms, child-data handling, sustained capacity and real classroom quality remain
+independently unverified. Never infer privacy from `store=false`.
+
+The canonical authenticated `/v1/brain/respond` route now uses the shared provider
+transport only when the production gate is fully satisfied. It sends a reduced
+curriculum/turn context to cloud providers rather than child names, avatar,
+saved memory, historical mistakes or conversation history. The learner's current
+utterance is still necessary for teaching and must not be sent until the school's
+provider/data-processing approvals are in place. Node retains authorization,
+curriculum validation, progress and memory ownership. Local Ollama remains the
+last-resort inference fallback. A valid negative verdict is never retried on a
+different provider; only retryable transport/upstream failures can fail over.
+
+Synthetic staging is still separate from production student release. Use an
+isolated staging runner with synthetic accounts to exercise the real engine
+routes, not the standalone `cloud_pilot_app`. Do not deploy a candidate to the
+live Railway service.
 
 ## Release evidence still required
 
@@ -43,3 +66,20 @@ production Railway service.
    get educator/privacy sign-off and capacity evidence, then separately approve
    production activation. No existing database, UI, curriculum or progress
    changes are required by this transport patch.
+
+
+## Current release blocker
+
+The code branch does not change Railway or Vercel. The live Node backend still
+needs a verified private AI service origin and the same existing 32+ character
+`TALKORA_SERVICE_KEY` on both services. Do not point
+`TALKORA_CLASS1_AI_URL` at the synthetic pilot host, and do not create or rotate
+a production key as part of this code change. Confirm the actual Railway AI
+service, private networking, model readiness, matching Node/Python model and
+provider settings before any live traffic.
+
+The Node repository must mirror the provider and approval values and verify the
+authenticated brain capability contract before declaring cloud voice-ready.
+Passing Python unit tests or synthetic provider cases is not production
+certification. Keep the existing local-Qwen/default configuration until the
+separate hosted classroom and school release review is complete.
