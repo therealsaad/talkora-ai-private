@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 import httpx
+from server.model_provider import chat as model_chat, cloud_selected
 from pydantic import BaseModel, ConfigDict, Field
 
 from .qwen_admission import qwen_slot
@@ -321,7 +322,7 @@ async def _request_model_verdict(messages: list[dict]) -> str:
     schema = {'type': 'object', 'properties': {'verdict': {'type': 'string', 'enum': list(VERDICTS)}},
               'required': ['verdict'], 'additionalProperties': False}
     async with qwen_slot(), httpx.AsyncClient(timeout=3.5, trust_env=False, follow_redirects=False) as client:
-        response = await client.post(url + '/api/chat', json={
+        response = await model_chat(client, url, cloud_allowed=True, json={
             'model': ollama_model(), 'stream': False, 'think': False, 'format': schema,
             'keep_alive': OLLAMA_KEEP_ALIVE,
             'options': {'temperature': 0, 'num_predict': 24, 'num_ctx': OLLAMA_NUM_CTX},
@@ -338,6 +339,6 @@ def semantic_capabilities() -> dict:
     for name, rows in REGISTRY_ROWS.items():
         canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
         registries[name] = {'count': len(rows), 'sha256': hashlib.sha256(canonical.encode('utf-8')).hexdigest()}
-    return {'version': VERSION, 'evaluationPolicy': EVALUATION_POLICY, 'model': ollama_model(), 'registries': registries,
+    return {'version': VERSION, 'evaluationPolicy': EVALUATION_POLICY, 'model': 'cloud-candidate-unverified' if cloud_selected() else ollama_model(), 'registries': registries,
             'enabledFlags': {flag: os.getenv(flag) == 'true' for flag in SEMANTIC_RUNTIME_FLAGS},
             'inferenceVerified': False, 'studentReleaseCertified': False}

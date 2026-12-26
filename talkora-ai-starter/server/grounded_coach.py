@@ -13,6 +13,7 @@ import unicodedata
 from typing import Annotated, Literal
 
 import httpx
+from server.model_provider import stream_chat, cloud_selected
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
@@ -186,11 +187,11 @@ class GroundedCoach:
         if address not in ("http://127.0.0.1:11434", "http://localhost:11434"):
             raise CoachingRejected("Local Ollama required")
         payload = build_prompt(context, language, transcript)
-        payload["stream"] = os.getenv("TALKORA_QWEN_NDJSON_ENABLED", "").lower() == "true"
+        payload["stream"] = not cloud_selected() and os.getenv("TALKORA_QWEN_NDJSON_ENABLED", "").lower() == "true"
 
         async def generate(client):
             timing = StreamTiming(perf_counter())
-            async with client.stream("POST", address + "/api/chat", json=payload) as response:
+            async with stream_chat(client, address, json=payload, cloud_allowed=True) as response:
                 response.raise_for_status()
                 if payload["stream"]:
                     message = validate_message(await collect_json_content(response, timing), language)
