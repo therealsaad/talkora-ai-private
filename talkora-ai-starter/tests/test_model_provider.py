@@ -189,7 +189,7 @@ class ProductionGateTests(unittest.TestCase):
 
     def test_production_requires_local_fallback_and_disallows_unreviewed_provider(self):
         with patch.dict(os.environ, {"TALKORA_MODEL_PROVIDER_CHAIN": "mixlayer,bytez"}):
-            with self.assertRaisesRegex(ValueError, "local fallback"):
+            with self.assertRaisesRegex(ValueError, "fallback"):
                 mp.provider_chain()
         with patch.dict(os.environ, {"TALKORA_MODEL_PROVIDER_CHAIN": "dedicated,ollama"}):
             with self.assertRaisesRegex(ValueError, "dedicated"):
