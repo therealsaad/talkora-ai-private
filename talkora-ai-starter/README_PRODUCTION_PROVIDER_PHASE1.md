@@ -1,6 +1,6 @@
 # Phase 1 — real teaching engine provider migration (candidate)
 
-Baseline: AI repository main 96a9562; application main 2b780cf. The existing
+Baseline: AI repository main `af04c99f`; application main `cfda72e0` (26 December 2026). The existing
 server.main routes and curriculum-specific answer validators remain in place.
 The separate cloud_pilot_app is not a classroom backend.
 
