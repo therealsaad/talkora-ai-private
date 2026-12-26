@@ -1,0 +1,114 @@
+[
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s01",
+    "pattern": "(?:blue (?:is the colour i like best|is my favorite color)|i (?:really like|prefer) blue|my (?:favourite colour|favorite color) would be blue)",
+    "positive": "i really like blue",
+    "negative": "my favourite colour is alex"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s02",
+    "pattern": "(?:i (?:really enjoy|really love|like) singing(?: songs)?|singing (?:is fun for me|makes me happy))",
+    "positive": "singing makes me happy",
+    "negative": "i enjoy singing with alex"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s03",
+    "pattern": "(?:i (?:really dislike|do not enjoy|cannot stand) loud music|loud music (?:bothers me|is not something i enjoy))",
+    "positive": "i do not enjoy loud music",
+    "negative": "i like loud music"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s04",
+    "pattern": "(?:i (?:like|love|really enjoy|prefer) cricket because (?:i find it fun|it makes me happy|it is (?:fun|exciting|interesting))|cricket is the sport i like best because it is fun)",
+    "positive": "i really enjoy cricket because i find it fun",
+    "negative": "i enjoy cricket because my friend alex plays"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s05",
+    "pattern": "(?:i (?:really enjoy|really like|prefer) listening to music|listening to music (?:makes me happy|is fun for me))",
+    "positive": "i really enjoy listening to music",
+    "negative": "i dislike listening to music"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s06",
+    "pattern": "(?:i (?:like|love|really enjoy) cartoons because (?:they make me laugh|they are funny|they make me happy)|cartoons make me laugh so i like them)",
+    "positive": "i really enjoy cartoons because they are funny",
+    "negative": "i like cartoons because alex watches them"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s07",
+    "pattern": "(?:art is the subject i like best|i (?:really like|prefer) art|my (?:favourite|favorite) subject would be art)",
+    "positive": "art is the subject i like best",
+    "negative": "my favourite subject is alex"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s08",
+    "pattern": "(?:i (?:like|love|really enjoy) painting because (?:i (?:like|love|enjoy) mixing (?:colours|colors)|it is creative)|painting is fun because i like colours)",
+    "positive": "i really enjoy painting because i like mixing colours",
+    "negative": "i love painting because my address is here"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s09",
+    "pattern": "(?:i (?:like|really like|love|enjoy|really enjoy|prefer|dislike|do not like) (?:cricket|football|soccer|tennis|badminton|basketball|swimming|hockey|running|cycling)|my (?:favourite|favorite) sport is (?:cricket|football|soccer|tennis|badminton|basketball|swimming|hockey|running|cycling)) because (?:it is (?:fun|exciting|interesting|creative|relaxing|challenging|tiring|difficult|beautiful)|it makes me (?:happy|think|laugh)|i (?:like|love|enjoy) (?:it|playing|drawing|reading|learning|numbers|experiments|colours|colors)|they (?:are fun|make me laugh)|i find it (?:fun|interesting|relaxing))",
+    "positive": "i really like badminton because it is exciting",
+    "negative": "i like alex because it is fun"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s10",
+    "pattern": "(?:i (?:like|really like|love|enjoy|really enjoy|prefer|dislike|do not like) (?:maths|mathematics|science|english|marathi|hindi|history|art|geography|music)|my (?:favourite|favorite) subject is (?:maths|mathematics|science|english|marathi|hindi|history|art|geography|music)) because (?:it is (?:fun|exciting|interesting|creative|relaxing|challenging|tiring|difficult|beautiful)|it makes me (?:happy|think|laugh)|i (?:like|love|enjoy) (?:it|playing|drawing|reading|learning|numbers|experiments|colours|colors)|they (?:are fun|make me laugh)|i find it (?:fun|interesting|relaxing))",
+    "positive": "i really enjoy history because it is interesting",
+    "negative": "i like cricket because it is fun"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s11",
+    "pattern": "(?:i (?:like|really like|love|enjoy|really enjoy|prefer|dislike|do not like) (?:red|blue|green|yellow|orange|pink|white|black|purple|brown|violet|grey|gray|teal)|my (?:favourite|favorite) (?:colour|color) is (?:red|blue|green|yellow|orange|pink|white|black|purple|brown|violet|grey|gray|teal)) because (?:it is (?:fun|exciting|interesting|creative|relaxing|challenging|tiring|difficult|beautiful)|it makes me (?:happy|think|laugh)|i (?:like|love|enjoy) (?:it|playing|drawing|reading|learning|numbers|experiments|colours|colors)|they (?:are fun|make me laugh)|i find it (?:fun|interesting|relaxing))",
+    "positive": "i really like teal because it is beautiful",
+    "negative": "i like alex because it is beautiful"
+  },
+  {
+    "lessonId": "spoken-v2-g04-l01",
+    "revision": "v1",
+    "stepId": "spoken-v2-g04-l01-s12",
+    "pattern": "(?:i (?:like|really like|love|enjoy|really enjoy|prefer|dislike|do not like) (?:reading|painting|drawing|chess|singing|dancing|gardening|cycling|swimming|music|crafts|origami|photography)|my (?:favourite|favorite) hobby is (?:reading|painting|drawing|chess|singing|dancing|gardening|cycling|swimming|music|crafts|origami|photography)) because (?:it is (?:fun|exciting|interesting|creative|relaxing|challenging|tiring|difficult|beautiful)|it makes me (?:happy|think|laugh)|i (?:like|love|enjoy) (?:it|playing|drawing|reading|learning|numbers|experiments|colours|colors)|they (?:are fun|make me laugh)|i find it (?:fun|interesting|relaxing))",
+    "positive": "i really enjoy origami because it is creative",
+    "negative": "i like my phone number because it is fun"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l01",
+    "revision": "v4-guided-draft",
+    "stepId": "spoken-v2-g01-l01-s07-t05",
+    "pattern": "(?:i (?:use|need) (?:a|my|the) (?:bag|backpack|schoolbag|satchel) (?:for|to carry) (?:my |school )?books|(?:a |my |the )?(?:bag|backpack|schoolbag|satchel) (?:holds|carries) (?:my |school )?books)",
+    "positive": "i use my backpack to carry school books",
+    "negative": "i use my phone to carry books"
+  },
+  {
+    "lessonId": "spoken-v2-g01-l02",
+    "revision": "v1-colours-guided-draft",
+    "stepId": "spoken-v2-g01-l02-s04-t03",
+    "pattern": "(?:i (?:think|would say) (?:it|this|that) is red|(?:it|this|that) (?:is|looks) (?:bright |light |dark )?red|the (?:card|colour|color) (?:is|looks) (?:bright |light |dark )?red)",
+    "positive": "i would say it is red",
+    "negative": "i would say it is blue"
+  }
+]

@@ -241,7 +241,7 @@ def test_calibration_is_fixed_synthetic_and_does_not_mutate_policy(monkeypatch, 
 
 def test_only_reviewed_exact_scopes_change_prompt_for_registered_expressions():
     from server.universal_semantic_answer import (
-        CONCISE_SCOPES, NEGATIVE_PROBES, UniversalSemanticRequest, VERSION,
+        CONCISE_SCOPES, LIKES_RUBRICS, NEGATIVE_PROBES, UniversalSemanticRequest, VERSION,
         concise_evaluation_messages, evaluation_messages, restored_evaluation_messages,
     )
     changed = set()
@@ -254,6 +254,13 @@ def test_only_reviewed_exact_scopes_change_prompt_for_registered_expressions():
             restored = restored_evaluation_messages(row, req)
             if scope in CONCISE_SCOPES:
                 assert actual == concise_evaluation_messages(row, req) and actual != restored
+                changed.add(scope)
+            elif scope in LIKES_RUBRICS:
+                assert actual != restored
+                data = json.loads(actual[1]['content'])
+                assert data['candidatePhrase'] == phrase
+                assert data['independent'] == row['independent']
+                assert data['examples'] == row['matches'] + row['candidates']
                 changed.add(scope)
             elif row.get('reviewedModel'):
                 assert actual != restored
@@ -269,7 +276,7 @@ def test_only_reviewed_exact_scopes_change_prompt_for_registered_expressions():
         ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s07-t05'),
         ('spoken-v2-g01-l02', 'v1-colours-guided-draft', 'spoken-v2-g01-l02-s04-t03'),
         ('spoken-v2-g01-l01', 'v4-guided-draft', 'spoken-v2-g01-l01-s13-t05'),
-    } | {('spoken-v2-g02-l03', 'v1', f'spoken-v2-g02-l03-s{i:02d}') for i in range(1, 11)}
+    } | {('spoken-v2-g02-l03', 'v1', f'spoken-v2-g02-l03-s{i:02d}') for i in range(1, 11)} | set(LIKES_RUBRICS)
 
 
 def test_composed_picture_phrases_are_scoped_and_model_authoritative(harness, monkeypatch):
