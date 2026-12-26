@@ -34,6 +34,8 @@ RUBRICS = {(row['lessonId'], row['revision'], row['stepId']): row
            for row in REGISTRY_ROWS['baseline']}
 LESSON_WIDE = {(row['lessonId'], row['revision'], row['stepId']): row
                for name in ('hello', 'colours', 'likes') for row in REGISTRY_ROWS[name]}
+LIKES_RUBRICS = {(row['lessonId'], row['revision'], row['stepId']): row
+                 for row in REGISTRY_ROWS['likes']}
 RUBRICS.update(LESSON_WIDE)
 REVIEWED_CURRICULUM = {(row['lessonId'], row['revision'], row['stepId']): row
                        for row in REGISTRY_ROWS['curriculum']}
@@ -254,7 +256,7 @@ def concise_evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> 
 
 
 def evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> list[dict]:
-    if rubric['lessonId'] == 'spoken-v2-g04-l01':
+    if (req.lessonId, req.revision, req.stepId) in LIKES_RUBRICS:
         # Opinion is not a fact test. In supported practice preserve the model
         # meaning; in independent practice allow a different valid preference.
         return [
