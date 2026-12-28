@@ -535,8 +535,8 @@ def test_qwen_semantic_intelligence_allows_safe_novel_wording_only_in_reviewed_s
         rejected = client.post(endpoint, json=intelligence_packet(
             'spoken-v2-g04-l01-s01', phrase), headers=headers)
         assert rejected.status_code == 422
-    assert client.post(endpoint, json=intelligence_packet(
-        'spoken-v2-g04-l01-s13', 'i enjoy blue the most'), headers=headers).status_code == 422
+    unknown_scope = dict(data, stepId='spoken-v2-g04-l01-s13')
+    assert client.post(endpoint, json=unknown_scope, headers=headers).status_code == 422
     assert len(calls) == count
 
     caps = client.get('/v2/brain/semantic-capabilities', headers=headers).json()
@@ -553,6 +553,8 @@ def test_semantic_intelligence_registry_is_loaded_and_fingerprinted(monkeypatch)
     assert len(INTELLIGENCE_SCOPES) == 14
     # Dynamic fingerprints mirror Node exactly: scoped registries appear only
     # when their corresponding feature flags are enabled.
+    monkeypatch.delenv('TALKORA_SEMANTIC_INTELLIGENCE_V2_ENABLED', raising=False)
+    monkeypatch.delenv('TALKORA_GRADE4_SEMANTIC_ENABLED', raising=False)
     baseline = semantic_capabilities()
     assert 'intelligence' not in baseline['registries']
     assert 'likes' not in baseline['registries']
