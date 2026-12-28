@@ -26,6 +26,15 @@ async def wait_for_count(client, key, count, timeout=2.0):
     raise AssertionError(f"Redis sorted set {key} did not reach {count} members")
 
 
+async def wait_for_entry(entered, count, timeout=2.0):
+    deadline = asyncio.get_running_loop().time() + timeout
+    while asyncio.get_running_loop().time() < deadline:
+        if len(entered) >= count:
+            return
+        await asyncio.sleep(0.01)
+    raise AssertionError(f"Expected {count} queue entries, received {entered!r}")
+
+
 def test_two_worker_admission_is_global_fifo_and_queue_bounded():
     async def run():
         client = Redis.from_url(REDIS_URL, decode_responses=True)
@@ -43,6 +52,7 @@ def test_two_worker_admission_is_global_fifo_and_queue_bounded():
                 await release[name].wait()
 
         active = asyncio.create_task(job(worker_a, "active"))
+        queued_a = queued_b = None
         try:
             await wait_for_count(client, worker_a.leases_key, 1)
             queued_a = asyncio.create_task(job(worker_b, "queued-a"))
@@ -55,11 +65,11 @@ def test_two_worker_admission_is_global_fifo_and_queue_bounded():
 
             assert await client.zcard(worker_b.leases_key) == 1
             release["active"].set()
-            await wait_for_count(client, worker_a.leases_key, 1)
+            await wait_for_entry(entered, 2)
             assert entered == ["active", "queued-a"]
 
             release["queued-a"].set()
-            await wait_for_count(client, worker_a.leases_key, 1)
+            await wait_for_entry(entered, 3)
             assert entered == ["active", "queued-a", "queued-b"]
 
             release["queued-b"].set()
@@ -69,7 +79,8 @@ def test_two_worker_admission_is_global_fifo_and_queue_bounded():
         finally:
             for event in release.values():
                 event.set()
-            await asyncio.gather(active, return_exceptions=True)
+            await asyncio.gather(*(t for t in (active, queued_a, queued_b) if t is not None),
+                                 return_exceptions=True)
             await client.delete(worker_a.leases_key, worker_a.queue_key,
                                 worker_a.sequence_key, worker_a.queue_expiry_key)
             await client.aclose()
