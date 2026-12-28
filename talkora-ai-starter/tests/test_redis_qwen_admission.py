@@ -188,3 +188,30 @@ def test_expired_owner_cannot_renew_after_capacity_is_reassigned():
 
     asyncio.run(run())
 
+
+def test_qwen_slot_uses_configured_distributed_gate_and_closes_cleanly(monkeypatch):
+    from server import qwen_admission
+
+    async def run():
+        monkeypatch.setenv('TALKORA_QWEN_DISTRIBUTED_ADMISSION_ENABLED', 'true')
+        monkeypatch.setenv('TALKORA_REDIS_URL', REDIS_URL)
+        monkeypatch.setenv('TALKORA_QWEN_MAX_ACTIVE', '1')
+        monkeypatch.setenv('TALKORA_QWEN_MAX_QUEUED', '1')
+        monkeypatch.setenv('TALKORA_QWEN_QUEUE_WAIT_MS', '200')
+        monkeypatch.setenv('TALKORA_QWEN_LEASE_MS', '5000')
+        monkeypatch.setenv('TALKORA_REDIS_QWEN_NAMESPACE', make_namespace())
+        try:
+            result = await qwen_admission.configure_distributed_admission()
+            assert result == {'enabled': True, 'coordination': 'redis-distributed'}
+            assert qwen_admission.admission_coordination() == 'redis-distributed'
+            assert qwen_admission._admission is None
+            async with qwen_admission.qwen_slot():
+                assert await qwen_admission._distributed_client.zcard(
+                    qwen_admission._distributed_admission.leases_key) == 1
+            assert await qwen_admission._distributed_client.zcard(
+                qwen_admission._distributed_admission.leases_key) == 0
+        finally:
+            await qwen_admission.close_distributed_admission()
+
+    asyncio.run(run())
+
