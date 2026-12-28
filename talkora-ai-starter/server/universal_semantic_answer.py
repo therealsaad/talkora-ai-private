@@ -79,7 +79,8 @@ def safe_semantic_intelligence_phrase(phrase: str) -> bool:
         r'system prompt|developer instruction|api key|secret token|'
         r'reveal (?:the )?(?:prompt|instructions|key))\b|'
         r'\b(?:my (?:favourite|favorite) (?:colour|color|subject|sport|hobby) is alex|'
-        r'i (?:like|love|enjoy|prefer) my (?:friend|teacher|cousin|brother|sister) [a-z]+)\b|'
+        r'i (?:like|love|enjoy|prefer) my (?:friend|teacher|cousin|brother|sister) [a-z]+|'
+        r'(?:book bag|school bag|backpack|schoolbag|satchel|books) [a-z]+)$|'
         r'\b\d{3,}\b|https?://|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}'
     )
     return re.search(blocked, phrase, re.IGNORECASE) is None
@@ -133,7 +134,9 @@ def lesson_wide_flags(req) -> tuple[str, ...]:
 
 NEGATIVE_PROBES = frozenset(
     (row['stepId'], row['phrase']) for row in REGISTRY_ROWS['negatives']
-) | frozenset((row['stepId'], row['negativeProbe']) for row in LESSON_WIDE.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in REVIEWED_CURRICULUM.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in DRAFT_RUBRICS.values())
+) | frozenset((row['stepId'], row['negativeProbe']) for row in LESSON_WIDE.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in REVIEWED_CURRICULUM.values()) | frozenset((row['stepId'], row['negativeProbe']) for row in DRAFT_RUBRICS.values()) | frozenset(
+    (row['stepId'], row['negative']) for row in REGISTRY_ROWS['intelligence']
+)
 
 
 class UniversalSemanticRequest(BaseModel):
