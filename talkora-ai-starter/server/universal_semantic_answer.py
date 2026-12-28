@@ -19,6 +19,7 @@ VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json',
                   'curriculum': 'semantic_curriculum_reviewed.json', 'drafts': 'universal_draft_practice.json',
+                  'likes': 'semantic-likes-lesson-wide.json',
                   'intelligence': 'semantic-intelligence-expressions.json'}
 # Authenticated readiness must expose effective feature switches, not secrets.
 SEMANTIC_RUNTIME_FLAGS = (
@@ -26,14 +27,15 @@ SEMANTIC_RUNTIME_FLAGS = (
     'TALKORA_SEMANTIC_EVALUATION_ENABLED', 'TALKORA_HELLO_LESSON_WIDE_ENABLED',
     'TALKORA_COLOURS_LESSON_WIDE_ENABLED', 'TALKORA_SEMANTIC_RECALL_ENABLED',
     'TALKORA_CLASS2_SEMANTIC_STAFF_ENABLED', 'TALKORA_CURRICULUM_SEMANTIC_STAFF_ENABLED',
-    'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'TALKORA_SEMANTIC_INTELLIGENCE_V2_ENABLED',
+    'TALKORA_SEMANTIC_NEGATIVE_PROBE_ENABLED', 'TALKORA_GRADE4_SEMANTIC_ENABLED',
+    'TALKORA_SEMANTIC_INTELLIGENCE_V2_ENABLED',
 )
 REGISTRY_ROWS = {name: json.loads(Path(__file__).with_name(filename).read_text(encoding='utf-8'))
                  for name, filename in REGISTRY_FILES.items()}
 RUBRICS = {(row['lessonId'], row['revision'], row['stepId']): row
            for row in REGISTRY_ROWS['baseline']}
 LESSON_WIDE = {(row['lessonId'], row['revision'], row['stepId']): row
-               for name in ('hello', 'colours') for row in REGISTRY_ROWS[name]}
+               for name in ('hello', 'colours', 'likes') for row in REGISTRY_ROWS[name]}
 RUBRICS.update(LESSON_WIDE)
 REVIEWED_CURRICULUM = {(row['lessonId'], row['revision'], row['stepId']): row
                        for row in REGISTRY_ROWS['curriculum']}
@@ -120,7 +122,9 @@ def lesson_wide_flags(req) -> tuple[str, ...]:
     row = LESSON_WIDE.get((req.lessonId, req.revision, req.stepId))
     if row is None:
         return ()
-    flag = 'TALKORA_COLOURS_LESSON_WIDE_ENABLED' if req.lessonId == 'spoken-v2-g01-l02' else 'TALKORA_HELLO_LESSON_WIDE_ENABLED'
+    flag = ('TALKORA_GRADE4_SEMANTIC_ENABLED' if req.lessonId.startswith('spoken-v2-g04-')
+            else 'TALKORA_COLOURS_LESSON_WIDE_ENABLED' if req.lessonId == 'spoken-v2-g01-l02'
+            else 'TALKORA_HELLO_LESSON_WIDE_ENABLED')
     return (flag,) + (
         ('TALKORA_SEMANTIC_RECALL_ENABLED',) if row['independent'] else ())
 
@@ -441,6 +445,10 @@ def semantic_capabilities() -> dict:
     # older running process. Restarting both services is still required.
     registries = {}
     for name, rows in REGISTRY_ROWS.items():
+        if name == 'likes' and os.getenv('TALKORA_GRADE4_SEMANTIC_ENABLED') != 'true':
+            continue
+        if name == 'intelligence' and os.getenv('TALKORA_SEMANTIC_INTELLIGENCE_V2_ENABLED') != 'true':
+            continue
         canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
         registries[name] = {'count': len(rows), 'sha256': hashlib.sha256(canonical.encode('utf-8')).hexdigest()}
     runtime = provider_capabilities()
