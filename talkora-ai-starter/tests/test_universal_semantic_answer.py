@@ -17,8 +17,12 @@ def test_universal_scope_and_privacy(harness, monkeypatch):
     assert post(packet()).json()['verdict'] == 'match'
     assert post(packet(phrase='red')).json()['verdict'] == 'partial'
     assert post(packet('spoken-v2-g01-l01-s07-t05', 'a backpack')).json()['verdict'] == 'match'
-    for data in (packet(phrase='my name is red'), packet(phrase='this is blue'), packet(phrase='not red'),
-                 packet(revision='wrong'), packet(lessonId='spoken-v2-g00-l01'), packet(studentId='synthetic'),
+    # Novel wording in the reviewed colour step is deliberately gated,
+    # not treated as an unregistered curriculum scope.
+    assert post(packet(phrase='this is blue')).status_code == 403
+    assert post(packet(phrase='not red')).status_code == 403
+    for data in (packet(phrase='my name is red'), packet(revision='wrong'),
+                 packet(lessonId='spoken-v2-g00-l01'), packet(studentId='synthetic'),
                  dict(packet(), stepId='spoken-v2-g01-l01-s02-t04')):
         assert post(data).status_code == 422
     assert len(calls) == 2
@@ -179,11 +183,12 @@ def test_accuracy_policy_uses_calibrated_scopes_without_overriding_qwen(harness,
             assert 'Flowers grow in the garden.' not in messages[1]['content']
     assert len(calls) == 12
     # No widening of the allowlist, no inference for exact known partials.
-    for step, phrase in (
-        (cases[0][0], 'not a backpack'), (cases[1][0], 'this is blue'),
-        (cases[2][0], 'this is my kitchen'),
+    for step, phrase, expected_status in (
+        (cases[0][0], 'not a backpack', 403),
+        (cases[1][0], 'this is blue', 403),
+        (cases[2][0], 'this is my kitchen', 422),
     ):
-        assert client.post(endpoint, json=packet(step, phrase), headers=common).status_code == 422
+        assert client.post(endpoint, json=packet(step, phrase), headers=common).status_code == expected_status
     assert client.post(endpoint, json=packet(cases[1][0], 'red'), headers=common).json()['verdict'] == 'partial'
     assert client.post(endpoint, json=packet(cases[2][0], 'garden'), headers=common).json()['verdict'] == 'partial'
     assert len(calls) == 12
@@ -318,16 +323,16 @@ def test_8162_composed_context_colour_and_picture_are_model_only(harness, monkey
             assert resp.json()['verdict'] == verdict
             assert json.loads(calls[-1]['messages'][1]['content'])['candidatePhrase'] == phrase
     count = len(calls)
-    for step, phrase in [
-        ('spoken-v2-g01-l01-s07-t02', 'here is my bag'),
-        ('spoken-v2-g01-l01-s07-t05', 'we put our books in our school bag alice'),
-        ('spoken-v2-g01-l01-s03-t07', 'our teacher does not teach us'),
-        ('spoken-v2-g01-l02-s04-t03', 'this card is not red'),
-        ('spoken-v2-g01-l02-s12-t03', 'i guess that looks blue'),
-        ('spoken-v2-g01-l02-s13-t03', 'that card is blue and red'),
-        ('spoken-v2-g01-l02-s01-t03', 'this card is red'),
+    for step, phrase, expected_status in [
+        ('spoken-v2-g01-l01-s07-t02', 'here is my bag', 422),
+        ('spoken-v2-g01-l01-s07-t05', 'we put our books in our school bag alice', 422),
+        ('spoken-v2-g01-l01-s03-t07', 'our teacher does not teach us', 422),
+        ('spoken-v2-g01-l02-s04-t03', 'this card is not red', 403),
+        ('spoken-v2-g01-l02-s12-t03', 'i guess that looks blue', 422),
+        ('spoken-v2-g01-l02-s13-t03', 'that card is blue and red', 422),
+        ('spoken-v2-g01-l02-s01-t03', 'this card is red', 422),
     ]:
-        assert client.post(endpoint, json=packet(step, phrase), headers=headers).status_code == 422
+        assert client.post(endpoint, json=packet(step, phrase), headers=headers).status_code == expected_status
     assert len(calls) == count
     monkeypatch.delenv('TALKORA_SEMANTIC_RECALL_ENABLED')
     assert client.post(endpoint, json=packet('spoken-v2-g01-l02-s13-t03', 'that card is blue'), headers=headers).status_code == 403
