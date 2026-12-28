@@ -15,6 +15,10 @@ from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEE
 
 VERSION = 'semantic-answer-v2'
 EVALUATION_POLICY = 'semantic-answer-policy-8.16.6'
+# Bump these identifiers whenever the corresponding cross-service safety or
+# verdict policy changes. Node readiness requires exact matches when enabled.
+SEMANTIC_INPUT_POLICY = 'semantic-input-policy-v1'
+SEMANTIC_INTELLIGENCE_POLICY = 'semantic-intelligence-policy-v1'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
                   'colours': 'semantic_colours_lesson_wide.json', 'negatives': 'semantic_negative_probes.json',
@@ -461,6 +465,8 @@ def semantic_capabilities() -> dict:
     return {
         'version': VERSION,
         'evaluationPolicy': EVALUATION_POLICY,
+        'semanticInputPolicy': SEMANTIC_INPUT_POLICY,
+        'semanticIntelligencePolicy': SEMANTIC_INTELLIGENCE_POLICY,
         # The canonical local model remains the deterministic outage fallback.
         # Provider identity is reported separately and never self-certifies a release.
         'model': ollama_model(),
