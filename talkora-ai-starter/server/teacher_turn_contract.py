@@ -148,7 +148,7 @@ async def semantic_answer(req: SemanticRequest):
 # V1 remains available for existing pilot clients. V2 requires an independently
 # registered rubric and a second opt-in; encouragement grants no assessment access.
 from .universal_semantic_answer import (UniversalSemanticRequest, resolve_rubric,
-    evaluate_universal_answer, lesson_wide_flags, semantic_capabilities, is_intelligence_scope)
+    evaluate_universal_answer, lesson_wide_flags, semantic_capabilities, is_intelligence_candidate)
 
 @router.get('/v2/brain/semantic-capabilities', dependencies=[Depends(require_bridge_key)])
 async def get_semantic_capabilities():
@@ -161,8 +161,8 @@ async def get_semantic_capabilities():
 async def universal_semantic_answer(req: UniversalSemanticRequest):
     flags = ('TALKORA_UNIVERSAL_SEMANTIC_ENABLED', 'TALKORA_SEMANTIC_EVALUATION_ENABLED',
              'TALKORA_GUIDED_QWEN_ENABLED')
-    intelligence_scope = is_intelligence_scope(req)
-    if intelligence_scope:
+    intelligence_candidate = is_intelligence_candidate(req)
+    if intelligence_candidate:
         flags += ('TALKORA_SEMANTIC_INTELLIGENCE_V2_ENABLED',)
     flags += lesson_wide_flags(req)
     flags += reviewed_staff_flags(req)
@@ -175,13 +175,13 @@ async def universal_semantic_answer(req: UniversalSemanticRequest):
         log.warning('Universal semantic service credential not configured')
         raise HTTPException(503, 'Teacher authentication required')
     try:
-        resolve_rubric(req, allow_intelligence=intelligence_scope)
+        resolve_rubric(req, allow_intelligence=intelligence_candidate)
     except ValueError:
         log.warning('Universal semantic registration rejected')
         raise HTTPException(422, 'Semantic expression not registered') from None
     try:
         verdict = await asyncio.wait_for(
-            evaluate_universal_answer(req, allow_intelligence=intelligence_scope), timeout=4)
+            evaluate_universal_answer(req, allow_intelligence=intelligence_candidate), timeout=4)
     except (TimeoutError, httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
         # Only the exception class/status, never its body, URL or learner phrase.
         status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
