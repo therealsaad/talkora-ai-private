@@ -46,11 +46,17 @@ if len(DRAFT_RUBRICS) != len(REGISTRY_ROWS['drafts']) or set(DRAFT_RUBRICS).inte
 if len({row['address'] for row in DRAFT_RUBRICS.values()}) != 95 or any(row['audience'] != 'staff-draft' for row in DRAFT_RUBRICS.values()):
     raise ValueError('Invalid universal draft coverage')
 
-INTELLIGENCE_SCOPES = frozenset(
-    (row['lessonId'], row['revision'], row['stepId']) for row in REGISTRY_ROWS['intelligence']
-)
+INTELLIGENCE_ROWS = {
+    (row['lessonId'], row['revision'], row['stepId']): row
+    for row in REGISTRY_ROWS['intelligence']
+}
+INTELLIGENCE_SCOPES = frozenset(INTELLIGENCE_ROWS)
 if len(INTELLIGENCE_SCOPES) != len(REGISTRY_ROWS['intelligence']):
     raise ValueError('Duplicate semantic intelligence scope')
+
+
+def intelligence_row(req: 'UniversalSemanticRequest') -> dict | None:
+    return INTELLIGENCE_ROWS.get((req.lessonId, req.revision, req.stepId))
 
 
 def is_intelligence_scope(req: 'UniversalSemanticRequest') -> bool:
@@ -81,6 +87,24 @@ def is_known_expression(rubric: dict, phrase: str) -> bool:
             or composed_colour_candidate(rubric, phrase)
             or composed_context_candidate(rubric, phrase)
             or composed_classroom_candidate(rubric, phrase))
+
+
+def is_intelligence_candidate(req: 'UniversalSemanticRequest') -> bool:
+    """Only an explicitly registered scope may admit a novel answer to Qwen."""
+    if not is_intelligence_scope(req):
+        return False
+    rubric = (RUBRICS.get((req.lessonId, req.revision, req.stepId))
+              or DRAFT_RUBRICS.get((req.lessonId, req.revision, req.stepId)))
+    if not rubric or is_known_expression(rubric, req.phrase):
+        return False
+    row = intelligence_row(req)
+    if not row:
+        return False
+    # Existing finite authored variants are explicitly known candidates. Other
+    # natural variants may be considered by Qwen only behind the same flag.
+    if re.fullmatch(row['pattern'], req.phrase):
+        return True
+    return safe_semantic_intelligence_phrase(req.phrase)
 
 
 def reviewed_staff_flags(req) -> tuple[str, ...]:
