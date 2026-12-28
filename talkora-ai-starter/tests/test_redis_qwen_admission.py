@@ -201,10 +201,14 @@ def test_qwen_slot_uses_configured_distributed_gate_and_closes_cleanly(monkeypat
         monkeypatch.setenv('TALKORA_QWEN_LEASE_MS', '5000')
         monkeypatch.setenv('TALKORA_REDIS_QWEN_NAMESPACE', make_namespace())
         try:
+            # Prove the distributed path bypasses the local gate, without
+            # depending on whether another unit test initialized that module.
+            monkeypatch.setattr(
+                qwen_admission, 'admission',
+                lambda: pytest.fail('distributed mode must not acquire a local semaphore'))
             result = await qwen_admission.configure_distributed_admission()
             assert result == {'enabled': True, 'coordination': 'redis-distributed'}
             assert qwen_admission.admission_coordination() == 'redis-distributed'
-            assert qwen_admission._admission is None
             async with qwen_admission.qwen_slot():
                 assert await qwen_admission._distributed_client.zcard(
                     qwen_admission._distributed_admission.leases_key) == 1
