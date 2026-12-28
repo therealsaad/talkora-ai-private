@@ -152,3 +152,28 @@ def test_redis_unavailable_fails_closed_without_local_fallback():
             await gate.acquire()
 
     asyncio.run(run())
+
+
+def test_expired_owner_cannot_renew_after_capacity_is_reassigned():
+    async def run():
+        client = Redis.from_url(REDIS_URL, decode_responses=True)
+        namespace = make_namespace()
+        crashed_worker = RedisQwenAdmission(client, active=1, queued=0, wait_ms=100,
+                                             lease_ms=5000, namespace=namespace)
+        replacement_worker = RedisQwenAdmission(client, active=1, queued=0, wait_ms=100,
+                                                 lease_ms=5000, namespace=namespace)
+        try:
+            stale = await crashed_worker.acquire()
+            await asyncio.sleep(5.2)
+            replacement = await replacement_worker.acquire()
+            assert await crashed_worker.renew(stale) is False
+            assert await client.zcard(crashed_worker.leases_key) == 1
+            await replacement_worker.release(replacement)
+            assert await client.zcard(crashed_worker.leases_key) == 0
+        finally:
+            await client.delete(crashed_worker.leases_key, crashed_worker.queue_key,
+                                crashed_worker.sequence_key, crashed_worker.queue_expiry_key)
+            await client.aclose()
+
+    asyncio.run(run())
+
