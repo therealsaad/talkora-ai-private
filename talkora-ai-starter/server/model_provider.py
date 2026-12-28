@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from .runtime_config import OLLAMA_NUM_CTX, local_ollama_url, ollama_model
+from .qwen_admission import admission_coordination
 
 LOG = logging.getLogger("uvicorn.error")
 ENDPOINTS = {
@@ -156,7 +157,7 @@ def capabilities():
         "cloudStudentReleaseCertified": False,
         "studentTrafficGateEnabled": production_cloud_candidate() and names != ("ollama",),
         "runtimeMode": mode,
-        "coordination": "process-local",
+        "coordination": admission_coordination(),
         "cloudStreaming": False,
     }
 

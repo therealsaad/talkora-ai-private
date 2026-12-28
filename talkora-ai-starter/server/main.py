@@ -13,7 +13,7 @@ from server.runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLA
 from server.qwen_warmup import warm_model
 import httpx
 from server.model_provider import chat as model_chat, capabilities, cloud_selected, synthetic_cloud_candidate
-from server.qwen_admission import qwen_slot
+from server.qwen_admission import qwen_slot, configure_distributed_admission, close_distributed_admission
 from server.brain_readiness import BrainReadiness, guard_enabled, validate_guard
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
@@ -46,6 +46,9 @@ async def _startup_warmup():
 @app.on_event('startup')
 async def start_qwen_warmup():
     validate_guard()
+    # Opt-in distributed admission is a hard startup dependency. Do not
+    # silently fall back to worker-local semaphores if Redis is unavailable.
+    app.state.qwen_admission = await configure_distributed_admission()
     app.state.brain_readiness = BrainReadiness()
     if synthetic_cloud_candidate():
         return  # Isolated synthetic staging is not the student-facing brain.
@@ -65,6 +68,7 @@ async def stop_qwen_warmup():
     if task is not None:
         task.cancel()
         await asyncio.gather(task, return_exceptions=True)
+    await close_distributed_admission()
 
 
 @app.get('/v1/brain/ready', dependencies=[Depends(require_bridge_key)])

@@ -71,3 +71,28 @@ def test_synthetic_concurrent_burst():
         assert gate.rejected == 34
         assert gate.active == gate.queued == 0
     asyncio.run(run())
+
+
+def test_distributed_mode_never_falls_back_to_worker_local_semaphore(monkeypatch):
+    from server.qwen_admission import QwenBusy, qwen_slot
+    monkeypatch.setenv('TALKORA_QWEN_DISTRIBUTED_ADMISSION_ENABLED', 'true')
+    monkeypatch.delenv('TALKORA_REDIS_URL', raising=False)
+
+    async def run():
+        with pytest.raises(QwenBusy):
+            async with qwen_slot():
+                pytest.fail('distributed mode must not use a local semaphore')
+
+    asyncio.run(run())
+
+
+def test_distributed_mode_requires_redis_at_startup(monkeypatch):
+    from server.qwen_admission import configure_distributed_admission
+    monkeypatch.setenv('TALKORA_QWEN_DISTRIBUTED_ADMISSION_ENABLED', 'true')
+    monkeypatch.delenv('TALKORA_REDIS_URL', raising=False)
+
+    async def run():
+        with pytest.raises(RuntimeError, match='TALKORA_REDIS_URL required'):
+            await configure_distributed_admission()
+
+    asyncio.run(run())
