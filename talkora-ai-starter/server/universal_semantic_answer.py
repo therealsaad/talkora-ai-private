@@ -333,9 +333,9 @@ def semantic_intelligence_messages(rubric: dict, req: UniversalSemanticRequest) 
     ]
 
 
-def evaluation_messages(rubric: dict, req: UniversalSemanticRequest) -> list[dict]:
-    if (is_intelligence_scope(req)
-            and not is_known_expression(rubric, req.phrase)):
+def evaluation_messages(rubric: dict, req: UniversalSemanticRequest, *,
+                        semantic_intelligence: bool = False) -> list[dict]:
+    if semantic_intelligence:
         return semantic_intelligence_messages(rubric, req)
     if (composed_classroom_candidate(rubric, req.phrase)
             and not any(req.phrase in rubric[key] for key in ('matches', 'candidates', 'partials'))):
@@ -419,7 +419,8 @@ async def evaluate_universal_answer(req: UniversalSemanticRequest, *, negative_p
                             allow_intelligence=allow_intelligence)
     if req.phrase in rubric['partials'] and not allow_intelligence:
         return 'partial'
-    return await _request_model_verdict(evaluation_messages(rubric, req))
+    return await _request_model_verdict(evaluation_messages(
+        rubric, req, semantic_intelligence=allow_intelligence and not negative_probe))
 
 
 async def _request_model_verdict(messages: list[dict]) -> str:
