@@ -17,11 +17,8 @@ def test_universal_scope_and_privacy(harness, monkeypatch):
     assert post(packet()).json()['verdict'] == 'match'
     assert post(packet(phrase='red')).json()['verdict'] == 'partial'
     assert post(packet('spoken-v2-g01-l01-s07-t05', 'a backpack')).json()['verdict'] == 'match'
-    # Novel wording in the reviewed colour step is deliberately gated,
-    # not treated as an unregistered curriculum scope.
-    assert post(packet(phrase='this is blue')).status_code == 403
-    assert post(packet(phrase='not red')).status_code == 403
-    for data in (packet(phrase='my name is red'), packet(revision='wrong'),
+    for data in (packet(phrase='my name is red'), packet(phrase='this is blue'),
+                 packet(phrase='not red'), packet(revision='wrong'),
                  packet(lessonId='spoken-v2-g00-l01'), packet(studentId='synthetic'),
                  dict(packet(), stepId='spoken-v2-g01-l01-s02-t04')):
         assert post(data).status_code == 422
@@ -184,8 +181,8 @@ def test_accuracy_policy_uses_calibrated_scopes_without_overriding_qwen(harness,
     assert len(calls) == 12
     # No widening of the allowlist, no inference for exact known partials.
     for step, phrase, expected_status in (
-        (cases[0][0], 'not a backpack', 403),
-        (cases[1][0], 'this is blue', 403),
+        (cases[0][0], 'not a backpack', 422),
+        (cases[1][0], 'this is blue', 422),
         (cases[2][0], 'this is my kitchen', 422),
     ):
         assert client.post(endpoint, json=packet(step, phrase), headers=common).status_code == expected_status
