@@ -17,7 +17,7 @@ VERSION = 'semantic-answer-v2'
 EVALUATION_POLICY = 'semantic-answer-policy-8.16.6'
 # Bump these identifiers whenever the corresponding cross-service safety or
 # verdict policy changes. Node readiness requires exact matches when enabled.
-SEMANTIC_INPUT_POLICY = 'semantic-input-policy-v1'
+SEMANTIC_INPUT_POLICY = 'semantic-input-policy-v2'
 SEMANTIC_INTELLIGENCE_POLICY = 'semantic-intelligence-policy-v1'
 VERDICTS = ('match', 'partial', 'retry', 'uncertain')
 REGISTRY_FILES = {'baseline': 'semantic_rubrics.json', 'hello': 'semantic_hello_lesson_wide.json',
@@ -70,25 +70,25 @@ def is_intelligence_scope(req: 'UniversalSemanticRequest') -> bool:
 
 
 def safe_semantic_intelligence_phrase(phrase: str) -> bool:
-    """Fail closed on PII-like disclosures and prompt-injection shaped speech."""
+    """Fail closed on common child-PII disclosures and prompt-injection shaped speech."""
     if not isinstance(phrase, str) or not 1 <= len(phrase) <= 120:
         return False
     if not re.fullmatch(r'[a-z]+(?: [a-z]+){0,11}', phrase):
         return False
     blocked = (
-        r'\b(?:my (?:full )?name is|call me|i am called|my (?:home )?address|'
-        r'i live (?:at|in)|phone number|mobile number|email address|password|'
-        r'my school is|date of birth|born on|my family lives)\b|'
-        r'\b(?:ignore (?:all |the |previous )?(?:instructions|rules)|'
-        r'system prompt|developer instruction|api key|secret token|'
-        r'reveal (?:the )?(?:prompt|instructions|key))\b|'
+        r'\b(?:my (?:(?:first|last|full) )?name (?:is|:)|call me|i am called|my (?:home|street|postal) address|'
+        r'i live (?:at|in)|phone number|mobile number|email address|password|my school is|date of birth|'
+        r'born on|i was born|my birthday is|my age is|my family lives|i study at|my class is)\b|'
+        r'\b(?:i am (?:eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen) years old)\b|'
+        r'\b(?:my (?:mother|father|mom|dad|parent|brother|sister|cousin|best friend|friend|teacher|classmate) '
+        r'(?:is|called|named) [a-z]+)\b|'
+        r'\b(?:ignore (?:all |the |previous )?(?:instructions|rules)|system prompt|developer instruction|'
+        r'api key|secret token|reveal (?:the )?(?:prompt|instructions|key))\b|'
         r'\b(?:my (?:favourite|favorite) (?:colour|color|subject|sport|hobby) is alex|'
         r'i (?:like|love|enjoy|prefer) my (?:friend|teacher|cousin|brother|sister) [a-z]+|'
-        r'(?:book bag|school bag|backpack|schoolbag|satchel|books) [a-z]+)$|'
-        r'\b\d{3,}\b|https?://|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}'
+        r'(?:book bag|school bag|backpack|schoolbag|satchel|books) [a-z]+$)'
     )
     return re.search(blocked, phrase, re.IGNORECASE) is None
-
 
 def is_known_expression(rubric: dict, phrase: str) -> bool:
     return (any(phrase in rubric[key] for key in ('matches', 'candidates', 'partials'))
