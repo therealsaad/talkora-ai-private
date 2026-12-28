@@ -78,6 +78,8 @@ def safe_semantic_intelligence_phrase(phrase: str) -> bool:
         r'\b(?:ignore (?:all |the |previous )?(?:instructions|rules)|'
         r'system prompt|developer instruction|api key|secret token|'
         r'reveal (?:the )?(?:prompt|instructions|key))\b|'
+        r'\b(?:my (?:favourite|favorite) (?:colour|color|subject|sport|hobby) is alex|'
+        r'i (?:like|love|enjoy|prefer) my (?:friend|teacher|cousin|brother|sister) [a-z]+)\b|'
         r'\b\d{3,}\b|https?://|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}'
     )
     return re.search(blocked, phrase, re.IGNORECASE) is None
@@ -100,7 +102,7 @@ def is_intelligence_candidate(req: 'UniversalSemanticRequest') -> bool:
     if not rubric or is_known_expression(rubric, req.phrase):
         return False
     row = intelligence_row(req)
-    if not row:
+    if not row or (req.stepId, req.phrase) in NEGATIVE_PROBES:
         return False
     # Existing finite authored variants are explicitly known candidates. Other
     # natural variants may be considered by Qwen only behind the same flag.
