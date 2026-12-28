@@ -48,10 +48,23 @@ The AI CI workflow now provides an isolated Redis 7 service to test:
 
 These tests validate the Python brain admission component only. They do not prove Railway networking, Redis availability/capacity, cross-region latency, Node-to-brain affinity, provider concurrency or school-scale performance.
 
-## Remaining Phase 4 work
+## Related Node runtime work and remaining Phase 4 gaps
 
-- Node has existing MongoDB-backed distributed HTTP rate limits; preserve them. It still needs a reviewed Redis client/lockfile change and shared distributed voice/session admission before multi-replica realtime voice can be considered safe.
-- Browser realtime tickets, recognition receipts, progressive audio tickets and the current Node voice admission maps are still process-local.
-- Redis deployment, ACLs, TLS, persistence/eviction policy, monitoring, failover and recovery rehearsal are not provisioned by this PR.
-- MongoDB atomic progress/idempotency, connection pool sizing, database indexes and session continuity across a brain restart remain separate work packages.
-- No live Redis endpoint, production environment, credential, student data, database, S3 object or deployed service was changed.
+The matching Node work is being developed separately in [Talkor PR #291](https://github.com/therealsaad/talkor/pull/291), stacked on its Phase 3 draft and also intentionally unmerged:
+
+- Node now has a Redis-backed global voice lease for guided HTTP turns and realtime speech sockets, with global/per-school/one-student capacity and lease renewal.
+- Node's one-use realtime tickets, guided recognition receipts, and guided/review/Colours progressive reply tickets use encrypted, scope-bound Redis state when the Node distributed-state flag is enabled. Lua consume is atomic, and issuing a replacement invalidates the older ticket for that exact scope.
+- MongoDB remains the source of truth for the student/session/progress records; Redis contains only opaque admission tokens or encrypted short-lived ticket payloads.
+- Node's separate Class 2 progressive audio/viseme stream handoff is still process-local. Its production release guard blocks multi-replica enablement while `TALKORA_PROGRESSIVE_SUPPORT_ENABLED=true`. The separate validated-audio prefetch is a best-effort cache; a cache miss must fall back to normal synthesis, never to lost progress or an unbound session.
+
+The remaining joint Phase 4 work is:
+
+1. Move the Class 2 progressive audio/viseme stream and cancellation coordination to a genuinely shared streaming transport, or keep it disabled for multi-replica classrooms.
+2. Complete the Map/Set inventory and classify remaining entries as request-local, worker-local caches or correctness-critical distributed state.
+3. Add dashboards/alerts for global active/queued/rejected/expired Qwen and voice leases without student IDs or transcripts.
+4. Measure MongoDB pool settings and indexes before changing them; do not increase pools until the deployed tier and replica connection budget are known.
+5. Provision Redis with approved TLS/ACLs, environment-specific namespaces, persistence/eviction policy, monitoring, failover and a recovery drill only through a separately authorized infrastructure change.
+
+The two draft PRs are code candidates, not evidence of a tested production Redis topology. The AI CI validates the Qwen admission component; the Node CI validates voice admission, ticket/receipt state and transactional learner progress. Neither certifies school-scale capacity, cross-region performance, provider limits or production release.
+
+No live Redis endpoint, production environment, credential, student data, database, S3 object or deployed service was changed.
