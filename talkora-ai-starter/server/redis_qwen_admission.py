@@ -19,7 +19,11 @@ _ACQUIRE = """
 local t = redis.call('TIME')
 local now = tonumber(t[1]) * 1000 + math.floor(tonumber(t[2]) / 1000)
 redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', now)
-redis.call('ZREMRANGEBYSCORE', KEYS[2], '-inf', now)
+local expired = redis.call('ZRANGEBYSCORE', KEYS[4], '-inf', now)
+for _, token in ipairs(expired) do
+  redis.call('ZREM', KEYS[2], token)
+  redis.call('ZREM', KEYS[4], token)
+end
 local leases = redis.call('ZCARD', KEYS[1])
 local queued = redis.call('ZCARD', KEYS[2])
 local max_active = tonumber(ARGV[1])
@@ -35,14 +39,15 @@ if not redis.call('ZSCORE', KEYS[2], token) then
     return -1
   end
   local sequence = redis.call('INCR', KEYS[3])
-  local score = now + queue_ttl + ((sequence % 1000) / 1000)
-  redis.call('ZADD', KEYS[2], 'NX', score, token)
+  redis.call('ZADD', KEYS[2], 'NX', sequence, token)
+  redis.call('ZADD', KEYS[4], now + queue_ttl, token)
 end
 local rank = redis.call('ZRANK', KEYS[2], token)
 leases = redis.call('ZCARD', KEYS[1])
 local available = max_active - leases
 if rank and rank < available then
   redis.call('ZREM', KEYS[2], token)
+  redis.call('ZREM', KEYS[4], token)
   redis.call('ZADD', KEYS[1], now + tonumber(ARGV[6]), token)
   return 1
 end
@@ -62,6 +67,7 @@ return 0
 _RELEASE = """
 redis.call('ZREM', KEYS[1], ARGV[1])
 redis.call('ZREM', KEYS[2], ARGV[1])
+redis.call('ZREM', KEYS[3], ARGV[1])
 return 1
 """
 
@@ -90,32 +96,47 @@ class RedisQwenAdmission:
         self.wait_ms = wait_ms
         self.lease_ms = lease_ms
         self.poll_ms = max(10, min(poll_ms, 100))
+        # Give all script keys one Redis Cluster hash slot. The caller can
+        # choose an environment-specific namespace via configuration.
+        if "{" not in namespace and "}" not in namespace:
+            namespace = namespace + ":{qwen}"
+        if namespace.count("{") != 1 or namespace.count("}") != 1 or namespace.index("{") > namespace.index("}"):
+            raise ValueError("Redis Qwen namespace must contain one valid hash tag")
         self.leases_key = namespace + ":leases"
         self.queue_key = namespace + ":queue"
         self.sequence_key = namespace + ":sequence"
+        self.queue_expiry_key = namespace + ":queue-expiry"
 
     async def acquire(self, *, warmup: bool = False) -> str:
         token = secrets.token_hex(24)
         deadline = monotonic() + self.wait_ms / 1000
         queue_ttl = max(self.wait_ms + 1_000, 2_000)
-        while True:
-            try:
-                result = int(await self.client.eval(
-                    _ACQUIRE, 3, self.leases_key, self.queue_key, self.sequence_key,
-                    self.active, self.queued, queue_ttl, token, "1" if warmup else "0",
-                    self.lease_ms,
-                ))
-            except (RedisError, OSError, TimeoutError, ValueError, TypeError):
-                raise RedisAdmissionBusy("Distributed Qwen admission unavailable") from None
-            if result == 1:
-                return token
-            if result < 0:
-                raise RedisAdmissionBusy("Distributed Qwen capacity full")
-            remaining = deadline - monotonic()
-            if remaining <= 0:
-                await self.release(token)
-                raise RedisAdmissionBusy("Distributed Qwen queue wait expired")
-            await asyncio.sleep(min(self.poll_ms / 1000, remaining))
+        try:
+            while True:
+                try:
+                    result = int(await self.client.eval(
+                        _ACQUIRE, 4, self.leases_key, self.queue_key, self.sequence_key,
+                        self.queue_expiry_key, self.active, self.queued, queue_ttl, token,
+                        "1" if warmup else "0", self.lease_ms,
+                    ))
+                except (RedisError, OSError, TimeoutError, ValueError, TypeError):
+                    raise RedisAdmissionBusy("Distributed Qwen admission unavailable") from None
+                if result == 1:
+                    return token
+                if result < 0:
+                    raise RedisAdmissionBusy("Distributed Qwen capacity full")
+                remaining = deadline - monotonic()
+                if remaining <= 0:
+                    await self.release(token)
+                    raise RedisAdmissionBusy("Distributed Qwen queue wait expired")
+                await asyncio.sleep(min(self.poll_ms / 1000, remaining))
+    
+            # Cancellation must remove its queued token immediately. Otherwise a
+            # disconnected HTTP request occupies a queue slot until expiry.
+            
+        except asyncio.CancelledError:
+            await asyncio.shield(self.release(token))
+            raise
 
     async def renew(self, token: str) -> bool:
         try:
@@ -127,7 +148,7 @@ class RedisQwenAdmission:
     async def release(self, token: str) -> None:
         try:
             await self.client.eval(
-                _RELEASE, 2, self.leases_key, self.queue_key, token)
+                _RELEASE, 3, self.leases_key, self.queue_key, self.queue_expiry_key, token)
         except (RedisError, OSError, TimeoutError, ValueError, TypeError):
             # Lease expiry is the crash/network-partition recovery mechanism.
             LOG.warning("Qwen distributed lease release deferred to expiry")
@@ -168,6 +189,7 @@ def make_redis_client(url: str):
         socket_timeout=1.0,
         health_check_interval=30,
         retry_on_timeout=False,
+        max_connections=64,
     )
 
 
