@@ -119,6 +119,12 @@ async def configure_distributed_admission():
     url = os.getenv("TALKORA_REDIS_URL", "").strip()
     if not url:
         raise RuntimeError("TALKORA_REDIS_URL required for distributed Qwen admission")
+    environment=(os.getenv("TALKORA_ENV") or os.getenv("ENVIRONMENT") or
+                 os.getenv("NODE_ENV") or "development").strip().lower()
+    if environment=="production" and url.startswith("redis://") and os.getenv("TALKORA_REDIS_PRIVATE_NETWORK_APPROVED")!="YES":
+        raise RuntimeError("Production Redis requires TLS or explicit private-network approval")
+    if environment=="production" and not os.getenv("TALKORA_REDIS_QWEN_NAMESPACE","").strip():
+        raise RuntimeError("Production requires an explicit Qwen Redis namespace")
     client = make_redis_client(url)
     try:
         await client.ping()
