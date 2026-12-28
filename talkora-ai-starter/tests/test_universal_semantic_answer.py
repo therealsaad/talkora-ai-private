@@ -118,6 +118,8 @@ def test_colours_recall_and_registry_capabilities(harness, monkeypatch):
     result = client.get(cap, headers=common).json()
     assert result == semantic_capabilities()
     assert result['evaluationPolicy'] == 'semantic-answer-policy-8.16.6'
+    assert result['semanticInputPolicy'] == 'semantic-input-policy-v1'
+    assert result['semanticIntelligencePolicy'] == 'semantic-intelligence-policy-v1'
     assert result['registries']['colours']['count'] == 36
     assert result['enabledFlags']['TALKORA_UNIVERSAL_SEMANTIC_ENABLED'] is True
     assert result['enabledFlags']['TALKORA_COLOURS_LESSON_WIDE_ENABLED'] is False
