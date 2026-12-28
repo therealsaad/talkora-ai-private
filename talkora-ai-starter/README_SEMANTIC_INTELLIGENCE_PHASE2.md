@@ -15,7 +15,7 @@ The new path is restricted to the mirrored reviewed semantic intelligence regist
 - `semantic-intelligence-expressions.json`: 14 Grade 4 “Likes” step/revision entries.
 - `semantic-likes-lesson-wide.json`: 12 Grade 4 lesson-wide rubric entries.
 
-The Python process loads and fingerprints both registries. The conditional fingerprints are exposed through the authenticated semantic-capabilities response only when their matching feature flags are on. Node compares them against its own exact loaded files.
+The Python process loads and fingerprints both registries. The conditional fingerprints are exposed through the authenticated semantic-capabilities response only when their matching feature flags are on. Node compares them against its own exact loaded files and also requires matching `semanticInputPolicy` and `semanticIntelligencePolicy` versions whenever the corresponding Phase 2 gates are requested.
 
 For a phrase already covered by an exact, finite or composed expression, existing validation remains in force. For a safe, unfamiliar phrase on an exact intelligence scope, Python may use the separate V2 approval flag and a meaning-based teaching rubric. The learner phrase is untrusted data, never an instruction. Python returns one verdict object and does not generate feedback, update memory, award XP or set mastery.
 
