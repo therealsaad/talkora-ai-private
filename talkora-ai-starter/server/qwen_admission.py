@@ -99,6 +99,12 @@ def distributed_admission_enabled() -> bool:
     return os.getenv("TALKORA_QWEN_DISTRIBUTED_ADMISSION_ENABLED") == "true"
 
 
+def admission_coordination() -> str:
+    if not distributed_admission_enabled():
+        return "process-local"
+    return "redis-distributed" if _distributed_admission is not None else "redis-unavailable"
+
+
 async def configure_distributed_admission():
     """Connect and verify Redis before this worker accepts brain traffic.
 
