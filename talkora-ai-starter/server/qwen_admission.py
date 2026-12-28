@@ -129,6 +129,10 @@ async def configure_distributed_admission():
     client = make_redis_client(url)
     try:
         await client.ping()
+        # Verify EVAL permission before accepting requests; ACL errors should
+        # be caught at startup, not on the first learner turn.
+        if int(await client.eval("return 1", 0)) != 1:
+            raise RuntimeError("Redis Qwen script preflight failed")
         gate = RedisQwenAdmission(
             client,
             active=bounded_int("TALKORA_QWEN_MAX_ACTIVE", 1, 1, 32),
