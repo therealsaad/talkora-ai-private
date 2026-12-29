@@ -32,7 +32,7 @@ SYSTEM = (ROOT / 'prompts/miss_julie.txt').read_text(encoding='utf-8')
 OLLAMA_URL = ollama_url()
 MODEL = ollama_model()
 app = FastAPI(title='Talkora Miss Julie AI Prototype',
-              **({'docs_url': None, 'redoc_url': None, 'openapi_url': None} if guard_enabled() else {}))
+              **({'docs_url': None, 'redoc_url': None, 'openapi_url': None} if guard_enabled() or synthetic_cloud_candidate() else {}))
 app.include_router(compat_router)
 
 
@@ -103,6 +103,9 @@ class ChatResponse(BaseModel):
 
 @app.get('/health')
 def health():
+    if synthetic_cloud_candidate():
+        return {'status': 'ok', 'runtimeMode': 'synthetic-canonical-staging',
+                'studentReleaseCertified': False}
     return {'status': 'ok', 'model': MODEL, 'levels': list(LESSONS)}
 
 @app.post('/chat', response_model=ChatResponse,

@@ -100,6 +100,12 @@ def provider_chain():
     if staging:
         if not _strong_bridge_key() or os.getenv("TALKORA_QWEN_ADMISSION_ENABLED") != "true":
             raise ValueError("Synthetic cloud staging requires bridge authentication and bounded admission")
+        if (os.getenv("TALKORA_CLOUD_STUDENT_TRAFFIC_ENABLED", "NO").upper() != "NO"
+                or os.getenv("TALKORA_CLOUD_PILOT_ENABLED", "NO").upper() != "NO"
+                or os.getenv("TALKORA_ENABLE_EXPERIMENTAL_CHAT", "false").lower() != "false"):
+            raise ValueError("Synthetic canonical staging must disable student traffic, the separate pilot and experimental chat")
+        if os.getenv("TALKORA_SERVICE_KEY", "").strip() == os.getenv("TALKORA_CLOUD_PILOT_KEY", "").strip():
+            raise ValueError("Synthetic canonical staging requires a distinct bridge key")
     if production:
         if names[-1] != "ollama" or "dedicated" in names:
             raise ValueError("Production cloud inference requires the canonical local Ollama fallback")

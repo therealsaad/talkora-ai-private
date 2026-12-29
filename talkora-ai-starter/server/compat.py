@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Annotated
 
 import httpx
-from server.model_provider import chat as model_chat, cloud_selected
+from server.model_provider import chat as model_chat
 from server.qwen_admission import qwen_slot
 from fastapi import APIRouter, Depends, HTTPException, Header
 from .voice_timing import timing_id, accepted_id
@@ -232,8 +232,9 @@ async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Hea
                       'hintLevel':req.hintLevel},ensure_ascii=False)
     )
     url = ollama_url()
-    cloud_mode = cloud_selected()
-    messages = cloud_safe_brain_messages(req, lesson, language) if cloud_mode else [
+    # This remaining compatibility branch serves only KG. Keep its established
+    # inference path local; cloud candidates for older classes must not reroute KG.
+    messages = [
         {'role':'system','content':system},
         {'role':'user','content':req.studentMessage},
     ]
@@ -241,7 +242,7 @@ async def brain_respond(req: BrainRequest, latency_id: Annotated[str | None, Hea
         raise HTTPException(503, 'Pilot accepts local Ollama only')
     try:
         async with qwen_slot(), httpx.AsyncClient(timeout=75) as client:
-            result = await model_chat(client, url, cloud_allowed=cloud_mode, json={'model':ollama_model(),
+            result = await model_chat(client, url, cloud_allowed=False, json={'model':ollama_model(),
                 'stream':False,'format':'json','think':False,'keep_alive':OLLAMA_KEEP_ALIVE,
                 'options':{'temperature':0.2,'num_predict':350,'num_ctx':OLLAMA_NUM_CTX},
                 'messages':messages})

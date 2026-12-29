@@ -93,3 +93,11 @@ authenticated brain capability contract before declaring cloud voice-ready.
 Passing Python unit tests or synthetic provider cases is not production
 certification. Keep the existing local-Qwen/default configuration until the
 separate hosted classroom and school release review is complete.
+
+## Protected canonical Railway staging (no learner data)
+
+Use a separate staging service/environment, not the currently live backend or standalone pilot. Source this PR branch, root `/talkora-ai-starter`, port 8002, health path `/health`. Start `python -m server.launch --host 0.0.0.0 --port 8002`. Keep access restricted and use a new staging-only bridge key, never a production or pilot key. Do not copy MongoDB, S3 or student credentials to this service.
+
+Set `TALKORA_ENV=staging`, `TALKORA_CLOUD_RUNTIME_STAGE=synthetic`, `TALKORA_PRODUCTION_VOICE_GUARD=false`, `TALKORA_QWEN_ADMISSION_ENABLED=true`, `TALKORA_CLOUD_STUDENT_TRAFFIC_ENABLED=NO`, `TALKORA_CLOUD_PILOT_ENABLED=NO`, `TALKORA_ENABLE_EXPERIMENTAL_CHAT=false`, an explicit cloud-only provider chain, the verified provider model IDs and rotated provider credentials. Keep all production approval flags off. A cloud-only staging chain needs no local Ollama process. Enable only the existing synthetic curriculum test flags needed for the acceptance case. This does not authorize use of real child data.
+
+Check /health for runtimeMode=synthetic-canonical-staging. With the staging bridge key, check /v1/brain/provider-capabilities and the existing authenticated semantic and teaching routes using only authored synthetic examples. /v1/brain/ready must remain 503 in staging; wrong/missing key must be rejected. Record real provider/model and timing, not transcripts or credentials. Do not point production Node to this service. The KG compatibility branch continues to use its existing local inference path. In production the current gate still requires a reachable hosted loopback Ollama fallback and independent provider, privacy, capacity and classroom evidence; cloud-only staging is not a production readiness claim.

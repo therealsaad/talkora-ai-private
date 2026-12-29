@@ -22,6 +22,8 @@ def validate_guard():
     if ollama_model() != CANONICAL_QWEN_MODEL:
         raise RuntimeError("Voice runtime requires the approved Qwen model qwen3:4b-instruct")
     if not guard_enabled():
+        if synthetic_cloud_candidate():
+            admission()  # validate bounded staging limits without touching local Ollama
         return
     if len(os.getenv("TALKORA_SERVICE_KEY", "").strip()) < 32:
         raise RuntimeError("Voice guard requires a strong bridge secret")
