@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from server.model_provider import chat as model_chat
+from server.model_provider import chat as model_chat, cloud_selected
 from server.qwen_admission import qwen_slot
 from fastapi import HTTPException
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
@@ -282,7 +282,7 @@ async def query_qwen(target: str | None, transcript: str, observed: bool | None,
     try:
         # Keep voice-first lessons responsive if local Ollama is busy or cold.
         async with qwen_slot(), httpx.AsyncClient(timeout=3.0) as client:
-            result = await model_chat(client, url, json={
+            result = await model_chat(client, url, cloud_allowed=cloud_selected(), json={
                 'model':model, 'stream':False, 'format':'json', 'think':False, 'keep_alive':OLLAMA_KEEP_ALIVE,
                 'options':{'temperature':0.0,'num_predict':64,'num_ctx':OLLAMA_NUM_CTX},
                 'messages':[{'role':'system','content':SYSTEM_INSTRUCTIONS},

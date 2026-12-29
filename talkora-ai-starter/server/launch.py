@@ -34,9 +34,13 @@ def main(argv=None):
     if not 1 <= args.port <= 65535:
         parser.error("Invalid port")
     # Non-loopback bind is for an explicitly protected container/private network.
-    if args.host != "127.0.0.1" and (os.getenv("TALKORA_ENV") != "production"
-            or os.getenv("TALKORA_PRODUCTION_VOICE_GUARD") != "true"):
-        parser.error("Non-loopback binding requires production voice guard")
+    from .model_provider import synthetic_cloud_candidate
+    production_bind = (os.getenv("TALKORA_ENV") == "production"
+                       and os.getenv("TALKORA_PRODUCTION_VOICE_GUARD") == "true")
+    # Staging may bind on a protected host only with the strict synthetic
+    # canonical configuration; _check_config still validates key and admission.
+    if args.host != "127.0.0.1" and not (production_bind or synthetic_cloud_candidate()):
+        parser.error("Non-loopback binding requires production voice guard or authenticated synthetic canonical staging")
     try:
         asyncio.run(_check_config())
     except (ValueError, RuntimeError):

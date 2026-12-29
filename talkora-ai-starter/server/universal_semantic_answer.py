@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 import httpx
-from server.model_provider import chat as model_chat, cloud_selected
+from server.model_provider import chat as model_chat, capabilities as provider_capabilities
 from pydantic import BaseModel, ConfigDict, Field
 
 from .qwen_admission import qwen_slot
@@ -339,6 +339,21 @@ def semantic_capabilities() -> dict:
     for name, rows in REGISTRY_ROWS.items():
         canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
         registries[name] = {'count': len(rows), 'sha256': hashlib.sha256(canonical.encode('utf-8')).hexdigest()}
-    return {'version': VERSION, 'evaluationPolicy': EVALUATION_POLICY, 'model': 'cloud-candidate-unverified' if cloud_selected() else ollama_model(), 'registries': registries,
-            'enabledFlags': {flag: os.getenv(flag) == 'true' for flag in SEMANTIC_RUNTIME_FLAGS},
-            'inferenceVerified': False, 'studentReleaseCertified': False}
+    runtime = provider_capabilities()
+    return {
+        'version': VERSION,
+        'evaluationPolicy': EVALUATION_POLICY,
+        # The canonical local model remains the deterministic outage fallback.
+        # Provider identity is reported separately and never self-certifies a release.
+        'model': ollama_model(),
+        'providerChain': runtime['providerChain'],
+        'primaryProvider': runtime['primaryProvider'],
+        'primaryModel': runtime['primaryModel'],
+        'runtimeMode': runtime['runtimeMode'],
+        'studentTrafficGateEnabled': runtime['studentTrafficGateEnabled'],
+        'remoteContextVerified': False,
+        'registries': registries,
+        'enabledFlags': {flag: os.getenv(flag) == 'true' for flag in SEMANTIC_RUNTIME_FLAGS},
+        'inferenceVerified': False,
+        'studentReleaseCertified': False,
+    }

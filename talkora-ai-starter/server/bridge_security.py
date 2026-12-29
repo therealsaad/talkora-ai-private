@@ -33,5 +33,6 @@ async def require_bridge_key(request: Request) -> None:
 
 async def require_experimental_chat_approval() -> None:
     # /chat is a developer research endpoint, not the canonical student route.
-    if is_production() and os.getenv("TALKORA_ENABLE_EXPERIMENTAL_CHAT", "").lower() != "true":
+    if ((os.getenv("TALKORA_ENV") or "").strip().lower() == "staging"
+            or (is_production() and os.getenv("TALKORA_ENABLE_EXPERIMENTAL_CHAT", "").lower() != "true")):
         raise HTTPException(404, "Not found")

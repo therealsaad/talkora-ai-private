@@ -7,7 +7,7 @@ import re
 import os
 import json
 import httpx
-from server.model_provider import chat as model_chat
+from server.model_provider import chat as model_chat, cloud_selected
 from server.qwen_admission import qwen_slot
 from typing import Any
 from .runtime_config import ollama_url, ollama_model, OLLAMA_NUM_CTX, OLLAMA_KEEP_ALIVE
@@ -315,8 +315,8 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
         'response_quality': teacher_decision['quality'],
         # History is only context, never proof of mastery or an instruction.
         # Keep it short and local to the current authenticated conversation.
-        'recent_dialogue': [item[:160] for item in (history or [])[-6:]
-                            if isinstance(item, str)],
+        'recent_dialogue': ([] if cloud_selected() else [item[:160] for item in (history or [])[-6:]
+                            if isinstance(item, str)]),
     }
     if teaching_context:
         from .lesson_teaching import teaching_prompt_data
@@ -331,7 +331,7 @@ async def first_day_qwen_coach(language: str, title: str, question: str,
     try:
         # A cold GPU must never hold the child's microphone turn for ten seconds.
         async with qwen_slot(), httpx.AsyncClient(timeout=1.8) as client:
-            reply = await model_chat(client, address, json={
+            reply = await model_chat(client, address, cloud_allowed=cloud_selected(), json={
                 'model': ollama_model(),
                 'stream': False, 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
                 'options': {'temperature': 0.35, 'num_predict': 140, 'num_ctx': OLLAMA_NUM_CTX},
@@ -392,7 +392,7 @@ async def first_day_qwen_qa(language: str, title: str, question: str, transcript
                        'student_words': transcript[:230], 'approved_model': model}, ensure_ascii=False)
     try:
         async with qwen_slot(), httpx.AsyncClient(timeout=6.0) as client:
-            reply = await model_chat(client, address, json={
+            reply = await model_chat(client, address, cloud_allowed=cloud_selected(), json={
                 'model': ollama_model(),
                 'stream': False, 'format': 'json', 'think': False, 'keep_alive': OLLAMA_KEEP_ALIVE,
                 'options': {'temperature': 0, 'num_predict': 90, 'num_ctx': OLLAMA_NUM_CTX},
