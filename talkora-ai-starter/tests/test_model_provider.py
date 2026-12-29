@@ -69,6 +69,38 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(json.loads(r.json()["message"]["content"])["verdict"], "match")
         self.assertEqual(seen, ["mixlayer.ai", "api.bytez.com"])
 
+    async def test_rate_limit_honours_cooldown_without_leaking_headers(self):
+        seen = []
+        def handler(req):
+            seen.append(req.url.host)
+            if req.url.host == "mixlayer.ai":
+                return httpx.Response(429, headers={"Retry-After": "12"})
+            return result(req, "Qwen/test-bytez")
+        with patch.object(mp, "monotonic", return_value=100), self.assertLogs(mp.LOG, level="WARNING") as log:
+            await self.run_request(handler)
+            await self.run_request(handler)
+        self.assertEqual(seen, ["mixlayer.ai", "api.bytez.com", "api.bytez.com"])
+        self.assertEqual(mp._circuits["mixlayer"], (1, 112))
+        self.assertIn("upstreamStatus=429", "\n".join(log.output))
+        self.assertIn("retryAfterSeconds=12", "\n".join(log.output))
+
+    async def test_permanent_provider_error_logged_without_body_and_no_failover(self):
+        seen = []
+        def handler(req):
+            seen.append(req.url.host)
+            return httpx.Response(404, text="private upstream diagnostic", headers={"Retry-After": "not a number"})
+        with self.assertLogs(mp.LOG, level="WARNING") as log, self.assertRaises(mp.ProviderUnavailable) as exc:
+            await self.run_request(handler)
+        self.assertEqual(seen, ["mixlayer.ai"])
+        self.assertEqual(exc.exception.upstream_status, 404)
+        self.assertIn("upstreamStatus=404", "\n".join(log.output))
+        self.assertNotIn("private upstream diagnostic", "\n".join(log.output))
+
+    def test_retry_after_rejects_untrusted_values(self):
+        for value in (None, "", "1.2", "-3", "private", "１２", "123456"):
+            self.assertIsNone(mp.retry_after_seconds(value))
+        self.assertEqual(mp.retry_after_seconds("12"), 12)
+
     async def test_no_failover_on_wrong_identity_or_invalid_json(self):
         for model, raw in (("wrong", "{}"), ("Qwen/test-mixlayer", '{"verdict":"match","verdict":"retry"}')):
             seen = []

@@ -35,9 +35,18 @@ class Provider:
 
 
 class ProviderUnavailable(httpx.RequestError):
-    def __init__(self, reason, retryable=False):
+    def __init__(self, reason, retryable=False, *, upstream_status=None, retry_after=None):
         super().__init__(reason)
         self.retryable = retryable
+        self.upstream_status = upstream_status
+        self.retry_after = retry_after
+
+
+def retry_after_seconds(value):
+    """Accept only a bounded numeric Retry-After; never log arbitrary headers."""
+    if not value or len(value) > 5 or not value.isascii() or not value.isdecimal():
+        return None
+    return min(int(value), 86400)
 
 
 def _environment() -> str:
@@ -219,7 +228,12 @@ async def cloud_request(client, spec, source):
         async with client.stream("POST", spec.url, headers=headers, json=payload, follow_redirects=False) as response:
             status = response.status_code
             if status != 200:
-                raise ProviderUnavailable("upstream_status", status in (408, 429) or 500 <= status < 600)
+                raise ProviderUnavailable(
+                    "upstream_status", status in (408, 429) or 500 <= status < 600,
+                    upstream_status=status,
+                    retry_after=retry_after_seconds(response.headers.get("retry-after"))
+                    if status == 429 else None,
+                )
             wire = bytearray()
             async for chunk in response.aiter_bytes():
                 if len(wire) + len(chunk) > MAX_WIRE:
@@ -277,11 +291,21 @@ async def chat(client, address, *, json, cloud_allowed=False):
                     _circuits.pop(name, None)
                     return result
                 except (ProviderUnavailable, TimeoutError) as exc:
-                    if isinstance(exc, ProviderUnavailable) and not exc.retryable:
+                    status = exc.upstream_status if isinstance(exc, ProviderUnavailable) else None
+                    retry_after = exc.retry_after if isinstance(exc, ProviderUnavailable) else None
+                    retryable = not isinstance(exc, ProviderUnavailable) or exc.retryable
+                    LOG.warning("Model inference unavailable provider=%s upstreamStatus=%s retryable=%s retryAfterSeconds=%s",
+                                name, status, retryable, retry_after)
+                    if not retryable:
+                        # Do not silently mask an invalid credential, model or billing contract.
                         raise
                     failures += 1
-                    _circuits[name] = (failures, monotonic() + 30 if failures >= 3 else 0)
-                    LOG.warning("Model inference unavailable provider=%s", name)
+                    cooldown = 30 if failures >= 3 else 0
+                    if status == 429:
+                        # A rate-limited provider must not be hammered by subsequent
+                        # classroom turns. Fail over within the existing deadline.
+                        cooldown = max(cooldown, retry_after or min(2 ** min(failures, 5), 30))
+                    _circuits[name] = (failures, monotonic() + cooldown if cooldown else 0)
     except TimeoutError:
         raise ProviderUnavailable("Inference deadline exceeded") from None
     raise ProviderUnavailable("No provider available")
